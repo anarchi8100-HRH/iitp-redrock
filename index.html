@@ -1,0 +1,1344 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daily Trend Brief Agent Desk</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --soft: #f8fafd;
+      --line: #dbe3ef;
+      --ink: #172033;
+      --muted: #667085;
+      --blue: #1358d8;
+      --blue-soft: #e8f0ff;
+      --green: #14845f;
+      --red: #c33d3d;
+      --amber: #b7791f;
+      --shadow: 0 12px 30px rgba(16, 24, 40, .07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .app { max-width: 1480px; margin: 0 auto; padding: 22px; }
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: start;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+    h1 { margin: 0; font-size: 24px; font-weight: 820; line-height: 1.2; }
+    .subtitle { margin-top: 6px; color: var(--muted); font-size: 13px; }
+    .top-actions { display: flex; gap: 8px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+    .status {
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #98a2b3; }
+    .status.ok { color: var(--green); border-color: #addccc; background: #f0fbf7; }
+    .status.ok .dot { background: var(--green); }
+    .status.err { color: var(--red); border-color: #f0c4c4; background: #fff4f4; }
+    .status.err .dot { background: var(--red); }
+    .btn {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+    }
+    .btn.primary { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .workflow {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .step {
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 760;
+      text-align: center;
+    }
+    .step.active { border-color: #a9c4ff; background: var(--blue-soft); color: var(--blue); }
+    .grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 16px;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+    .section { padding: 18px; }
+    .section + .section { border-top: 1px solid var(--line); }
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    h2 { margin: 0; font-size: 17px; font-weight: 820; }
+    h3 { margin: 0; font-size: 15px; font-weight: 800; }
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: #344054;
+      font-size: 13px;
+      font-weight: 720;
+    }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      padding: 10px 11px;
+      outline: none;
+    }
+    textarea { min-height: 84px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(19, 88, 216, .12);
+    }
+    .field { margin-bottom: 14px; }
+    .hint { margin-top: 6px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .switch-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0;
+      color: #344054;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .switch input { display: none; }
+    .slider {
+      position: relative;
+      display: block;
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: #d0d5dd;
+      transition: .2s;
+    }
+    .slider::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,.24);
+      transition: .2s;
+    }
+    .switch input:checked + .slider { background: var(--blue); }
+    .switch input:checked + .slider::after { transform: translateX(18px); }
+    .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      padding: 7px 9px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .check-row input { width: auto; }
+    .upload-zone {
+      padding: 16px;
+      border: 1px dashed #b8c4d6;
+      border-radius: 8px;
+      background: var(--soft);
+    }
+    .file-list { display: grid; gap: 8px; margin-top: 10px; }
+    .file-pill {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 12px;
+    }
+    .agent-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .agent-card {
+      min-height: 112px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .agent-head {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 9px;
+      align-items: center;
+    }
+    .agent-avatar {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      font-size: 24px;
+      line-height: 1;
+    }
+    .agent-status {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      min-height: 24px;
+      margin-top: 9px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .agent-card.active .agent-status { border-color: #a9c4ff; background: #fff; color: var(--blue); }
+    .agent-card.done .agent-status { border-color: #ade1ce; background: #fff; color: var(--green); }
+    .agent-card.warn .agent-status { border-color: #f3d19b; background: #fff; color: var(--amber); }
+    .agent-card.active { border-color: #a9c4ff; background: var(--blue-soft); }
+    .agent-card.done { border-color: #ade1ce; background: #f0fbf7; }
+    .agent-card.warn { border-color: #f3d19b; background: #fff8ed; }
+    .agent-card p { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .content-area { display: grid; gap: 16px; }
+    .brief-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 12px 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      padding: 16px 18px 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--soft);
+    }
+    .section-card {
+      position: relative;
+      min-height: 88px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      padding: 14px;
+      text-align: left;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+    }
+    .section-card strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+    .section-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .section-card.active {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue);
+      box-shadow: 0 8px 18px rgba(19, 88, 216, .13);
+    }
+    .section-card.active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -18px;
+      width: 2px;
+      height: 18px;
+      background: var(--blue);
+      transform: translateX(-50%);
+    }
+    .section-card.active span { color: #365f9f; }
+    .section-bridge {
+      position: relative;
+      margin: 18px 18px 0;
+      padding: 16px 18px;
+      border: 1px solid #b9cdfa;
+      border-left: 5px solid var(--blue);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(16, 24, 40, .06);
+    }
+    .section-bridge::before {
+      content: "";
+      position: absolute;
+      top: -19px;
+      left: 34px;
+      width: 2px;
+      height: 19px;
+      background: var(--blue);
+    }
+    .bridge-label {
+      margin: 0 0 6px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 820;
+    }
+    .bridge-title {
+      margin: 0;
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 840;
+      line-height: 1.35;
+    }
+    .bridge-desc {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .tab {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      padding: 10px 11px;
+      color: var(--muted);
+      font-weight: 760;
+    }
+    .tab.active { color: var(--blue); border-color: var(--blue); }
+    .output {
+      min-height: 430px;
+      padding: 18px 22px 24px;
+      white-space: pre-wrap;
+      line-height: 1.82;
+      font-size: 16px;
+    }
+    .empty {
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      background: var(--soft);
+      padding: 24px;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+    .result-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 0 18px 18px;
+    }
+    .review-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 0 18px 18px;
+    }
+    .review-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+      padding: 14px;
+      min-height: 170px;
+    }
+    .review-box h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .review-content {
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #344054;
+      font-size: 14px;
+      line-height: 1.65;
+      max-height: 260px;
+      overflow: auto;
+    }
+    .article-tools {
+      display: grid;
+      grid-template-columns: 1fr 180px 150px;
+      gap: 10px;
+      padding: 14px 18px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    .article-list {
+      display: grid;
+      gap: 10px;
+      padding: 14px 18px;
+      max-height: 360px;
+      overflow: auto;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    .article-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+    }
+    .article-card h3 { margin: 0 0 6px; font-size: 15px; }
+    .article-card p { margin: 0; color: #344054; font-size: 13px; line-height: 1.55; }
+    .article-meta { margin-top: 7px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .score-pill {
+      min-width: 58px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      border: 1px solid #b9cdfa;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 820;
+      font-size: 13px;
+    }
+    .onepager {
+      margin: 0 18px 18px;
+      padding: 18px;
+      border: 1px solid #b9cdfa;
+      border-radius: 8px;
+      background: #fbfdff;
+      white-space: pre-wrap;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .meta-table th, .meta-table td {
+      border-bottom: 1px solid var(--line);
+      padding: 9px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .meta-table th { width: 140px; color: var(--muted); font-weight: 760; }
+    .drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      background: rgba(15, 23, 42, .34);
+    }
+    .drawer.open { display: block; }
+    .side {
+      width: min(760px, 100%);
+      height: 100%;
+      margin-left: auto;
+      padding: 24px;
+      overflow: auto;
+      background: #fff;
+      box-shadow: -18px 0 48px rgba(16,24,40,.18);
+    }
+    .side-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .side p, .side li { color: #475467; font-size: 14px; line-height: 1.65; }
+    pre {
+      max-height: 420px;
+      overflow: auto;
+      margin: 0;
+      padding: 14px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e5e7eb;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    @media (max-width: 1040px) {
+      .app { padding: 12px; }
+      .topbar, .grid { grid-template-columns: 1fr; }
+      .workflow, .agent-grid, .section-nav, .review-grid { grid-template-columns: 1fr 1fr; }
+      .article-tools { grid-template-columns: 1fr; }
+      .checks { grid-template-columns: 1fr; }
+      .top-actions { justify-content: flex-start; }
+    }
+    @media (max-width: 620px) {
+      .workflow, .agent-grid, .section-nav, .review-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>일일동향 브리핑 HWP 초안 생성 SaaS</h1>
+        <div class="subtitle">기초보고서 업로드, AI 에이전트 팀 분석, 웹 자료 수집, 섹션별 브리핑 본문 작성</div>
+        <div class="workflow">
+          <span id="stepUpload" class="step active">1. 파일 업로드</span>
+          <span id="stepAnalyze" class="step">2. 보고서 분석</span>
+          <span id="stepSearch" class="step">3. 웹 검색 취합</span>
+          <span id="stepDraft" class="step">4. 섹션별 작성</span>
+          <span id="stepExport" class="step">5. HWP 초안</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div id="apiStatus" class="status"><span class="dot"></span><span>확인 중</span></div>
+        <button id="settingsBtn" class="btn">개인 메뉴</button>
+        <button id="manualBtn" class="btn">사용법</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <aside class="panel">
+        <div class="section">
+          <div class="title-row"><h2>① 기초보고서 입력</h2></div>
+          <div class="upload-zone">
+            <label for="files">HWP, PDF, Word 등 기초보고서</label>
+            <input id="files" type="file" multiple accept=".hwp,.hwpx,.pdf,.doc,.docx,.txt,.md,.rtf,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+            <div class="hint">파일은 OpenAI Files API에 `user_data` 용도로 업로드한 뒤 Responses API 입력으로 전달합니다.</div>
+            <div id="fileList" class="file-list"></div>
+          </div>
+          <div class="field" style="margin-top:14px">
+            <label for="baseMemo">보고서 작성 목적</label>
+            <textarea id="baseMemo" placeholder="예: 과기정통부 R&D 기획 회의용, AI·ICT 정책 및 산업 동향 중심"></textarea>
+          </div>
+        </div>
+        <div class="section">
+          <div class="title-row"><h2>② 검색·브리핑 조건</h2></div>
+          <div class="field">
+            <label for="topic">동향 검색 주제</label>
+            <input id="topic" value="AI ICT 정책 산업 R&D 반도체 양자기술 사이버보안" />
+          </div>
+          <div class="field">
+            <label for="rssUrls">RSS·URL 기반 자료 수집</label>
+            <textarea id="rssUrls" placeholder="RSS 주소 또는 기사/보도자료 URL을 한 줄에 하나씩 입력하세요.&#10;예: https://example.go.kr/rss&#10;https://example.com/news/ai-policy"></textarea>
+            <div class="hint">단일 HTML 환경에서는 CORS 제약이 있을 수 있어, 입력 URL은 OpenAI web_search가 우선 참조하도록 요청에 포함됩니다.</div>
+          </div>
+          <div class="field">
+            <label for="period">검색 기간</label>
+            <select id="period">
+              <option value="오늘">오늘</option>
+              <option value="최근 3일">최근 3일</option>
+              <option value="최근 7일" selected>최근 7일</option>
+              <option value="최근 30일">최근 30일</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>분야</label>
+            <div class="checks">
+              <label class="check-row"><input type="checkbox" name="field" value="AI 정책" checked />AI 정책</label>
+              <label class="check-row"><input type="checkbox" name="field" value="AI 산업" checked />AI 산업</label>
+              <label class="check-row"><input type="checkbox" name="field" value="ICT R&D" checked />ICT R&amp;D</label>
+              <label class="check-row"><input type="checkbox" name="field" value="반도체" checked />반도체</label>
+              <label class="check-row"><input type="checkbox" name="field" value="양자기술" checked />양자기술</label>
+              <label class="check-row"><input type="checkbox" name="field" value="사이버보안" checked />사이버보안</label>
+            </div>
+          </div>
+          <div class="field">
+            <label>섹션 출력</label>
+            <div class="checks">
+              <label class="check-row"><input type="checkbox" name="section" value="동향 총괄" checked />동향 총괄</label>
+              <label class="check-row"><input type="checkbox" name="section" value="주요 동향" checked />주요 동향</label>
+              <label class="check-row"><input type="checkbox" name="section" value="정책적 의미" checked />정책적 의미</label>
+              <label class="check-row"><input type="checkbox" name="section" value="국내 시사점" checked />국내 시사점</label>
+              <label class="check-row"><input type="checkbox" name="section" value="참고자료" checked />참고자료</label>
+              <label class="check-row"><input type="checkbox" name="section" value="품질검증" checked />품질검증</label>
+            </div>
+          </div>
+          <div class="runbar">
+            <button id="runBtn" class="btn primary">에이전트 팀 가동</button>
+            <button id="resetBtn" class="btn">초기화</button>
+          </div>
+          <div id="loadingText" class="hint">대기 중</div>
+        </div>
+      </aside>
+
+      <main class="content-area">
+        <section class="panel">
+          <div class="section">
+            <div class="title-row"><h2>③ AI 에이전트 팀</h2><button id="agentPromptBtn" class="btn">지시문 보기</button></div>
+            <div class="agent-grid">
+              <article id="agentCollect" class="agent-card active"><h3>수집 에이전트</h3><p>지정 출처 검색, 최신 게시물 수집, 본문·메타데이터 추출, 중복 제거</p></article>
+              <article id="agentAnalyze" class="agent-card"><h3>분석 에이전트</h3><p>요약, 신규성·정책 변화 식별, 국가·분야·정책수단 분류, 국내 영향 분석</p></article>
+              <article id="agentEdit" class="agent-card"><h3>편집 에이전트</h3><p>중요도 순위 산정, 핵심 동향 5건 선정, 분량 통일, 공공기관 문체 변환</p></article>
+              <article id="agentQuality" class="agent-card"><h3>품질검증 에이전트</h3><p>원문 대조, 날짜·기관명·수치 검증, 미확인 주장 표시, 출처 누락 확인</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="brief-tabs">
+            <button class="tab active" data-tab="overview">동향 총괄</button>
+            <button class="tab" data-tab="major_trends">주요 동향</button>
+            <button class="tab" data-tab="policy_meaning">정책적 의미</button>
+            <button class="tab" data-tab="korea_implications">국내 시사점</button>
+            <button class="tab" data-tab="references">참고자료</button>
+            <button class="tab" data-tab="quality">품질검증</button>
+            <button class="tab" data-tab="metadata">수집 메타데이터</button>
+          </div>
+          <div id="output" class="output"><div class="empty">기초보고서를 업로드하고 에이전트 팀을 가동하면 섹션별 텍스트 초안이 표시됩니다.</div></div>
+          <div class="result-actions">
+            <button id="copyBtn" class="btn">현재 섹션 복사</button>
+            <button id="downloadHwp" class="btn primary">HWP 초안 다운로드</button>
+            <button id="downloadJson" class="btn">JSON 다운로드</button>
+            <button id="downloadMd" class="btn">Markdown 다운로드</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="settingsDrawer" class="drawer" aria-hidden="true">
+    <aside class="side">
+      <div class="side-head">
+        <div>
+          <h2>개인 메뉴</h2>
+          <p>OpenAI API 키와 선호 모델을 지정합니다. API 키는 사용자가 선택한 경우에만 현재 브라우저 세션에 저장됩니다.</p>
+        </div>
+        <button class="btn" data-close="settingsDrawer">닫기</button>
+      </div>
+      <div class="field">
+        <label for="apiKey">OpenAI API 키</label>
+        <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+      </div>
+      <div class="switch-line">
+        <span>현재 세션에만 API 키 저장</span>
+        <label class="switch"><input id="saveSession" type="checkbox" checked /><span class="slider"></span></label>
+      </div>
+      <div class="field">
+        <label for="model">선호 모델</label>
+        <select id="model">
+          <option value="gpt-5.6">gpt-5.6</option>
+          <option value="gpt-5.6-terra">gpt-5.6-terra</option>
+          <option value="gpt-5.6-luna">gpt-5.6-luna</option>
+          <option value="gpt-5.5">gpt-5.5</option>
+          <option value="gpt-4.1">gpt-4.1</option>
+          <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="reasoningEffort">추론 강도</label>
+        <select id="reasoningEffort">
+          <option value="default">기본</option>
+          <option value="low">낮음</option>
+          <option value="medium" selected>보통</option>
+          <option value="high">높음</option>
+          <option value="xhigh">최고</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="contextSize">웹 검색 깊이</label>
+        <select id="contextSize">
+          <option value="low">낮음</option>
+          <option value="medium" selected>보통</option>
+          <option value="high">높음</option>
+        </select>
+      </div>
+      <div class="switch-line"><span>라이브 웹 접근</span><label class="switch"><input id="liveWeb" type="checkbox" checked /><span class="slider"></span></label></div>
+      <div class="switch-line"><span>긴 리서치 토큰 예산</span><label class="switch"><input id="longBudget" type="checkbox" checked /><span class="slider"></span></label></div>
+    </aside>
+  </div>
+
+  <div id="manualDrawer" class="drawer" aria-hidden="true">
+    <aside class="side">
+      <div class="side-head">
+        <div>
+          <h2>사용법</h2>
+          <p>기초보고서 파일을 업로드한 뒤 에이전트 팀을 실행하면 OpenAI Files API와 Responses API, web_search 툴을 사용해 섹션별 일일동향 브리핑 초안을 생성합니다.</p>
+        </div>
+        <button class="btn" data-close="manualDrawer">닫기</button>
+      </div>
+      <ol>
+        <li>HWP, PDF, Word 등 기초보고서 파일을 업로드합니다.</li>
+        <li>개인 메뉴에서 OpenAI API 키와 선호 모델을 지정합니다.</li>
+        <li>검색 주제, 기간, 분야, 출력 섹션을 선택합니다.</li>
+        <li>에이전트 팀 가동 버튼을 눌러 수집, 분석, 편집, 품질검증을 실행합니다.</li>
+        <li>생성 결과를 섹션별로 검토하고 HWP 초안, Markdown, JSON으로 내보냅니다.</li>
+      </ol>
+      <p>브라우저 단일 HTML 구조이므로 서버 저장소가 없습니다. HWP 다운로드는 한글/워드프로세서에서 열 수 있는 HTML 기반 문서 초안으로 생성됩니다.</p>
+      <p><a href="https://developers.openai.com/api/docs/guides/tools-web-search" target="_blank" rel="noreferrer">OpenAI Web Search 문서 열기</a></p>
+    </aside>
+  </div>
+
+  <div id="agentDrawer" class="drawer" aria-hidden="true">
+    <aside class="side">
+      <div class="side-head">
+        <div><h2>에이전트 팀 지시문</h2><p>SaaS 실행 시 아래 역할과 규칙이 하나의 팀 프롬프트로 전달됩니다.</p></div>
+        <button class="btn" data-close="agentDrawer">닫기</button>
+      </div>
+      <pre id="agentPromptView"></pre>
+    </aside>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const state = { fileMetas: [], fileIds: [], result: null, tab: "overview" };
+    const sessionKey = "briefAgentOpenAIKey";
+
+    const AGENTS = {
+      collect: `# 수집 에이전트
+역할: 지정 출처와 웹 검색을 통해 최신 정책·산업·R&D 자료를 수집한다.
+지시사항:
+- 지정 출처 검색, 최신 게시물 수집, 본문 및 메타데이터 추출을 수행한다.
+- 동일 기사·보도자료·중복 URL을 제거하고 대표 원문을 남긴다.
+- 제목, URL, 발행일, 기관명, 지역, 출처 유형, 자료 유형을 구조화한다.
+규칙:
+- 원문 URL이 없는 항목은 핵심 근거로 쓰지 않는다.
+- 검색 스니펫만으로 내용을 확정하지 않는다.
+- 출처가 불명확한 블로그, 커뮤니티, 광고성 페이지는 제외한다.`,
+      analyze: `# 분석 에이전트
+역할: 수집 자료와 업로드된 기초보고서를 분석해 신규성과 정책 변화를 식별한다.
+지시사항:
+- 핵심 내용 요약, 신규성 식별, 국가·분야·정책수단 분류를 수행한다.
+- 국내 정책 영향은 R&D 기획, 규제 대응, 산업 경쟁력, 국제협력, 예산 사업 설계 관점에서 작성한다.
+규칙:
+- 원문에 없는 수치, 일정, 기관명, 정책명을 추가하지 않는다.
+- 근거가 부족하면 확인 필요로 표시한다.
+- 정책적 의미와 국내 시사점을 구분한다.`,
+      edit: `# 편집 에이전트
+역할: 분석 결과를 일일동향 브리핑 보고서 초안으로 편집한다.
+지시사항:
+- 중요도 순위를 산정하고 핵심 동향 5건을 선정한다.
+- 섹션별 본문을 공공기관 보고서 문체로 작성한다.
+- 표현과 분량을 통일하고 과도한 수식어를 제거한다.
+규칙:
+- 제목은 간결하게, 요약은 항목당 2문장 이내로 쓴다.
+- 원문 출처가 없는 항목은 핵심 동향에 포함하지 않는다.
+- 불확실한 내용은 추가 확인 필요로 표시한다.`,
+      quality: `# 품질검증 에이전트
+역할: 최종 브리프의 사실관계와 출처 완결성을 검증한다.
+지시사항:
+- 원문과 요약의 사실관계를 비교한다.
+- 날짜, 기관명, 수치, 정책명, URL 누락을 확인한다.
+- 과도한 해석과 미확인 주장을 표시한다.
+규칙:
+- 원문 접근이 불가능하면 확인 필요로 표시한다.
+- 링크가 없는 핵심 동향은 최종 배포 불가로 표시한다.
+- 수정 필요 항목에는 수정 제안 문장을 제공한다.`
+    };
+    const TEAM_PROMPT = Object.values(AGENTS).join("\\n\\n---\\n\\n");
+    $("agentPromptView").textContent = TEAM_PROMPT;
+
+    function setStatus(kind, text) {
+      const el = $("apiStatus");
+      el.className = "status" + (kind ? " " + kind : "");
+      el.querySelector("span:last-child").textContent = text;
+    }
+    function setStep(id) {
+      ["stepUpload", "stepAnalyze", "stepSearch", "stepDraft", "stepExport"].forEach(x => $(x).classList.toggle("active", x === id));
+    }
+    function renderAgentCards() {
+      const grid = document.querySelector(".agent-grid");
+      if (!grid) return;
+      grid.innerHTML = `
+        <article id="agentCollect" class="agent-card active">
+          <div class="agent-head"><span class="agent-avatar">🔎</span><h3>수집 에이전트</h3></div>
+          <p>지정 출처 검색, 최신 게시물 수집, 본문·메타데이터 추출, 중복 제거</p>
+          <span class="agent-status">대기 중</span>
+        </article>
+        <article id="agentAnalyze" class="agent-card">
+          <div class="agent-head"><span class="agent-avatar">🧠</span><h3>분석 에이전트</h3></div>
+          <p>요약, 신규성·정책 변화 식별, 국가·분야·정책수단 분류, 국내 영향 분석</p>
+          <span class="agent-status">대기 중</span>
+        </article>
+        <article id="agentEdit" class="agent-card">
+          <div class="agent-head"><span class="agent-avatar">✍️</span><h3>편집 에이전트</h3></div>
+          <p>중요도 순위 산정, 핵심 동향 5건 선정, 분량 통일, 공공기관 문체 변환</p>
+          <span class="agent-status">대기 중</span>
+        </article>
+        <article id="agentQuality" class="agent-card">
+          <div class="agent-head"><span class="agent-avatar">🛡️</span><h3>품질검증 에이전트</h3></div>
+          <p>원문 대조, 날짜·기관명·수치 검증, 미확인 주장 표시, 출처 누락 확인</p>
+          <span class="agent-status">대기 중</span>
+        </article>`;
+    }
+    const REPORT_SECTIONS = [
+      { key: "overview", title: "동향 총괄", desc: "전체 흐름과 핵심 변화" },
+      { key: "major_trends", title: "주요 동향", desc: "핵심 이슈와 근거" },
+      { key: "policy_meaning", title: "정책적 의미", desc: "정책 변화와 수단" },
+      { key: "korea_implications", title: "국내 시사점", desc: "R&D 기획 관점" },
+      { key: "references", title: "참고자료", desc: "원문·출처 목록" }
+    ];
+    function renderResultShell() {
+      const panel = document.querySelector(".brief-tabs")?.closest(".panel");
+      if (!panel) return;
+      panel.innerHTML = `
+        <div class="section-nav">
+          ${REPORT_SECTIONS.map((s, i) => `<button class="section-card ${s.key === state.tab ? "active" : ""}" data-tab="${s.key}" type="button"><strong>${i + 1}. ${s.title}</strong><span>${s.desc}</span></button>`).join("")}
+        </div>
+        <div id="sectionBridge" class="section-bridge">
+          <p class="bridge-label">선택된 보고서 목차</p>
+          <h2 id="bridgeTitle" class="bridge-title">동향 총괄</h2>
+          <div id="bridgeDesc" class="bridge-desc">전체 흐름과 핵심 변화가 아래 본문 영역에 연결됩니다.</div>
+        </div>
+        <div class="article-tools">
+          <input id="articleSearch" placeholder="기사 목록 검색" />
+          <select id="articleFilter">
+            <option value="all">전체 중요도</option>
+            <option value="top5">핵심 5건</option>
+            <option value="80">80점 이상</option>
+            <option value="60">60점 이상</option>
+          </select>
+          <button id="refreshArticles" class="btn" type="button">목록 필터 적용</button>
+        </div>
+        <div id="articleList" class="article-list">
+          <div class="empty" style="min-height:160px">AI가 수집한 기사·보도자료 목록과 중요도 점수가 여기에 표시됩니다.</div>
+        </div>
+        <div id="output" class="output"><div class="empty">기초보고서를 업로드하고 에이전트 팀을 가동하면 목차별 텍스트 초안이 표시됩니다.</div></div>
+        <section class="onepager">
+          <strong>원페이저 브리핑 미리보기</strong>
+          <div id="onepagerOutput" style="margin-top:10px">핵심 동향 5건과 섹션 본문을 종합한 원페이저가 여기에 자동 구성됩니다.</div>
+        </section>
+        <div class="review-grid">
+          <section class="review-box">
+            <h3>목차별 품질검증</h3>
+            <div id="qualityOutput" class="review-content">현재 목차의 사실관계, 날짜, 기관명, 수치, 출처 누락 여부가 표시됩니다.</div>
+          </section>
+          <section class="review-box">
+            <h3>목차별 수집 메타데이터</h3>
+            <div id="metadataOutput" class="review-content">현재 목차에 사용된 파일, 검색 조건, 웹 출처, 에이전트 작업 기록이 표시됩니다.</div>
+          </section>
+        </div>
+        <div class="result-actions">
+          <button id="copyBtn" class="btn">현재 목차 복사</button>
+          <button id="downloadHwp" class="btn primary">HWP 초안 다운로드</button>
+          <button id="downloadJson" class="btn">JSON 다운로드</button>
+          <button id="downloadMd" class="btn">Markdown 다운로드</button>
+        </div>`;
+      document.querySelectorAll(".section-card").forEach(btn => btn.addEventListener("click", () => {
+        state.tab = btn.dataset.tab;
+        renderOutput();
+      }));
+      if ($("articleSearch")) $("articleSearch").addEventListener("input", renderArticles);
+      if ($("articleFilter")) $("articleFilter").addEventListener("change", renderArticles);
+      if ($("refreshArticles")) $("refreshArticles").onclick = renderArticles;
+      bindResultActions();
+    }
+    function setAgentStatus(id, cls, label) {
+      const el = $(id);
+      if (!el) return;
+      el.classList.remove("active", "done", "warn");
+      if (cls) el.classList.add(cls);
+      const badge = el.querySelector(".agent-status");
+      if (badge) badge.textContent = label;
+    }
+    function resetAgents() {
+      setAgentStatus("agentCollect", "active", "대기 중");
+      setAgentStatus("agentAnalyze", "", "대기 중");
+      setAgentStatus("agentEdit", "", "대기 중");
+      setAgentStatus("agentQuality", "", "대기 중");
+    }
+    function setAgent(id, cls) {
+      const order = ["agentCollect", "agentAnalyze", "agentEdit", "agentQuality"];
+      const labels = {
+        agentCollect: "자료 수집 중",
+        agentAnalyze: "보고서 분석 중",
+        agentEdit: "섹션 작성 중",
+        agentQuality: "품질 검증 중"
+      };
+      const index = order.indexOf(id);
+      order.forEach((agentId, i) => {
+        if (index > i) setAgentStatus(agentId, "done", "완료");
+        else if (agentId === id) setAgentStatus(agentId, cls || "active", cls === "done" ? "완료" : cls === "warn" ? "검토 필요" : labels[agentId]);
+        else if (index >= 0 && i > index) setAgentStatus(agentId, "", "대기 중");
+      });
+    }
+    function checked(name) {
+      return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x => x.value);
+    }
+    function rssUrlList() {
+      return ($("rssUrls")?.value || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    }
+    function today() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    renderAgentCards();
+    resetAgents();
+
+    const saved = sessionStorage.getItem(sessionKey);
+    if (saved) { $("apiKey").value = saved; setStatus("ok", "연결됨"); }
+    else setStatus("", "확인 중");
+    $("apiKey").addEventListener("input", () => {
+      const key = $("apiKey").value.trim();
+      if ($("saveSession").checked && key) sessionStorage.setItem(sessionKey, key);
+      if (!key) { sessionStorage.removeItem(sessionKey); setStatus("", "확인 중"); }
+      else setStatus("ok", "연결됨");
+    });
+    $("saveSession").addEventListener("change", () => {
+      if ($("saveSession").checked && $("apiKey").value.trim()) sessionStorage.setItem(sessionKey, $("apiKey").value.trim());
+      if (!$("saveSession").checked) sessionStorage.removeItem(sessionKey);
+    });
+
+    $("files").addEventListener("change", () => {
+      state.fileMetas = [...$("files").files].map(file => ({ name: file.name, size: file.size, type: file.type || guessType(file.name) }));
+      renderFiles();
+      setStep("stepUpload");
+    });
+    function renderFiles() {
+      $("fileList").innerHTML = state.fileMetas.map(f => `<div class="file-pill"><span>${escapeHtml(f.name)}</span><span>${formatBytes(f.size)}</span></div>`).join("");
+    }
+    function guessType(name) {
+      const ext = name.split(".").pop().toLowerCase();
+      return ({ hwp: "application/x-hwp", hwpx: "application/x-hwpx", pdf: "application/pdf", doc: "application/msword", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", txt: "text/plain", md: "text/markdown" })[ext] || "application/octet-stream";
+    }
+    function formatBytes(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / 1048576).toFixed(1)} MB`;
+    }
+
+    async function uploadFiles(apiKey) {
+      const files = [...$("files").files];
+      const ids = [];
+      for (const file of files) {
+        const form = new FormData();
+        form.append("purpose", "user_data");
+        form.append("file", file, file.name);
+        const res = await fetch("https://api.openai.com/v1/files", {
+          method: "POST",
+          headers: { "Authorization": `Bearer ${apiKey}` },
+          body: form
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || `${file.name} 업로드 실패`);
+        ids.push({ id: data.id, filename: file.name, bytes: file.size, mime_type: file.type || guessType(file.name) });
+      }
+      return ids;
+    }
+    function buildPayload(fileIds) {
+      const model = $("model").value;
+      const content = [
+        { type: "input_text", text: buildInstruction(fileIds) },
+        ...fileIds.map(f => ({ type: "input_file", file_id: f.id }))
+      ];
+      const payload = {
+        model,
+        tools: [{
+          type: "web_search",
+          search_context_size: $("contextSize").value,
+          external_web_access: $("liveWeb").checked,
+          return_token_budget: $("longBudget").checked ? "unlimited" : "default"
+        }],
+        tool_choice: "required",
+        include: ["web_search_call.action.sources"],
+        input: [{ role: "user", content }]
+      };
+      if (!model.startsWith("gpt-4.1") && $("reasoningEffort").value !== "default") {
+        payload.reasoning = { effort: $("reasoningEffort").value };
+      }
+      return payload;
+    }
+    function buildInstruction(fileIds) {
+      const schema = `{
+  "document_metadata": {
+    "generated_at": "YYYY-MM-DDTHH:mm:ss+09:00",
+    "base_report_files": [{"file_id": "file-...", "filename": "기초보고서.pdf", "detected_topics": ["AI 정책"]}],
+    "search_scope": {"topic": "검색 주제", "period": "최근 7일", "fields": ["AI 정책"], "sections": ["동향 총괄"], "rss_or_urls": ["https://..."]}
+  },
+  "collected_items": [
+    {
+      "id": "item-001",
+      "title": "기사 또는 보도자료 제목",
+      "publisher": "발행기관",
+      "date": "YYYY-MM-DD",
+      "url": "https://...",
+      "source_type": "정부|언론|연구기관|기업",
+      "field": "AI 정책",
+      "region": "한국|미국|EU|중국|글로벌",
+      "summary": "AI 자동 요약",
+      "importance": 88,
+      "selected_top5": true
+    }
+  ],
+  "selected_top5": ["item-001"],
+  "section_outputs": {
+    "overview": "동향 총괄 본문",
+    "major_trends": "주요 동향 본문",
+    "policy_meaning": "정책적 의미 본문",
+    "korea_implications": "국내 시사점 본문",
+    "references": [{"title": "자료명", "publisher": "기관명", "date": "YYYY-MM-DD", "url": "https://..."}],
+    "quality": {"status": "통과|수정 필요|확인 필요", "checks": ["검증 결과"], "unverified_claims": ["미확인 주장"]}
+  },
+  "section_sources": {
+    "overview": ["item-001"],
+    "major_trends": ["item-001"],
+    "policy_meaning": ["item-001"],
+    "korea_implications": ["item-001"],
+    "references": ["item-001"]
+  },
+  "onepager_brief": "제목, 금일 총괄, 핵심 동향 5건, 정책 시사점, 참고자료를 포함한 원페이저 본문",
+  "top_trends": [{"rank": 1, "title": "핵심 동향", "importance": 90, "source_url": "https://..."}],
+  "agent_trace": [{"agent": "수집 에이전트", "work": "수행 내용", "output_summary": "요약"}]
+}`;
+      return [
+        "당신은 일일동향 브리핑 HWP 보고서 초안을 만드는 AI 에이전트 팀입니다.",
+        "",
+        "## 에이전트 팀 지시문",
+        TEAM_PROMPT,
+        "",
+        "## 사용자 입력",
+        `오늘 날짜: ${today()}`,
+        `기초보고서 파일: ${fileIds.map(f => `${f.filename}(${f.id})`).join(", ")}`,
+        `보고서 작성 목적: ${$("baseMemo").value.trim() || "공공기관 일일동향 브리핑 초안 작성"}`,
+        `동향 검색 주제: ${$("topic").value.trim()}`,
+        `RSS·URL 우선 수집 목록: ${rssUrlList().join(", ") || "없음"}`,
+        `검색 기간: ${$("period").value}`,
+        `분야: ${checked("field").join(", ")}`,
+        `섹션 출력: ${checked("section").join(", ")}`,
+        "",
+        "## 워크플로우",
+        "1. 업로드된 기초보고서들의 내용을 분석하고 공통 주제, 정책 키워드, R&D 쟁점을 추출한다.",
+        "2. 사용자가 입력한 RSS·URL 목록을 우선 참조하고, web_search로 관련 최신 자료를 검색·취합·중복 제거한다.",
+        "3. 수집 에이전트, 분석 에이전트, 편집 에이전트, 품질검증 에이전트 순서로 작업한 것처럼 결과를 정리한다.",
+        "4. 수집 기사 목록에는 기사별 AI 자동 요약, 중요도 점수, 핵심 5건 선택 여부를 반드시 포함한다.",
+        "5. 결과는 한 번에 완성 보고서만 쓰지 말고, 섹션별 텍스트 출력으로 나눠 제공한다.",
+        "6. 핵심 동향 5건을 바탕으로 원페이저 브리핑도 자동 작성한다.",
+        "7. 공공기관 보고서 문체를 사용하고, 과도한 해석은 품질검증 섹션에 표시한다.",
+        "",
+        "응답은 반드시 아래 JSON만 반환하세요. 마크다운 코드펜스와 추가 설명은 쓰지 마세요.",
+        schema
+      ].join("\\n");
+    }
+    async function runAgents() {
+      const apiKey = $("apiKey").value.trim();
+      if (!apiKey) return alert("개인 메뉴에서 OpenAI API 키를 입력하세요.");
+      if (!$("files").files.length) return alert("기초보고서 파일을 1개 이상 업로드하세요.");
+      $("runBtn").disabled = true;
+      $("loadingText").textContent = "파일 업로드 중...";
+      setStatus("", "확인 중");
+      setStep("stepUpload");
+      setAgent("agentCollect", "active");
+      try {
+        state.fileIds = await uploadFiles(apiKey);
+        $("loadingText").textContent = "기초보고서 분석 및 웹 검색 중...";
+        setStep("stepAnalyze");
+        setAgent("agentAnalyze", "active");
+        const payload = buildPayload(state.fileIds);
+        setStep("stepSearch");
+        const res = await fetch("https://api.openai.com/v1/responses", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+        setAgent("agentEdit", "active");
+        state.result = normalize(data, payload);
+        setStep("stepDraft");
+        setAgent("agentQuality", state.result?.section_outputs?.quality?.status === "통과" ? "done" : "warn");
+        setStatus("ok", "연결됨");
+        $("loadingText").textContent = "완료";
+        renderOutput();
+      } catch (err) {
+        setStatus("err", "오류");
+        $("loadingText").textContent = "오류: " + err.message;
+        state.result = { error: err.message };
+        renderOutput();
+      } finally {
+        $("runBtn").disabled = false;
+      }
+    }
+    function responseText(data) {
+      return data.output_text || data.output?.filter(x => x.type === "message").flatMap(x => x.content || []).map(c => c.text || "").join("\\n") || "";
+    }
+    function parseJsonLoose(text) {
+      try { return JSON.parse(text); } catch (_) {}
+      const match = text.match(/\\{[\\s\\S]*\\}/);
+      if (match) { try { return JSON.parse(match[0]); } catch (_) {} }
+      return null;
+    }
+    function walk(obj, visit) {
+      if (!obj || typeof obj !== "object") return;
+      visit(obj);
+      if (Array.isArray(obj)) obj.forEach(x => walk(x, visit));
+      else Object.values(obj).forEach(x => walk(x, visit));
+    }
+    function normalize(data, payload) {
+      const text = responseText(data);
+      const parsed = parseJsonLoose(text) || { section_outputs: { overview: text } };
+      const citations = [];
+      const sources = [];
+      walk(data, node => {
+        if (node?.type === "url_citation" && node.url) citations.push({ title: node.title || node.url, url: node.url });
+        if (Array.isArray(node.sources)) node.sources.forEach(s => sources.push(s));
+      });
+      parsed.citations = citations;
+      parsed.web_sources = sources;
+      parsed.request = payload;
+      parsed.raw = data;
+      return parsed;
+    }
+    function tabText(tab) {
+      const r = state.result;
+      if (!r) return "";
+      if (r.error) return `오류\n\n${r.error}`;
+      const s = r.section_outputs || {};
+      if (tab === "references") return renderReferences(s.references || r.web_sources || r.citations || []);
+      return s[tab] || "이 목차의 생성 결과가 없습니다.";
+    }
+    function renderReferences(items) {
+      if (!items.length) return "참고자료가 없습니다.";
+      return items.map((x, i) => `${i + 1}. ${x.title || x.url || x.link || "제목 없음"}\n   - 기관: ${x.publisher || x.source || "-"}\n   - 날짜: ${x.date || x.published_date || "-"}\n   - URL: ${x.url || x.link || "-"}`).join("\n\n");
+    }
+    function sectionTitle(tab) {
+      return REPORT_SECTIONS.find(x => x.key === tab)?.title || tab;
+    }
+    function qualityForSection(tab) {
+      const r = state.result;
+      if (!r) return "현재 목차의 품질검증 결과가 여기에 표시됩니다.";
+      if (r.error) return `오류로 품질검증을 수행하지 못했습니다.\n${r.error}`;
+      const q = r.section_outputs?.quality;
+      const title = sectionTitle(tab);
+      if (!q) return `${title}: 품질검증 결과가 없습니다.`;
+      if (typeof q === "string") return `${title}\n\n${q}`;
+      const sectionChecks = q.section_checks?.[tab] || q.section_checks?.[title] || q.checks || q.item_checks || [];
+      return [
+        `대상 목차: ${title}`,
+        `검증 상태: ${q.status || q.quality_status || "확인 필요"}`,
+        "",
+        Array.isArray(sectionChecks) ? sectionChecks.map(x => typeof x === "string" ? `- ${x}` : `- ${JSON.stringify(x)}`).join("\n") : JSON.stringify(sectionChecks, null, 2),
+        "",
+        q.unverified_claims?.length ? `미확인 주장:\n${q.unverified_claims.map(x => `- ${x}`).join("\n")}` : "미확인 주장: 없음 또는 미제공"
+      ].join("\n");
+    }
+    function metadataForSection(tab) {
+      const r = state.result;
+      if (!r) return "현재 목차의 수집 메타데이터가 여기에 표시됩니다.";
+      if (r.error) return `오류로 메타데이터를 생성하지 못했습니다.\n${r.error}`;
+      const sectionSources = (r.section_sources && (r.section_sources[tab] || r.section_sources[sectionTitle(tab)])) || [];
+      return JSON.stringify({
+        section: sectionTitle(tab),
+        files: state.fileIds,
+        rss_or_urls: rssUrlList(),
+        document_metadata: r.document_metadata,
+        collected_items: r.collected_items || [],
+        section_sources: sectionSources,
+        web_sources: r.web_sources || [],
+        citations: r.citations || [],
+        agent_trace: r.agent_trace || []
+      }, null, 2);
+    }
+    function collectedItems() {
+      const r = state.result || {};
+      if (Array.isArray(r.collected_items) && r.collected_items.length) return r.collected_items;
+      if (Array.isArray(r.top_trends) && r.top_trends.length) {
+        return r.top_trends.map((x, i) => ({
+          id: x.id || `top-${i + 1}`,
+          title: x.title,
+          publisher: x.publisher || x.source_type || "-",
+          date: x.date || x.published_date || "-",
+          url: x.url || x.source_url || x.link,
+          field: x.field || x.category || "-",
+          region: x.region || "-",
+          summary: x.summary || x.policy_meaning || "",
+          importance: x.importance || x.score || 0,
+          selected_top5: true
+        }));
+      }
+      return [];
+    }
+    function renderArticles() {
+      const box = $("articleList");
+      if (!box) return;
+      const query = ($("articleSearch")?.value || "").trim().toLowerCase();
+      const filter = $("articleFilter")?.value || "all";
+      let items = collectedItems();
+      if (query) {
+        items = items.filter(x => [x.title, x.publisher, x.field, x.region, x.summary].join(" ").toLowerCase().includes(query));
+      }
+      if (filter === "top5") items = items.filter(x => x.selected_top5 || (x.rank && Number(x.rank) <= 5)).slice(0, 5);
+      if (filter === "80") items = items.filter(x => Number(x.importance || 0) >= 80);
+      if (filter === "60") items = items.filter(x => Number(x.importance || 0) >= 60);
+      items.sort((a, b) => Number(b.importance || 0) - Number(a.importance || 0));
+      box.innerHTML = items.length ? items.map((x, i) => `
+        <article class="article-card">
+          <div>
+            <h3>${i + 1}. ${escapeHtml(x.title || "제목 없음")}</h3>
+            <p>${escapeHtml(x.summary || "요약 없음")}</p>
+            <div class="article-meta">${escapeHtml(x.publisher || "-")} | ${escapeHtml(x.date || x.published_date || "-")} | ${escapeHtml(x.field || x.category || "-")} | ${escapeHtml(x.region || "-")} ${x.selected_top5 ? "| 핵심 5건" : ""}</div>
+            ${x.url ? `<div class="article-meta"><a href="${escapeHtml(x.url)}" target="_blank" rel="noreferrer">원문 열기</a></div>` : ""}
+          </div>
+          <span class="score-pill">${escapeHtml(x.importance ?? "-")}점</span>
+        </article>`).join("") : `<div class="empty" style="min-height:160px">조건에 맞는 기사 목록이 없습니다.</div>`;
+    }
+    function onepagerText() {
+      const r = state.result || {};
+      if (r.onepager_brief) return r.onepager_brief;
+      const top = collectedItems().filter(x => x.selected_top5).slice(0, 5);
+      const s = r.section_outputs || {};
+      return [
+        `일일동향 원페이저 브리핑 (${today()})`,
+        "",
+        "1. 금일 총괄",
+        s.overview || "생성 결과 없음",
+        "",
+        "2. 핵심 동향 5건",
+        ...(top.length ? top.map((x, i) => `${i + 1}) ${x.title || "제목 없음"} - 중요도 ${x.importance ?? "-"}점`) : ["핵심 동향 5건이 아직 선택되지 않았습니다."]),
+        "",
+        "3. 정책 시사점",
+        s.korea_implications || s.policy_meaning || "생성 결과 없음",
+        "",
+        "4. 참고자료",
+        renderReferences(s.references || r.web_sources || r.citations || [])
+      ].join("\n");
+    }
+    function renderOutput() {
+      document.querySelectorAll(".section-card").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === state.tab));
+      const current = REPORT_SECTIONS.find(x => x.key === state.tab) || REPORT_SECTIONS[0];
+      const sectionIndex = REPORT_SECTIONS.findIndex(x => x.key === current.key) + 1;
+      if ($("bridgeTitle")) $("bridgeTitle").textContent = `${sectionIndex}. ${current.title}`;
+      if ($("bridgeDesc")) $("bridgeDesc").textContent = `${current.desc} 항목의 본문입니다. 목차 박스를 선택하면 이 영역과 하단 검토 정보가 함께 전환됩니다.`;
+      if ($("output")) $("output").textContent = tabText(state.tab);
+      renderArticles();
+      if ($("onepagerOutput")) $("onepagerOutput").textContent = onepagerText();
+      if ($("qualityOutput")) $("qualityOutput").textContent = qualityForSection(state.tab);
+      if ($("metadataOutput")) $("metadataOutput").textContent = metadataForSection(state.tab);
+    }
+    function fullMarkdown() {
+      const r = state.result || {};
+      const s = r.section_outputs || {};
+      return [
+        `# 일일동향 브리핑 초안 (${today()})`,
+        "",
+        "## 동향 총괄",
+        s.overview || "",
+        "",
+        "## 주요 동향",
+        s.major_trends || "",
+        "",
+        "## 정책적 의미",
+        s.policy_meaning || "",
+        "",
+        "## 국내 시사점",
+        s.korea_implications || "",
+        "",
+        "## 참고자료",
+        renderReferences(s.references || r.web_sources || r.citations || []),
+        "",
+        "## 수집 기사 목록",
+        collectedItems().map((x, i) => `${i + 1}. ${x.title || "제목 없음"} | 중요도 ${x.importance ?? "-"} | ${x.url || "-"}`).join("\n"),
+        "",
+        "## 원페이저 브리핑",
+        onepagerText(),
+        "",
+        "## 품질검증",
+        typeof s.quality === "string" ? s.quality : JSON.stringify(s.quality || {}, null, 2)
+      ].join("\\n");
+    }
+    function hwpHtml() {
+      const md = fullMarkdown().split("\\n");
+      const body = md.map(line => {
+        if (line.startsWith("# ")) return `<h1>${escapeHtml(line.slice(2))}</h1>`;
+        if (line.startsWith("## ")) return `<h2>${escapeHtml(line.slice(3))}</h2>`;
+        if (!line.trim()) return "<p></p>";
+        return `<p>${escapeHtml(line)}</p>`;
+      }).join("\\n");
+      return `<!doctype html><html><head><meta charset="utf-8"><title>일일동향 브리핑 초안</title><style>body{font-family:Batang,serif;line-height:1.8;font-size:11pt}h1{text-align:center;font-size:18pt}h2{font-size:14pt;border-bottom:1px solid #999;padding-bottom:4px;margin-top:24px}p{margin:4px 0}</style></head><body>${body}</body></html>`;
+    }
+    function download(name, text, type) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([text], { type }));
+      a.download = name;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      setStep("stepExport");
+    }
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function bindResultActions() {
+      if ($("copyBtn")) $("copyBtn").onclick = async () => navigator.clipboard.writeText(tabText(state.tab));
+      if ($("downloadHwp")) $("downloadHwp").onclick = () => download("일일동향-브리핑-초안.hwp", hwpHtml(), "application/x-hwp;charset=utf-8");
+      if ($("downloadJson")) $("downloadJson").onclick = () => download("일일동향-브리핑-초안.json", JSON.stringify(state.result || {}, null, 2), "application/json;charset=utf-8");
+      if ($("downloadMd")) $("downloadMd").onclick = () => download("일일동향-브리핑-초안.md", fullMarkdown(), "text/markdown;charset=utf-8");
+    }
+    renderResultShell();
+    $("runBtn").onclick = runAgents;
+    $("resetBtn").onclick = () => {
+      state.fileIds = [];
+      state.result = null;
+      $("files").value = "";
+      $("fileList").innerHTML = "";
+      renderResultShell();
+      $("loadingText").textContent = "대기 중";
+      setStep("stepUpload");
+      resetAgents();
+    };
+    $("settingsBtn").onclick = () => $("settingsDrawer").classList.add("open");
+    $("manualBtn").onclick = () => $("manualDrawer").classList.add("open");
+    $("agentPromptBtn").onclick = () => $("agentDrawer").classList.add("open");
+    document.querySelectorAll("[data-close]").forEach(btn => btn.onclick = () => $(btn.dataset.close).classList.remove("open"));
+    document.querySelectorAll(".drawer").forEach(drawer => drawer.addEventListener("click", e => { if (e.target === drawer) drawer.classList.remove("open"); }));
+  </script>
+</body>
+</html>
+
