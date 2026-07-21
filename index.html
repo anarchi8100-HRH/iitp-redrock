@@ -160,6 +160,7 @@
     .condition-layout label { font-size: 12px; }
     .condition-group { height: 100%; padding: 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); }
     .condition-group-title { margin-bottom: 7px; font-size: 12px; font-weight: 820; }
+    .condition-group-hint { min-height: 16px; margin: -3px 0 6px; color: var(--muted); font-size: 11px; line-height: 1.35; }
     .tech-group { border-color: #c8d8f5; background: #f6f9ff; }
     .tech-group .condition-group-title { color: #1f5bbd; }
     .output-group { border-color: #b9e1d1; background: #f4fbf8; }
@@ -774,8 +775,8 @@
             <div class="title-row"><h2>검색·브리핑 조건</h2></div>
             <div class="condition-layout">
               <div class="field"><label for="period">검색 기간</label><select id="period"><option value="오늘">오늘</option><option value="최근 3일">최근 3일</option><option value="최근 7일" selected>최근 7일</option><option value="최근 30일">최근 30일</option></select></div>
-              <div class="field condition-group tech-group"><div class="condition-group-title">기술 분야</div><div class="checks"><label class="check-row"><input type="checkbox" name="field" value="AI 정책" checked />AI 정책</label><label class="check-row"><input type="checkbox" name="field" value="AI 산업" checked />AI 산업</label><label class="check-row"><input type="checkbox" name="field" value="ICT R&D" checked />ICT R&amp;D</label><label class="check-row"><input type="checkbox" name="field" value="반도체" checked />반도체</label><label class="check-row"><input type="checkbox" name="field" value="양자기술" checked />양자기술</label><label class="check-row"><input type="checkbox" name="field" value="사이버보안" checked />사이버보안</label></div></div>
-              <div class="field condition-group output-group"><button id="resetBtn" class="btn reset-btn" type="button">선택해제</button><div class="condition-group-title"><span>섹션 출력</span></div><div class="checks"><label class="check-row"><input type="checkbox" name="section" value="동향 총괄" checked />동향 총괄</label><label class="check-row"><input type="checkbox" name="section" value="주요 동향" checked />주요 동향</label><label class="check-row"><input type="checkbox" name="section" value="정책적 의미" checked />정책적 의미</label><label class="check-row"><input type="checkbox" name="section" value="시사점" checked />시사점</label><label class="check-row"><input type="checkbox" name="section" value="참고자료" checked />참고자료</label><label class="check-row"><input type="checkbox" name="section" value="품질검증" checked />품질검증</label></div></div>
+              <div class="field condition-group tech-group"><div class="condition-group-title">기술 분야</div><div class="condition-group-hint">기사 검색·기초보고서 관련도 참고용</div><div class="checks"><label class="check-row"><input type="checkbox" name="field" value="AI 정책" checked />AI 정책</label><label class="check-row"><input type="checkbox" name="field" value="AI 산업" checked />AI 산업</label><label class="check-row"><input type="checkbox" name="field" value="ICT R&D" checked />ICT R&amp;D</label><label class="check-row"><input type="checkbox" name="field" value="반도체" checked />반도체</label><label class="check-row"><input type="checkbox" name="field" value="양자기술" checked />양자기술</label><label class="check-row"><input type="checkbox" name="field" value="사이버보안" checked />사이버보안</label></div></div>
+              <div class="field condition-group output-group"><button id="resetBtn" class="btn reset-btn" type="button">선택해제</button><div class="condition-group-title"><span>섹션 출력</span></div><div class="condition-group-hint">분야별 분리 없이 종합 시사점 도출</div><div class="checks"><label class="check-row"><input type="checkbox" name="section" value="동향 총괄" checked />동향 총괄</label><label class="check-row"><input type="checkbox" name="section" value="주요 동향" checked />주요 동향</label><label class="check-row"><input type="checkbox" name="section" value="정책적 의미" checked />정책적 의미</label><label class="check-row"><input type="checkbox" name="section" value="시사점" checked />시사점</label><label class="check-row"><input type="checkbox" name="section" value="참고자료" checked />참고자료</label><label class="check-row"><input type="checkbox" name="section" value="품질검증" checked />품질검증</label></div></div>
               <div class="run-agent-action"><button id="runBtn" class="btn primary">에이전트 팀 가동</button></div>
             </div>
             <div id="loadingText" class="hint">대기 중</div>
@@ -927,8 +928,8 @@
       analyze: `# 분석 에이전트
 역할: 수집 자료와 (제공된 경우) 기초보고서를 분석해 신규성과 정책 변화를 식별한다.
 지시사항:
-- 핵심 내용 요약, 신규성 식별, 국가·분야·정책수단 분류를 수행한다.
-- 국내 정책 영향은 R&D 기획, 규제 대응, 산업 경쟁력, 국제협력, 예산 사업 설계 관점에서 작성한다.
+- 핵심 내용 요약, 신규성 식별, 국가·기술 분야·정책수단 분류를 수행한다. 선택 기술 분야는 기사 검색과 기초보고서 관련도 판단을 위한 참고 기준으로만 사용한다.
+- 국내 정책 영향은 R&D 기획, 규제 대응, 산업 경쟁력, 국제협력, 예산 사업 설계 관점에서 종합적으로 작성한다. 정책적 의미와 시사점은 기술 분야별로 분할하지 않고 전체 동향을 아우르는 인사이트로 도출한다.
 규칙:
 - 원문에 없는 수치, 일정, 기관명, 정책명을 추가하지 않는다.
 - 근거가 부족하면 확인 필요로 표시한다.
@@ -1277,12 +1278,13 @@
         `동향 검색 주제: ${$("topic").value.trim()}`,
         `RSS·URL 우선 수집 목록: ${rssUrlList().join(", ") || "없음"}`,
         `검색 기간: ${$("period").value}`,
-        `분야: ${checked("field").join(", ")}`,
+        `검색·기초보고서 분석 참고 기술 분야: ${checked("field").join(", ") || "제한 없음"}`,
         `섹션 출력: ${checked("section").join(", ")}`,
         "",
         "## 워크플로우",
         "1. 기초보고서가 제공된 경우 내용을 분석해 공통 주제, 정책 키워드, R&D 쟁점을 추출한다. 제공되지 않은 경우 검색 주제와 URL에서 분석 기준을 설정한다.",
         "2. 사용자가 입력한 RSS·URL 목록을 우선 참조하고, web_search로 관련 최신 자료를 검색·취합·중복 제거한다.",
+        "2-1. 선택 기술 분야는 기사 검색 우선순위와 기초보고서 관련도 판단에만 활용한다. 정책적 의미와 시사점은 선택 분야별 분석으로 나누지 말고, 수집한 전체 동향을 종합해 공통 변화·정책 과제·전략 인사이트를 도출한다.",
         "3. 수집 에이전트, 분석 에이전트, 편집 에이전트, 품질검증 에이전트 순서로 작업한 것처럼 결과를 정리한다.",
         "4. 수집 기사 목록에는 기사별 AI 자동 요약, 중요도 점수, 핵심 5건 선택 여부를 반드시 포함한다.",
         "5. 결과는 한 번에 완성 보고서만 쓰지 말고, 섹션별 텍스트 출력으로 나눠 제공한다.",
