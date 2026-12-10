@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>기관장 말씀자료 작성 도구 사용 안내</title>
+    <meta name="claude:search" content="기관장 말씀자료 작성 도구의 사용법을 11장으로 정리한 한글 발표 슬라이드. 종이색 바탕에 남색 글씨의 보고서 톤이며, 행사정보 입력부터 초안 작성, 원고 수정, 검사, hwpx 저장까지 5단계를 화면 캡처와 함께 설명한다. 방향키로 넘기고 N 키로 발표자 노트를 볼 수 있다. 사용 안내서, 매뉴얼 발표자료라고도 부를 수 있다.">
     <!-- 글꼴: Noto Sans KR(본문), Noto Serif KR(제목) — Google Fonts. 인터넷에 연결되지 않으면 맑은 고딕·바탕으로 대체됩니다 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@700;900&display=swap">
@@ -305,9 +306,12 @@ svg {
         .edit-toggle { position: fixed; top: 14px; left: 14px; z-index: 10001; opacity: 0; pointer-events: none; transition: opacity .3s;
                        border: 0; border-radius: 999px; padding: 8px 14px; background: var(--amber); color: var(--ink); font: 700 14px var(--font-body); cursor: pointer; }
         .edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+        .edit-copy { position: fixed; top: 58px; left: 14px; z-index: 10001; display: none; border: 0; border-radius: 999px; padding: 8px 14px;
+                     background: var(--ink); color: #fff; font: 700 14px var(--font-body); cursor: pointer; }
+        body.editing .edit-copy { display: block; }
         body.editing [contenteditable="true"]:hover { outline: 2px dashed var(--amber); outline-offset: 4px; }
         body.editing [contenteditable="true"]:focus { outline: 2px solid var(--amber); outline-offset: 4px; }
-        @media print { #notesPanel, .edit-hotzone, .edit-toggle, .deck-controls { display: none !important; } .slide::before, .slide::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+        @media print { #notesPanel, .edit-hotzone, .edit-toggle, .edit-copy, .deck-controls { display: none !important; } .slide::before, .slide::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 
     </style>
 </head>
@@ -511,6 +515,7 @@ svg {
     <div id="notesPanel" aria-live="polite"></div>
     <div class="edit-hotzone"></div>
     <button class="edit-toggle" id="editToggle" title="편집 모드(E)">✏️ 편집</button>
+    <button class="edit-copy" id="editCopy">편집 내용 HTML 복사</button>
 
     <script>
         /* ===========================================
@@ -580,7 +585,7 @@ svg {
         addEventListener('mousemove', () => { ctl.classList.add('show'); clearTimeout(ctlT); ctlT = setTimeout(() => ctl.classList.remove('show'), 2500); });
 
         /* ===========================================
-           INLINE EDITING — 좌측 상단 모서리에 마우스를 올리거나 E 키(편집 중 Ctrl+S: 저장 또는 복사)
+           INLINE EDITING — 좌측 상단 모서리에 마우스를 올리거나 E 키(편집 중 ‘HTML 복사’ 버튼 또는 Ctrl+S)
            =========================================== */
         const editor = {
             isActive: false,
@@ -591,20 +596,15 @@ svg {
                 document.getElementById('editToggle').classList.toggle('active', this.isActive);
                 document.querySelectorAll(this.targets).forEach((el) => this.isActive ? el.setAttribute('contenteditable', 'true') : el.removeAttribute('contenteditable'));
             },
-            /* 저장: 파일 다운로드를 시도하고, 다운로드가 막힌 환경(미리보기 창)에서는 HTML 전체를 클립보드로 복사 */
+            /* 저장 대신 복사: 편집한 HTML 전체를 클립보드로 복사(미리보기 창에서는 파일 다운로드가 막혀 있음) */
             async save() {
                 const was = this.isActive; if (was) this.toggle();
                 const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
                 let msg = '';
                 try {
                     await navigator.clipboard.writeText(html);
-                    msg = '편집한 HTML을 클립보드에 복사했습니다. 메모장 등에 붙여넣어 .html로 저장하세요.';
-                } catch (err) {
-                    try {
-                        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-                        a.download = '기관장_말씀자료_도구_사용안내_슬라이드.html'; a.click(); msg = '편집한 HTML 파일을 저장했습니다.';
-                    } catch (err2) { msg = '이 화면에서는 저장할 수 없습니다. 저장소의 원본 파일에서 편집해 주세요.'; }
-                }
+                    msg = '편집한 HTML을 복사했습니다. 메모장 등에 붙여넣어 .html 파일로 저장하세요.';
+                } catch (err) { msg = '이 화면에서는 복사할 수 없습니다. 저장소의 원본 파일에서 편집해 주세요.'; }
                 const t = document.createElement('div'); t.textContent = msg;
                 t.style.cssText = 'position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:20000;background:#08142f;color:#fff;padding:12px 22px;border-radius:999px;font:600 16px sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4)';
                 document.body.appendChild(t); setTimeout(() => t.remove(), 4000);
@@ -613,6 +613,7 @@ svg {
         };
         const toggleBtn = document.getElementById('editToggle'), hot = document.querySelector('.edit-hotzone'); let hideT = null;
         toggleBtn.addEventListener('click', () => editor.toggle());
+        document.getElementById('editCopy').addEventListener('click', () => editor.save());
         hot.addEventListener('click', () => editor.toggle());
         const show = () => { clearTimeout(hideT); toggleBtn.classList.add('show'); };
         const hide = () => { hideT = setTimeout(() => { if (!editor.isActive) toggleBtn.classList.remove('show'); }, 400); };
