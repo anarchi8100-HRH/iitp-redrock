@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>기관장 말씀자료 작성 도구 사용 안내 — 발표자 큐카드(A4 가로)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box}
+:root{--fs:28pt}
+html,body{margin:0;background:#3a3f47;font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR','Apple SD Gothic Neo','WenQuanYi Zen Hei',sans-serif;color:#111}
+#bar{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 14px;background:#1f2329;color:#e8eaed;font-size:14px}
+#bar button{font:inherit;padding:5px 12px;border:1px solid #5a606a;background:#2d333b;color:#e8eaed;border-radius:6px;cursor:pointer}
+#bar button:hover{background:#3d444d}
+#bar .sp{flex:1}#bar .hint{color:#9aa0a6;font-size:12px}
+#deck{padding-top:52px}
+.card{width:297mm;height:210mm;background:#fff;padding:11mm 15mm 9mm;display:flex;flex-direction:column;position:relative;overflow:hidden;margin:0 auto;transform-origin:top left}
+.card header{display:flex;align-items:center;gap:5mm;border-bottom:1.2mm solid #111;padding-bottom:3mm;margin-bottom:5mm;flex:none}
+.no{background:#111;color:#fff;font-weight:700;font-size:15pt;padding:1.2mm 4mm;border-radius:1.5mm;white-space:nowrap}
+.tt{font-size:19pt;font-weight:700;flex:1}.tt em{font-style:normal;font-size:14pt;color:#666;font-weight:500}
+.vid{font-size:13pt;font-weight:700;border:0.5mm solid #111;border-radius:1.5mm;padding:0.8mm 3mm;white-space:nowrap}
+.vid.pre{border-style:dashed;color:#555}
+.txt{flex:1;font-size:var(--fs);line-height:1.68;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
+.txt p{margin:0}.txt p.pg{margin-top:.5em}
+.txt b{font-weight:800;background:linear-gradient(transparent 58%,#ffe066 58%)}
+.txt i.br{font-style:normal;color:#9a9a9a;font-weight:400;font-size:.62em;margin-left:.15em;vertical-align:.12em}
+.stop{flex:none;margin:3mm 0 2mm;border:0.6mm solid #b3261e;color:#8c1d18;background:#fdeeed;border-radius:2mm;padding:2mm 4mm;font-size:14pt;font-weight:700}
+.card footer{flex:none;display:flex;justify-content:space-between;font-size:11pt;color:#777;border-top:0.3mm solid #bbb;padding-top:2mm;margin-top:2mm}
+body.all #deck{display:flex;flex-direction:column;gap:12px;align-items:center}
+body.one .card{display:none}body.one .card.on{display:flex}
+@media print{
+html,body{background:#fff}#bar{display:none}#deck{padding:0;display:block!important}
+.card{display:flex!important;margin:0!important;transform:none!important;break-after:page;page-break-after:always;width:297mm;height:210mm}
+.card:last-child{break-after:auto;page-break-after:auto}
+}
+</style></head><body>
+<div id="bar"><b>큐카드</b><button id="prev">◀ 이전</button><span id="pos"></span><button id="next">다음 ▶</button><span class="sp"></span>
+<button id="fm">글자 −</button><span id="fs"></span><button id="fp">글자 +</button><button id="all">전체 보기</button><button id="pr">인쇄 / PDF</button><span class="hint">← → 이동 · +/− 글자 크기 · 인쇄 시 A4 가로</span></div>
+<main id="deck">
+<section class="card" data-i="0">
+<header><span class="no">슬라이드 1</span><span class="tt">시작 인사</span><span class="vid pre">영상 재생 전</span></header>
+<div class="txt"><p class="s">안녕하십니까.</p><p class="s">오늘은 기관장 말씀자료 작성 도구를 어떻게 쓰는지 말씀드리겠습니다.</p><p class="s">축사나 개회사 같은 말씀자료를 쓸 때마다 분량을 맞추고 상투적인 표현을 걸러 내고 사실을 확인하는 데 많은 시간이 듭니다.</p><p class="s">이 도구는 그 반복 작업을 줄이려고 만들었습니다.</p><p class="s">약 4분짜리 영상을 함께 보면서 중간중간 멈추고 보충 설명을 드리겠습니다.</p></div>
+
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>1 / 23</span></footer>
+</section>
+<section class="card" data-i="1">
+<header><span class="no">슬라이드 2</span><span class="tt">영상 시작 — 제목 화면</span><span class="vid">▶ 영상 재생 시작 · 0:00~0:09</span></header>
+<div class="txt"><p class="s">영상은 행사 정보 입력부터 검사,<i class="br">／</i> <b>hwpx</b> 저장까지 <b>다섯 단계</b>를 순서대로 보여 드립니다.</p><p class="s">판정 기준은 기준본 <b>v1.1s</b>를 따릅니다.</p></div>
+
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>2 / 23</span></footer>
+</section>
+<section class="card" data-i="2">
+<header><span class="no">슬라이드 3</span><span class="tt">작업 순서 한눈에 보기</span><span class="vid">▶ 영상 약 0:09~0:23</span></header>
+<div class="txt"><p class="s">화면 위쪽에 있는 탭 <b>다섯 개</b>가 곧 작업 순서입니다.</p><p class="s">행사정보 입력,<i class="br">／</i> 초안 작성,<i class="br">／</i> 원고 확인·수정,<i class="br">／</i> 검사 도구,<i class="br">／</i> 최종 원고 순서로 진행합니다.</p><p class="s">설치할 프로그램은 없습니다.</p><p class="s">원고는 브라우저 안에서만 처리되고,<i class="br">／</i> 외부로 전송되지 않습니다.</p></div>
+<div class="stop">⏸ 영상 정지 후 보충 가능 — 보안 문의 대비 — 인터넷 연결 없이도 동작함을 한 번 더 강조</div>
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>3 / 23</span></footer>
+</section>
+<section class="card" data-i="3">
+<header><span class="no">슬라이드 4</span><span class="tt">도구 열기</span><span class="vid">▶ 영상 약 0:23~0:31</span></header>
+<div class="txt"><p class="s"><b>01_도구</b> 폴더에 있는 <b>index.html</b> 파일을 크롬이나 엣지로 열면 바로 시작할 수 있습니다.</p><p class="s">인터넷 익스플로러에서는 동작하지 않으니 참고해 주십시오.</p></div>
+
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>4 / 23</span></footer>
+</section>
+<section class="card" data-i="4">
+<header><span class="no">슬라이드 5</span><span class="tt">1단계 — 행사정보 입력 <em>(1/4)</em></span><span class="vid">▶ 영상 약 0:31~1:30</span></header>
+<div class="txt"><p class="s">첫 번째 단계는 행사 정보를 입력하는 것입니다.</p><p class="s">행사 계획안 파일이 있으면 첨부해 주십시오.</p><p class="s">빈칸이 자동으로 채워집니다.</p><p class="s">첨부는 선택 사항이라 영상에서는 직접 입력하는 방식으로 보여 드립니다.</p><p class="s">행사명,<i class="br">／</i> 주최,<i class="br">／</i> 일시,<i class="br">／</i> 장소,<i class="br">／</i> 청중을 차례로 넣습니다.</p><p class="s">행사명,<i class="br">／</i> 발화자 직함,<i class="br">／</i> 말씀 유형은 별표가 붙은 필수 항목입니다.</p></div>
+
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>5 / 23</span></footer>
+</section>
+<section class="card" data-i="5">
+<header><span class="no">슬라이드 5</span><span class="tt">1단계 — 행사정보 입력 <em>(2/4)</em></span><span class="vid">▶ 영상 약 0:31~1:30</span></header>
+<div class="txt"><p class="s">이번에는 발화자 성명 칸을 보겠습니다.</p><p class="s">성명을 비워 두면 원고에 &#x27;<b>○○○(확인 필요)</b>&#x27;라고 남습니다.</p><p class="s">확인되지 않은 정보는 지어내지 않고 빈칸으로 둡니다.</p><p class="s">이 도구에서 가장 중요한 원칙입니다.</p><p class="s pg">이어서 말씀 유형과 목표 발표시간을 고릅니다.</p></div>
+
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>6 / 23</span></footer>
+</section>
+<section class="card" data-i="6">
+<header><span class="no">슬라이드 5</span><span class="tt">1단계 — 행사정보 입력 <em>(3/4)</em></span><span class="vid">▶ 영상 약 0:31~1:30</span></header>
+<div class="txt"><p class="s">분량은 공백을 뺀 글자 수를 분당 <b>280자</b>로 환산합니다.</p><p class="s">5분이면 목표는 <b>1,400자</b>이고,<i class="br">／</i> <b>1,120자</b>에서 <b>1,400자</b> 사이에 들어오면 <b>충족</b>으로 봅니다.</p><p class="s">&#x27;목표 글자수까지 채우기&#x27;를 켜 두면 문단 성격에 맞는 문장을 덧붙여 분량을 맞춰 줍니다.</p></div>
+
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>7 / 23</span></footer>
+</section>
+<section class="card" data-i="7">
+<header><span class="no">슬라이드 5</span><span class="tt">1단계 — 행사정보 입력 <em>(4/4)</em></span><span class="vid">▶ 영상 약 0:31~1:30</span></header>
+<div class="txt"><p class="s">정책·사업명과 대표 수치 칸에는 공식자료로 확인한 내용만 넣어야 합니다.</p><p class="s">아직 확인 전이라면 비워 두십시오.</p><p class="s">초안에 &#x27;<b>확인 필요</b>&#x27;로 표시됩니다.</p></div>
+<div class="stop">⏸ 영상 정지 후 보충 가능 — 확인되지 않은 수치는 &quot;약 ○○억 원&quot;처럼 흐리게도 넣지 않음</div>
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>8 / 23</span></footer>
+</section>
+<section class="card" data-i="8">
+<header><span class="no">슬라이드 6</span><span class="tt">2단계 — 초안 작성 <em>(1/3)</em></span><span class="vid">▶ 영상 약 1:30~2:16</span></header>
+<div class="txt"><p class="s">두 번째 단계에서 &#x27;초안 만들기&#x27; 버튼을 누르면 말씀 유형에 맞는 문단 구성으로 초안이 바로 나옵니다.</p><p class="s">영상 속 초안은 개회사 7문단으로,<i class="br">／</i> 목표 <b>1,400자</b> 가운데 <b>1,366자</b>를 채웠습니다.</p><p class="s">그 아래 표에는 문단마다 맡은 기능과 목표 글자 수,<i class="br">／</i> 채운 비율이 나옵니다.</p><p class="s">그다음에 문단별 초안이 이어집니다.</p></div>
+
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>9 / 23</span></footer>
+</section>
+<section class="card" data-i="9">
+<header><span class="no">슬라이드 6</span><span class="tt">2단계 — 초안 작성 <em>(2/3)</em></span><span class="vid">▶ 영상 약 1:30~2:16</span></header>
+<div class="txt"><p class="s">색이 칠해진 머리 칸은 문단 이름과 기능이고,<i class="br">／</i> 흰 칸이 실제로 읽을 원고입니다.</p><p class="s pg">비어 있는 칸은 &#x27;<b>확인 필요</b>&#x27;로 남기고 맨 아래에 따로 모아 보여 줍니다.</p><p class="s">이 자리를 채우지 않으면 검수 단계에서 보류됩니다.</p><p class="s pg">옆에 있는 &#x27;AI에게 넘기기&#x27; 버튼을 누르면 입력한 조건을 담은 원고 요청서가 만들어집니다.</p></div>
+
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>10 / 23</span></footer>
+</section>
+<section class="card" data-i="10">
+<header><span class="no">슬라이드 6</span><span class="tt">2단계 — 초안 작성 <em>(3/3)</em></span><span class="vid">▶ 영상 약 1:30~2:16</span></header>
+<div class="txt"><p class="s">이 요청서를 복사해 AI 채팅창에 붙여넣으면 AI가 원고를 씁니다.</p><p class="s">도구가 AI를 직접 부르지는 않습니다.</p></div>
+<div class="stop">⏸ 영상 정지 후 보충 가능 — 골격 초안(뼈대)과 AI 원고의 차이 설명</div>
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>11 / 23</span></footer>
+</section>
+<section class="card" data-i="11">
+<header><span class="no">슬라이드 7</span><span class="tt">3단계 — 원고 확인·수정 <em>(1/2)</em></span><span class="vid">▶ 영상 약 2:16~2:30</span></header>
+<div class="txt"><p class="s">세 번째 단계에서는 초안 전체를 한 칸에서 읽고 직접 고칩니다.</p><p class="s">AI에게 받은 원고가 있으면 이 칸에 붙여넣으십시오.</p><p class="s">영상에서는 시연 삼아 상투적인 표현이 든 문장을 일부러 하나 넣었습니다.</p></div>
+
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>12 / 23</span></footer>
+</section>
+<section class="card" data-i="12">
+<header><span class="no">슬라이드 7</span><span class="tt">3단계 — 원고 확인·수정 <em>(2/2)</em></span><span class="vid">▶ 영상 약 2:16~2:30</span></header>
+<div class="txt"><p class="s">&#x27;바쁘신 가운데&#x27;,<i class="br">／</i> &#x27;귀한 시간을 내어&#x27;는 기준본 <b>7장</b>이 정한 <b>금칙 표현</b>입니다.</p><p class="s">고칠 때마다 글자 수와 예상 발화시간이 바로 다시 계산됩니다.</p></div>
+
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>13 / 23</span></footer>
+</section>
+<section class="card" data-i="13">
+<header><span class="no">슬라이드 8</span><span class="tt">4단계 — 검사 도구 <em>(1/3)</em></span><span class="vid">▶ 영상 약 2:30~3:20 (중간에 3단계로 잠시 돌아감)</span></header>
+<div class="txt"><p class="s">&#x27;이 원고 검사&#x27;를 누르면 원고가 검사 도구로 넘어옵니다.</p><p class="s">다른 곳에서 쓴 원고도 이 칸에 붙여넣으면 검사할 수 있습니다.</p><p class="s pg">목표 시간을 고르면 공백을 뺀 글자 수와 예상 발화시간으로 분량을 판정합니다.</p><p class="s">판정 결과는 <b>충족</b>,<i class="br">／</i> <b>보완</b>,<i class="br">／</i> <b>통과 후 확인 필요</b>,<i class="br">／</i> <b>미달</b>,<i class="br">／</i> <b>판정 생략</b> <b>다섯 가지</b> 가운데 하나입니다.</p></div>
+
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>14 / 23</span></footer>
+</section>
+<section class="card" data-i="14">
+<header><span class="no">슬라이드 8</span><span class="tt">4단계 — 검사 도구 <em>(2/3)</em></span><span class="vid">▶ 영상 약 2:30~3:20 (중간에 3단계로 잠시 돌아감)</span></header>
+<div class="txt"><p class="s">금칙·상투 표현 검사는 방금 넣은 표현 두 개를 그대로 찾아냅니다.</p><p class="s">도입부 예우 표현,<i class="br">／</i> 권한 밖의 약속,<i class="br">／</i> &#x27;세계 최초&#x27; 같은 최상급 표현을 기준본 <b>7장</b> 목록과 맞춰 봅니다.</p><p class="s">문장 길이도 함께 확인합니다.</p><p class="s"><b>30자에서 50자</b> 사이를 권장하고,<i class="br">／</i> <b>60자</b>를 넘는 문장은 나눌 후보로 표시합니다.</p></div>
+
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>15 / 23</span></footer>
+</section>
+<section class="card" data-i="15">
+<header><span class="no">슬라이드 8</span><span class="tt">4단계 — 검사 도구 <em>(3/3)</em></span><span class="vid">▶ 영상 약 2:30~3:20 (중간에 3단계로 잠시 돌아감)</span></header>
+<div class="txt"><p class="s">결과를 확인했으면 3단계로 돌아가 문장을 고칩니다.</p><p class="s">다시 검사하면 <b>금칙 표현</b> 결과가 &#x27;해당 없음&#x27;으로 바뀝니다.</p></div>
+<div class="stop">⏸ 영상 정지 후 보충 가능 — &#x27;보완&#x27;인데 줄일 곳이 없으면 &#x27;통과+확인 필요&#x27; / 15분 이상은 판정 보류(정상)</div>
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>16 / 23</span></footer>
+</section>
+<section class="card" data-i="16">
+<header><span class="no">슬라이드 9</span><span class="tt">5단계 — 최종 원고 <em>(1/3)</em></span><span class="vid">▶ 영상 약 3:20~3:52</span></header>
+<div class="txt"><p class="s">마지막 단계로 넘어오면 3단계에서 고친 원고가 그대로 들어와 있습니다.</p><p class="s">여기서는 고칠 수 없고,<i class="br">／</i> 눈으로 한 번 더 확인한 뒤 저장합니다.</p><p class="s">그 아래에는 발화 전에 채워야 할 &#x27;<b>확인 필요</b>&#x27; 자리가 모여 있습니다.</p><p class="s pg">저장 형식은 원고 <b>hwpx</b>,<i class="br">／</i> <b>docx</b>,<i class="br">／</i> <b>큐카드</b> <b>hwpx</b>,<i class="br">／</i> txt <b>네 가지</b>입니다.</p></div>
+
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>17 / 23</span></footer>
+</section>
+<section class="card" data-i="17">
+<header><span class="no">슬라이드 9</span><span class="tt">5단계 — 최종 원고 <em>(2/3)</em></span><span class="vid">▶ 영상 약 3:20~3:52</span></header>
+<div class="txt"><p class="s"><b>hwpx</b>는 <b>10-1</b> 표준 보고양식을 그대로 복제한 뒤 글자만 채우는 방식이라,<i class="br">／</i> 양식의 글꼴과 여백,<i class="br">／</i> 줄간격을 그대로 유지합니다.</p><p class="s"><b>큐카드</b>는 <b>10-2</b> 양식으로,<i class="br">／</i> 요청할 때만 만듭니다.</p><p class="s">저장한 <b>hwpx</b> 파일은 한글에서 열어서 서식을 꼭 확인해 주십시오.</p></div>
+
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>18 / 23</span></footer>
+</section>
+<section class="card" data-i="18">
+<header><span class="no">슬라이드 9</span><span class="tt">5단계 — 최종 원고 <em>(3/3)</em></span><span class="vid">▶ 영상 약 3:20~3:52</span></header>
+<div class="txt"><p class="s">저장할 때마다 작성이력이 한 줄씩 남습니다.</p><p class="s">본문은 남지 않고 지금 쓰는 브라우저에만 기록됩니다.</p></div>
+<div class="stop">⏸ 영상 정지 후 보충 가능 — docx는 로고 없음 → 기관 양식 제출용은 반드시 hwpx</div>
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>19 / 23</span></footer>
+</section>
+<section class="card" data-i="19">
+<header><span class="no">슬라이드 10</span><span class="tt">꼭 지킬 것 <em>(1/2)</em></span><span class="vid">▶ 영상 약 3:52~4:07</span></header>
+<div class="txt"><p class="s">끝으로 꼭 지켜야 할 <b>세 가지</b>를 말씀드리겠습니다.</p><p class="s"><b>첫째</b>,<i class="br">／</i> 문서를 내보내기 전에 반드시 눈으로 확인해야 합니다.</p><p class="s">판정이 <b>충족</b>으로 나와도 최종 확인은 담당자가 합니다.</p><p class="s"><b>둘째</b>,<i class="br">／</i> 숫자와 인명,<i class="br">／</i> 직함은 원자료와 대조해야 합니다.</p><p class="s">확인되지 않은 성과 수치나 참석 규모는 원고에 넣지 않습니다.</p></div>
+
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>20 / 23</span></footer>
+</section>
+<section class="card" data-i="20">
+<header><span class="no">슬라이드 10</span><span class="tt">꼭 지킬 것 <em>(2/2)</em></span><span class="vid">▶ 영상 약 3:52~4:07</span></header>
+<div class="txt"><p class="s"><b>셋째</b>,<i class="br">／</i> 기준본을 임의로 고쳐서는 안 됩니다.</p><p class="s">판정 기준은 승인된 문서이고,<i class="br">／</i> 개정은 정해진 절차를 거쳐야 합니다.</p><p class="s">글꼴도 확인해 주십시오.</p><p class="s"><b>HY헤드라인M</b>,<i class="br">／</i> <b>휴먼명조</b>,<i class="br">／</i> <b>맑은 고딕</b>이 PC에 없으면 <b>hwpx</b> 파일의 여백과 줄바꿈이 달라질 수 있습니다.</p></div>
+
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>21 / 23</span></footer>
+</section>
+<section class="card" data-i="21">
+<header><span class="no">슬라이드 11</span><span class="tt">마무리·질의응답 <em>(1/2)</em></span><span class="vid">▶ 영상 약 4:07~4:14</span></header>
+<div class="txt"><p class="s">더 자세한 내용은 <b>01_도구</b> 폴더의 <b>manual.html</b>과 <b>guide.html</b>에서 확인하실 수 있습니다.</p><p class="s"><b>04_예시</b> 폴더에 같은 원고로 만든 <b>hwpx</b>,<i class="br">／</i> <b>큐카드</b>,<i class="br">／</i> <b>docx</b> 결과물도 있으니 함께 참고해 주십시오.</p><p class="s">도구는 초안을 만들고 판정을 내립니다.</p></div>
+
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>22 / 23</span></footer>
+</section>
+<section class="card" data-i="22">
+<header><span class="no">슬라이드 11</span><span class="tt">마무리·질의응답 <em>(2/2)</em></span><span class="vid">▶ 영상 약 4:07~4:14</span></header>
+<div class="txt"><p class="s">확정은 사람이 합니다.</p><p class="s">감사합니다.</p><p class="s">질문이 있으시면 편하게 말씀해 주십시오.</p></div>
+
+<footer><span>기관장 말씀자료 작성 도구 사용 안내 · 발표자 큐카드</span><span>23 / 23</span></footer>
+</section>
+</main>
+<script>(function(){
+var cards=[].slice.call(document.querySelectorAll('.card')),cur=0,deck=document.getElementById('deck');
+var fs=28,mode='one',pos=document.getElementById('pos'),fl=document.getElementById('fs');
+function fit(){var avail=window.innerWidth-24,availH=window.innerHeight-70,w=297*3.7795,h=210*3.7795;
+ var sc=mode==='one'?Math.min(avail/w,availH/h):Math.min(avail/w,1);
+ cards.forEach(function(c){c.style.transform='scale('+sc+')';c.style.marginBottom=(h*sc-h)+'px';c.style.marginRight=(w*sc-w)+'px';});
+ deck.style.alignItems='center';
+ if(mode==='one'){cards.forEach(function(c){c.style.marginRight='';c.style.marginBottom='';});
+  var on=cards[cur];on.style.marginLeft=Math.max(0,(window.innerWidth-w*sc)/2)+'px';on.style.marginBottom=(h*sc-h)+'px';}
+ else cards.forEach(function(c){c.style.marginLeft='auto';c.style.marginRight=(w*sc-w)+'px';c.style.marginLeft=Math.max(0,(window.innerWidth-w*sc)/2)+'px';});}
+function show(i){cur=Math.max(0,Math.min(cards.length-1,i));cards.forEach(function(c,k){c.classList.toggle('on',k===cur)});
+ pos.textContent=(cur+1)+' / '+cards.length;fl.textContent=fs+'pt';
+ document.body.className=mode;fit();if(mode==='all')cards[cur].scrollIntoView({block:'center'});}
+function setfs(v){fs=Math.max(20,Math.min(44,v));document.documentElement.style.setProperty('--fs',fs+'pt');fl.textContent=fs+'pt';}
+document.getElementById('prev').onclick=function(){show(cur-1)};
+document.getElementById('next').onclick=function(){show(cur+1)};
+document.getElementById('fm').onclick=function(){setfs(fs-2)};
+document.getElementById('fp').onclick=function(){setfs(fs+2)};
+document.getElementById('all').onclick=function(){mode=mode==='one'?'all':'one';this.textContent=mode==='one'?'전체 보기':'한 장씩 보기';show(cur)};
+document.getElementById('pr').onclick=function(){try{window.print()}catch(e){}};
+document.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(cur+1)}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1)}
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(cards.length-1);
+ else if(e.key==='+'||e.key==='=')setfs(fs+2);else if(e.key==='-')setfs(fs-2);});
+window.addEventListener('resize',fit);
+var h=parseInt((location.hash||'').slice(1),10);show(isNaN(h)?0:h-1);
+})();
+</script></body></html>

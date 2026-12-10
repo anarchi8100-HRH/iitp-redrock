@@ -1,0 +1,28 @@
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box}
+:root{--fs:28pt}
+html,body{margin:0;background:#3a3f47;font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR','Apple SD Gothic Neo','WenQuanYi Zen Hei',sans-serif;color:#111}
+#bar{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 14px;background:#1f2329;color:#e8eaed;font-size:14px}
+#bar button{font:inherit;padding:5px 12px;border:1px solid #5a606a;background:#2d333b;color:#e8eaed;border-radius:6px;cursor:pointer}
+#bar button:hover{background:#3d444d}
+#bar .sp{flex:1}#bar .hint{color:#9aa0a6;font-size:12px}
+#deck{padding-top:52px}
+.card{width:297mm;height:210mm;background:#fff;padding:11mm 15mm 9mm;display:flex;flex-direction:column;position:relative;overflow:hidden;margin:0 auto;transform-origin:top left}
+.card header{display:flex;align-items:center;gap:5mm;border-bottom:1.2mm solid #111;padding-bottom:3mm;margin-bottom:5mm;flex:none}
+.no{background:#111;color:#fff;font-weight:700;font-size:15pt;padding:1.2mm 4mm;border-radius:1.5mm;white-space:nowrap}
+.tt{font-size:19pt;font-weight:700;flex:1}.tt em{font-style:normal;font-size:14pt;color:#666;font-weight:500}
+.vid{font-size:13pt;font-weight:700;border:0.5mm solid #111;border-radius:1.5mm;padding:0.8mm 3mm;white-space:nowrap}
+.vid.pre{border-style:dashed;color:#555}
+.txt{flex:1;font-size:var(--fs);line-height:1.68;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
+.txt p{margin:0}.txt p.pg{margin-top:.5em}
+.txt b{font-weight:800;background:linear-gradient(transparent 58%,#ffe066 58%)}
+.txt i.br{font-style:normal;color:#9a9a9a;font-weight:400;font-size:.62em;margin-left:.15em;vertical-align:.12em}
+.stop{flex:none;margin:3mm 0 2mm;border:0.6mm solid #b3261e;color:#8c1d18;background:#fdeeed;border-radius:2mm;padding:2mm 4mm;font-size:14pt;font-weight:700}
+.card footer{flex:none;display:flex;justify-content:space-between;font-size:11pt;color:#777;border-top:0.3mm solid #bbb;padding-top:2mm;margin-top:2mm}
+body.all #deck{display:flex;flex-direction:column;gap:12px;align-items:center}
+body.one .card{display:none}body.one .card.on{display:flex}
+@media print{
+html,body{background:#fff}#bar{display:none}#deck{padding:0;display:block!important}
+.card{display:flex!important;margin:0!important;transform:none!important;break-after:page;page-break-after:always;width:297mm;height:210mm}
+.card:last-child{break-after:auto;page-break-after:auto}
+}
