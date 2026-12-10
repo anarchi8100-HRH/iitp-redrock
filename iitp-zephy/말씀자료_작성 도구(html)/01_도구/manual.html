@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기관장 말씀자료 스킬 — 사용 매뉴얼</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --line:#e2e5ea; --ink:#1c2024; --muted:#68707b;
+    --accent:#1a4d8f; --accent-soft:#eaf1fa;
+    --ok:#1a7f4b; --ok-bg:#e9f6ef;
+    --warn:#a86400; --warn-bg:#fdf3e2;
+    --bad:#b3261e; --bad-bg:#fdeceb;
+    --gray:#5b6470; --gray-bg:#eef0f3;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.65; font-size:15px;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px 80px}
+  header{
+    background:linear-gradient(160deg,#143d73,#1a4d8f 55%,#2a6bb8);
+    color:#fff; padding:44px 20px 38px; margin-bottom:32px;
+  }
+  header .inner{max-width:1080px; margin:0 auto}
+  header h1{margin:0 0 10px; font-size:27px; letter-spacing:-.5px}
+  header p{margin:0; opacity:.86; font-size:14px}
+  .badges{margin-top:16px; display:flex; gap:8px; flex-wrap:wrap}
+  .badge{
+    background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.3);
+    padding:4px 11px; border-radius:999px; font-size:12.5px;
+  }
+  h2{
+    font-size:20px; margin:44px 0 6px; letter-spacing:-.4px;
+    padding-bottom:10px; border-bottom:2px solid var(--line);
+  }
+  h2 .num{
+    display:inline-block; background:var(--accent); color:#fff; font-size:13px;
+    width:24px; height:24px; line-height:24px; text-align:center; border-radius:6px;
+    margin-right:9px; vertical-align:2px;
+  }
+  .lead{color:var(--muted); font-size:14px; margin:0 0 20px}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:20px 22px; margin-bottom:14px;
+  }
+  /* 5단계 */
+  .steps{display:grid; gap:12px}
+  .step{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:16px 18px; display:grid; grid-template-columns:44px 1fr; gap:16px;
+  }
+  .step .no{
+    width:38px; height:38px; border-radius:10px; background:var(--accent-soft);
+    color:var(--accent); font-weight:700; font-size:17px; display:flex;
+    align-items:center; justify-content:center;
+  }
+  .step h3{margin:0 0 3px; font-size:16px}
+  .step h3 .owner{font-weight:400; color:var(--muted); font-size:12.5px; margin-left:7px}
+  .step .flow{font-size:13.5px; color:#3d444c; margin:0 0 6px}
+  .step .flow b{color:var(--accent); font-weight:600}
+  .step .out{font-size:13px; color:var(--muted); margin:0}
+  /* 표 */
+  table{width:100%; border-collapse:collapse; font-size:13.5px; background:var(--card)}
+  th,td{border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top}
+  th{background:#f0f3f7; font-weight:600; font-size:13px}
+  td.c{text-align:center; white-space:nowrap}
+  /* 도구 */
+  .tool{background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden}
+  .tool .head{padding:16px 22px; background:#fafbfc; border-bottom:1px solid var(--line)}
+  .tool .head h3{margin:0 0 3px; font-size:16px}
+  .tool .head p{margin:0; font-size:13px; color:var(--muted)}
+  .tool .body{padding:20px 22px}
+  textarea{
+    width:100%; min-height:170px; padding:14px; border:1px solid var(--line);
+    border-radius:9px; font-family:inherit; font-size:14.5px; line-height:1.75;
+    resize:vertical; background:#fcfcfd; color:var(--ink);
+  }
+  textarea:focus{outline:2px solid var(--accent-soft); border-color:var(--accent)}
+  .opts{display:flex; gap:18px; flex-wrap:wrap; align-items:center; margin:16px 0 4px}
+  .opts .lab{font-size:13px; font-weight:600; color:#3d444c}
+  .radios{display:flex; gap:6px; flex-wrap:wrap}
+  .radios label{
+    border:1px solid var(--line); border-radius:8px; padding:6px 12px;
+    font-size:13.5px; cursor:pointer; background:#fff; user-select:none;
+  }
+  .radios input{display:none}
+  .radios input:checked + span{color:var(--accent); font-weight:700}
+  .radios label:has(input:checked){border-color:var(--accent); background:var(--accent-soft)}
+  input[type=number]{
+    width:74px; padding:6px 9px; border:1px solid var(--line); border-radius:7px;
+    font-family:inherit; font-size:13.5px;
+  }
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;
+    font-size:12.5px; background:#eef1f5; color:#2b3542;
+    padding:1px 5px; border-radius:4px; word-break:break-all;
+  }
+  .note{font-size:12.5px; color:var(--muted); margin-top:6px}
+  /* 결과 */
+  .results{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:18px}
+  .res{background:#fafbfc; border:1px solid var(--line); border-radius:10px; padding:14px 16px}
+  .res .k{font-size:12.5px; color:var(--muted); margin-bottom:5px}
+  .res .v{font-size:23px; font-weight:700; letter-spacing:-.6px}
+  .res .s{font-size:12.5px; color:var(--muted); margin-top:3px}
+  .verdict{
+    border-radius:12px; padding:20px 22px; margin-top:16px; border:1px solid;
+  }
+  .verdict .tag{font-size:12.5px; font-weight:700; letter-spacing:.4px; opacity:.85}
+  .verdict .big{font-size:24px; font-weight:800; margin:5px 0 6px; letter-spacing:-.7px}
+  .verdict .why{font-size:13.5px; line-height:1.6}
+  .v-ok{background:var(--ok-bg); border-color:#bfe3cf; color:#125c37}
+  .v-warn{background:var(--warn-bg); border-color:#f0d9b0; color:#7d4a00}
+  .v-bad{background:var(--bad-bg); border-color:#f3c9c6; color:#8c1d17}
+  .v-gray{background:var(--gray-bg); border-color:#d8dde3; color:#454d57}
+  /* 금칙 */
+  .banned-group{margin-top:14px}
+  .banned-group h4{margin:0 0 7px; font-size:13.5px; color:#3d444c}
+  .chips{display:flex; gap:6px; flex-wrap:wrap}
+  .chip{
+    font-size:12.5px; padding:3px 9px; border-radius:6px; background:#fff;
+    border:1px solid var(--line); color:#5b6470;
+  }
+  .chip.hit{background:var(--bad-bg); border-color:#eeb5b1; color:#8c1d17; font-weight:700}
+  mark{background:#ffe08a; color:#5a3c00; padding:0 2px; border-radius:3px}
+  .sample{background:#fff; border:1px solid var(--line); border-radius:9px; padding:14px 16px; font-size:14px; line-height:1.9; margin-top:12px; white-space:pre-wrap; word-break:break-word}
+  .empty{color:var(--muted); font-size:13.5px; padding:10px 0}
+  ul.tight{margin:8px 0 0; padding-left:20px; font-size:13.5px}
+  ul.tight li{margin-bottom:5px}
+  .fine{font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); margin-top:34px; padding-top:18px}
+  /* 초안 작성 폼 */
+  .formgrid{display:grid; grid-template-columns:1fr 1fr; gap:13px 16px}
+  .field{display:flex; flex-direction:column; gap:5px}
+  .field.wide{grid-column:1 / -1}
+  .field label{font-size:12.5px; font-weight:600; color:#3d444c}
+  .field label b{color:var(--bad)}
+  .field input[type=text], .field select{
+    padding:9px 12px; border:1px solid var(--line); border-radius:8px;
+    font-family:inherit; font-size:14px; background:#fcfcfd; color:var(--ink); width:100%;
+  }
+  .field input[type=text]:focus, .field select:focus{outline:2px solid var(--accent-soft); border-color:var(--accent)}
+  .btn{
+    padding:10px 20px; border-radius:9px; border:1px solid var(--line); background:#fff;
+    font-family:inherit; font-size:14px; font-weight:600; color:#3d444c; cursor:pointer;
+  }
+  .btn:hover{border-color:var(--accent); color:var(--accent)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn.primary:hover{background:#153f75; color:#fff}
+  .btn.ghost{color:var(--muted); font-weight:400}
+  /* ── 탭 내비게이션 ───────────────────────── */
+  .hbar{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap}
+  .tabs{
+    position:sticky; top:0; z-index:60;
+    display:flex; gap:4px; overflow-x:auto; scrollbar-width:none;
+    background:var(--bg); margin:0 -20px 26px; padding:10px 20px 0;
+    border-bottom:2px solid var(--line);
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto; display:flex; align-items:center; gap:9px;
+    background:none; border:none; border-bottom:3px solid transparent;
+    padding:11px 15px 12px; margin-bottom:-2px; cursor:pointer;
+    font-family:inherit; font-size:14px; font-weight:600; color:var(--muted);
+    white-space:nowrap; transition:color .12s, border-color .12s;
+  }
+  .tab:hover{color:var(--accent)}
+  .tab .tno{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:23px; height:23px; border-radius:6px; font-size:11.5px; font-weight:700;
+    background:var(--gray-bg); color:var(--gray);
+  }
+  .tab .tsub{font-weight:400; font-size:12.5px; color:var(--muted); opacity:.85}
+  .tab.on{color:var(--accent); border-bottom-color:var(--accent)}
+  .tab.on .tno{background:var(--accent); color:#fff}
+  .tab.on .tsub{color:var(--accent); opacity:.75}
+  .panel{display:none}
+  .panel.on{display:block; animation:fade .18s ease-out}
+  @keyframes fade{from{opacity:0; transform:translateY(5px)} to{opacity:1; transform:none}}
+  .panel > h2{margin-top:0}
+  .pager{
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+    margin:44px 0 0; padding-top:22px; border-top:1px solid var(--line);
+  }
+  .pager button{
+    display:flex; align-items:center; gap:9px; background:var(--card);
+    border:1px solid var(--line); border-radius:10px; padding:11px 17px;
+    font-family:inherit; font-size:13.5px; font-weight:600; color:#3d444c; cursor:pointer;
+    transition:border-color .12s, color .12s;
+  }
+  .pager button:hover:not(:disabled){border-color:var(--accent); color:var(--accent)}
+  .pager button:disabled{opacity:.35; cursor:default}
+  .pager .dir{font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.5px}
+  .pager .mid{font-size:12.5px; color:var(--muted); font-variant-numeric:tabular-nums}
+  @media (max-width:760px){
+    .tab .tsub{display:none}
+    .tab{padding:11px 11px 12px; font-size:13px}
+  }
+  @media (max-width:480px){
+    .tab .tlabel{display:none}
+    .tab .tno{width:26px; height:26px}
+    .hbar h1{font-size:21px}
+  }
+  @media print{
+    .tabs, .pager{display:none}
+    .panel{display:block !important; page-break-after:always}
+    .panel > h2{margin-top:26px}
+  }
+  @media (max-width:600px){ .formgrid{grid-template-columns:1fr} }
+
+  @media (max-width:600px){
+    .step{grid-template-columns:1fr; gap:10px}
+    .res .v{font-size:20px}
+  }
+  @media print{
+    body{background:#fff}
+    header{background:#fff; color:#000; border-bottom:2px solid #000}
+    .tool,.card{break-inside:avoid}
+  }
+
+  /* ── 계획안 자동 채움 ── */
+  .autofill{border:1px dashed #b9c6d8; border-radius:11px; padding:15px 17px; margin:0 0 20px; background:#fbfcfe}
+  .afrow{display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+  .afbtn{display:inline-flex; flex-direction:column; gap:1px; padding:9px 17px; border-radius:8px;
+    background:var(--accent); color:#fff; cursor:pointer; font-size:13.5px; font-weight:700; line-height:1.4}
+  .afbtn span{font-weight:500; font-size:11.5px; opacity:.85}
+  .afbtn:hover{background:#143d73}
+  .afchk{display:inline-flex; align-items:center; gap:7px; font-size:13px; cursor:pointer; color:var(--muted)}
+  .afhelp{margin:11px 0 0; font-size:12.5px; color:var(--muted); line-height:1.75}
+  .afhelp b{color:var(--ink)}
+  .aftag{display:inline-block; padding:1px 6px; border-radius:4px; background:var(--accent-soft);
+    color:var(--accent); font-size:11px; font-weight:700; vertical-align:1px}
+  input.autofilled, select.autofilled{border-color:var(--accent); background:#f4f8ff}
+  .afdone{margin-top:12px; font-size:13px; line-height:1.8}
+  .afdone table{margin-top:8px}
+  .afmiss{margin-top:10px; font-size:12.5px; color:var(--muted); line-height:1.7}
+  .afwarn{margin-top:10px; padding:9px 12px; border-radius:8px; background:var(--warn-bg);
+    color:var(--warn); font-size:12.5px; line-height:1.7}
+  .chip.ga{border-color:#e0b4b0}
+  .chip sup{font-weight:700; font-size:9.5px; margin-right:4px; color:var(--muted)}
+  /* ── 문단 카드 — 설명 칸(머리)과 실제 초안(몸통)을 나눈다 ── */
+  .pwrap{margin-top:12px; display:flex; flex-direction:column; gap:10px}
+  .pcard{border:1px solid var(--pbd); border-radius:10px; overflow:hidden; background:#fff;
+    box-shadow:0 1px 2px rgba(20,30,50,.04)}
+  .phead{display:flex; align-items:center; gap:9px; flex-wrap:wrap;
+    background:var(--pbg); border-bottom:1px solid var(--pbd); padding:8px 12px}
+  .pnum{display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:22px;
+    border-radius:6px; background:var(--pbar); color:#fff; font-size:11.5px; font-weight:800}
+  .plabel{font-weight:800; font-size:13px; color:var(--pink)}
+  .pfn{font-size:11.5px; font-weight:700; color:var(--pbar); background:#fff;
+    border:1px solid var(--pbd); border-radius:999px; padding:1px 8px}
+  .pmeta{margin-left:auto; font-size:11.5px; color:var(--pmuted); font-weight:600}
+  .pmeta b{color:var(--pink)}
+  .pfill{background:#fff; color:var(--warn); border:1px solid #f0d9b5; border-radius:999px;
+    padding:1px 7px; font-size:11px; font-weight:700}
+  .pbody{padding:11px 15px 13px; font-size:14px; line-height:1.92; color:var(--ink);
+    white-space:pre-wrap; word-break:break-word}
+  .pnote{margin:8px 0 0; font-size:12px; color:var(--muted); line-height:1.7}
+  /* ── 부연 설명 — 호버 팝업 ────────────────────────────── */
+  .tipq{display:inline-block; padding:0 8px; height:18px; line-height:17px; border-radius:999px;
+    border:1px dashed #b9c2cf; color:#7b8492; font-size:11px; font-weight:700; cursor:help;
+    vertical-align:2px; background:#fff; user-select:none; white-space:nowrap}
+  .tipq:hover,.tipq:focus{color:var(--accent); border-color:var(--accent); background:var(--accent-soft); outline:none}
+  #tipPop{position:fixed; z-index:9999; max-width:430px; padding:12px 15px; border-radius:10px;
+    background:#1f2a3a; color:#f2f4f8; font-size:12.5px; line-height:1.8; box-shadow:0 12px 34px rgba(10,20,40,.3);
+    display:none; word-break:keep-all; pointer-events:none}
+  #tipPop b{color:#ffd98a; font-weight:700}
+  #tipPop::after{content:""; position:absolute; width:10px; height:10px; background:#1f2a3a; transform:rotate(45deg)}
+  #tipPop.below::after{top:-5px; left:var(--ax,20px)}
+  #tipPop.above::after{bottom:-5px; left:var(--ax,20px)}
+  .tablink{margin-left:auto; align-self:center; flex-shrink:0; padding:6px 12px; border-radius:999px;
+    border:1px dashed var(--line); color:var(--muted); font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap}
+  .tablink:hover{color:var(--accent); border-color:var(--accent); background:var(--accent-soft)}
+  .tiprow{margin:9px 0 0; line-height:1.7}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <div class="hbar">
+      <div>
+        <h1>기관장 말씀자료 스킬 — 사용 매뉴얼</h1>
+        <p>스킬의 판단체계·요청 유형·운영모드를 설명하는 문서입니다. 실제 작성은 <a href="index.html" style="color:#fff; text-decoration:underline">업무 화면</a>에서 합니다.</p>
+      </div>
+      <div class="badges">
+        <span class="badge">v1.1s</span>
+        <span class="badge">280자/분 · 공백 제외</span>
+        <span class="badge">충족 80~100%</span>
+        <span class="badge">B3-1 첫 인사·화자 소개</span>
+        <span class="badge">10-1·10-2 작성양식</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" role="tablist" aria-label="단계 이동">
+    <button class="tab on" data-tab="1" role="tab" aria-selected="true" aria-controls="tab-1" id="tabbtn-1"><span class="tno">01</span><span class="tlabel">개요</span><span class="tsub">5단계 판단체계</span></button>
+    <button class="tab" data-tab="2" role="tab" aria-selected="false" aria-controls="tab-2" id="tabbtn-2"><span class="tno">02</span><span class="tlabel">요청 유형</span><span class="tsub">운영모드</span></button>
+    <button class="tab" data-tab="3" role="tab" aria-selected="false" aria-controls="tab-3" id="tabbtn-3"><span class="tno">03</span><span class="tlabel">초안 작성</span><span class="tsub">Fact Sheet</span></button>
+    <button class="tab" data-tab="4" role="tab" aria-selected="false" aria-controls="tab-4" id="tabbtn-4"><span class="tno">04</span><span class="tlabel">검사 도구</span><span class="tsub">분량·금칙·호흡</span></button>
+    <a class="tablink" href="guide.html">기준·개정 기록 →</a>
+  </nav>
+
+  <section class="panel on" id="tab-1" role="tabpanel" aria-labelledby="tabbtn-1">
+  <h2 style="margin-bottom:18px"><span class="num">1</span>5단계 판단체계 <span class="tipq" data-tip="t20" tabindex="0">설명</span></h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="no">1</div>
+      <div>
+        <h3>자료·맥락 확인<span class="owner">context-fact</span></h3>
+        <p class="flow"><b>받는 것</b> 행사계획안 · 참석자·직함 · 목표 발표시간 · 참고자료 · 검수 대상 원고</p>
+        <p class="flow"><b>하는 것</b> Fact Sheet 8칸 작성 · 발언 유형 판정(주 1 + 보조 1) · 동적 사실 <b>5분류</b>(확정·확인 필요·불일치·자료 상충·사용 금지) · <b>8.1-1 사실 후보 여섯 범주를 확인 질문으로</b></p>
+        <p class="tiprow"><span class="tipq" data-tip="t6" tabindex="0">설명</span></p>
+        <p class="out">내는 것 — Fact Sheet, 유형 판정과 근거, 사실 점검표(계열 표시), <b>확인 질문 목록(소관·기한)</b>, 목표 시간의 환산값</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="no">2</div>
+      <div>
+        <h3>메시지 설계<span class="owner">message-design</span></h3>
+        <p class="flow"><b>받는 것</b> Fact Sheet · 유형 판정 · 사실 점검표</p>
+        <p class="flow"><b>하는 것</b> One Message 2~3안 상대평가 · Storyline 2~3안 비교 · 문단별 집필가이드</p>
+        <p class="out">내는 것 — 확정 One Message, 선택 Storyline, 문단 설계표(목적·논점·근거·화법·비중)</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="no">3</div>
+      <div>
+        <h3>맞춤작성<span class="owner">chief-speech-drafter</span></h3>
+        <p class="flow"><b>받는 것</b> 확정 메시지 · 문단 설계표 · 제약(금칙·분량)</p>
+        <p class="flow"><b>하는 것</b> 문장기능 8종 적용 · <b>B3-1 첫 인사·화자 소개</b> · 금칙표현 회피 · <b>280자/분·공백 제외</b>로 분량 계산</p>
+        <p class="out">내는 것 — 원고(<b>10-1 표준 보고양식</b> hwpx) · 적용 규칙 대조표 · <b>설계 대비 처리표(요소마다 한 행 — 한 행으로 줄이지 않는다)</b></p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="no">4</div>
+      <div>
+        <h3>위험 검수<span class="owner">risk-review</span></h3>
+        <p class="flow"><b>받는 것</b> Fact Sheet · 원고 · 공식 근거</p>
+        <p class="flow"><b>하는 것</b> Critical Fact 대조 · 최상급 3조건 · 권한 4분류 · <b><code>issue_type</code>은 사실·권한·미이행 셋 중 하나로만</b> · <b>9.3 공통 원고 품질 여섯 항목</b> · <b>판정서에 <code>## 지적 목록</code> 표(<code>issue_type</code> 첫 열·5열)</b></p>
+        <p class="out">판정 — <b>통과 · 보완(되돌이) · 보류</b> / 최대 3회 되돌림 / 판정서 파일에 <b>9.3 표·지적 목록</b>을 남긴다</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="no">5</div>
+      <div>
+        <h3>최종화 — 낭독성<span class="owner">delivery-review</span></h3>
+        <p class="flow"><b>받는 것</b> 위험검수를 통과한 원고 · 목표 시간</p>
+        <p class="flow"><b>하는 것</b> 발화시간 판정 · 문장 호흡(60자) · 정보밀도 · 재사용 표현 · <b>9.3 표를 찾아 일곱 행 완성</b></p>
+        <p class="out">내는 것 — 낭독본(<b>10-1</b>) · <b>큐카드(10-2, 최종본·요청 시만)</b> · 분량 충족 판정 · 확인 필요사항</p>
+      </div>
+    </div>
+  </div>
+
+  </section>
+
+  <section class="panel" id="tab-2" role="tabpanel" aria-labelledby="tabbtn-2">
+  <h2 style="margin-bottom:18px"><span class="num">2</span>요청 유형과 운영모드 <span class="tipq" data-tip="t21" tabindex="0">설명</span></h2>
+
+  <div class="card" style="padding:0; overflow:hidden">
+    <table>
+      <thead><tr><th style="width:150px">요청 유형</th><th style="width:220px">실행 단계</th><th>산출물</th></tr></thead>
+      <tbody>
+        <tr><td><b>① 분석</b></td><td>① → ②</td><td>Fact Sheet, 유형 판정, One Message 후보, Storyline</td></tr>
+        <tr><td><b>② 구성</b></td><td>① → ② (+ 문단 가이드)</td><td>Fact Sheet, 메시지 비교표, Storyline 2~3안, 문단 설계표</td></tr>
+        <tr><td><b>③ 초안</b></td><td>① → ② → ③ → ④⑤</td><td>원고 + 점검표</td></tr>
+        <tr><td><b>④ 기존 원고 수정</b></td><td>진단 → ② → ③ → ④⑤</td><td>진단표, 수정내역, 수정본</td></tr>
+        <tr><td><b>⑤ 검수</b></td><td>① → ④ → ⑤ (원고 작성 없음)</td><td>판정표, Critical Error 목록, 보류 여부</td></tr>
+        <tr><td><b>⑥ 최종본</b></td><td>필요한 단계 전부 → 최종 원고만</td><td>최종 원고 (+ 모드별 부속표)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="padding:0; overflow:hidden; margin-top:14px">
+    <table>
+      <thead><tr><th style="width:150px">운영모드</th><th>적용 상황</th><th style="width:250px">작성자 개입</th></tr></thead>
+      <tbody>
+        <tr><td><b>간이</b></td><td>단기 · 내부 · 저위험 행사</td><td>권고안 중심, 확인 필요만 점검</td></tr>
+        <tr><td><b>검토</b></td><td>주요 대외행사 · 정책 메시지 포함</td><td>메시지·Storyline 선택 후 초안</td></tr>
+        <tr><td><b>고위험</b></td><td>장·차관/VIP 참석, 언론 공개, 신규 정책·수치</td><td>사실·의전 확인 + 메시지 선택 + 최종 승인</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tiprow"><span class="tipq" data-tip="t7" tabindex="0">설명</span></p>
+
+  </section>
+
+  <section class="panel" id="tab-3" role="tabpanel" aria-labelledby="tabbtn-3">
+  <h2 style="margin-bottom:18px"><span class="num">3</span>유형별 초안 작성 <span class="tipq" data-tip="t22" tabindex="0">설명</span></h2>
+
+  <div class="tool">
+    <div class="head">
+      <h3>행사 정보 입력 — Fact Sheet <span class="tipq" data-tip="t1" tabindex="0">설명</span></h3>
+    </div>
+    <div class="body">
+      <div class="autofill">
+        <div class="afrow">
+          <label class="afbtn" for="planFile">행사 계획안 파일 첨부<span>hwpx · docx · txt · md — 넣으면 빈 칸을 채운다</span></label>
+          <input type="file" id="planFile" accept=".hwpx,.docx,.txt,.md,.markdown,.csv" hidden>
+          <label class="afchk"><input type="checkbox" id="afOverwrite"><span>이미 적은 칸도 덮어쓰기</span></label>
+        </div>
+        <p class="tiprow"><span class="tipq" data-tip="t28" tabindex="0">설명</span></p>
+        <div id="afResult"></div>
+      </div>
+
+      <div class="formgrid">
+        <div class="field"><label for="f_event">행사명 <b>*</b></label><input type="text" id="f_event" placeholder="예) 2027 AI·ICT 기술전망 컨퍼런스"></div>
+        <div class="field"><label for="f_host">주최 · 주관</label><input type="text" id="f_host" placeholder="예) 과학기술정보통신부 · 정보통신기획평가원"></div>
+        <div class="field"><label for="f_date">일시</label><input type="text" id="f_date" placeholder="예) 2027년 3월 12일 오전 10시"></div>
+        <div class="field"><label for="f_place">장소</label><input type="text" id="f_place" placeholder="예) 서울 코엑스 그랜드볼룸"></div>
+        <div class="field"><label for="f_audience">핵심 청중</label><input type="text" id="f_audience" placeholder="예) 산학연 AI 연구자와 기업 관계자"></div>
+        <div class="field"><label for="f_vips">주요 참석자 · 직함</label><input type="text" id="f_vips" placeholder="예) 과기정통부 장관, 한국AI학회 회장"></div>
+        <div class="field"><label for="f_org">발화자 기관 · 직함 <b>*</b></label><input type="text" id="f_org" placeholder="예) 정보통신기획평가원장"></div>
+        <div class="field"><label for="f_name">발화자 성명</label><input type="text" id="f_name" placeholder="비우면 ○○○(확인 필요)로 남는다"></div>
+        <div class="field"><label for="f_type">말씀 유형 <b>*</b></label>
+          <select id="f_type">
+            <option value="opening">개회사</option>
+            <option value="congrats">축사</option>
+            <option value="welcome">환영사</option>
+            <option value="memorial">기념사</option>
+            <option value="encourage">격려사</option>
+            <option value="inaugural">취임사</option>
+            <option value="greeting">인사말씀·간담회</option>
+            <option value="interview">인터뷰 — 5.3 적용 예외</option>
+          </select>
+        </div>
+        <div class="field"><label for="f_min">목표 발표시간 <span style="font-weight:500; color:var(--muted)">— 선택</span></label>
+          <select id="f_min">
+            <option value="" selected>미지정 — 분량 판정 생략(1.4 ⑤)</option>
+            <option value="3">3분 — 840자 (충족 672~840)</option>
+            <option value="5">5분 — 1,400자 (충족 1,120~1,400)</option>
+            <option value="7">7분 — 1,960자 (충족 1,568~1,960)</option>
+          </select>
+        </div>
+        <div class="field"><label for="f_purpose">발언 목적 — 1차 발언 기능</label><input type="text" id="f_purpose" placeholder="예) 워크숍 개회를 선언하고 참여를 당부한다"></div>
+        <div class="field"><label for="f_role">기관장 역할</label>
+          <select id="f_role">
+            <option value="">— 고르지 않음</option>
+            <option value="개회 선언">개회 선언</option>
+            <option value="축하">축하</option>
+            <option value="환영">환영</option>
+            <option value="격려">격려</option>
+            <option value="의견청취">의견청취</option>
+          </select>
+        </div>
+        <div class="field"><label for="f_format">산출 형식</label>
+          <select id="f_format"><option value="hwpx">hwpx</option><option value="docx">docx</option></select>
+        </div>
+        <div class="field"><label for="f_filename">파일명</label><input type="text" id="f_filename" placeholder="예) 2027_AIICT_컨퍼런스_개회사_초안"></div>
+        <div class="field" style="grid-column:1/-1">
+          <label style="font-weight:700; color:var(--ink)"><input type="checkbox" id="f_fill" style="width:auto; margin-right:6px; vertical-align:-1px">목표 글자수까지 채우기 <span style="font-weight:500; color:var(--muted)">— 문단 성격(도입·본론·마무리)에 맞는 「자리 지킴 문장」을 붙인다</span></label>
+          <p class="tiprow"><span class="tipq" data-tip="t26" tabindex="0">설명</span></p>
+        </div>
+        <div class="field wide"><label for="f_msg">핵심 메시지 (One Message) — 한 문장</label><input type="text" id="f_msg" placeholder="예) AI 경쟁력은 결국 사람과 데이터를 잇는 현장에서 갈립니다"></div>
+        <div class="field"><label for="f_prog">정책 · 사업명</label><input type="text" id="f_prog" placeholder="예) AI 반도체 혁신사업"></div>
+        <div class="field"><label for="f_fig">대표 수치 (1~2개)</label><input type="text" id="f_fig" placeholder="예) 지난해 1,200억 원 지원, 참여기업 84개사"></div>
+      </div>
+
+      <div class="opts" style="margin-top:20px">
+        <button class="btn primary" id="genBtn">초안 만들기</button>
+        <button class="btn" id="aiBtn" title="입력한 내용을 요청서로 만들어 복사한다 — 채팅창에 붙여넣으면 AI가 원고를 써 준다">AI에게 넘기기</button>
+        <button class="btn" id="sendBtn">검사 도구로 보내기</button>
+        <button class="btn ghost" id="clearBtn">입력 비우기</button>
+      </div>
+      <p class="tiprow"><span class="tipq" data-tip="t8" tabindex="0">설명</span></p>
+
+      <div id="briefBox" style="display:none; margin-top:14px">
+        <div class="pcard" style="--pbg:#F2EFFA; --pbd:#D8CFEF; --pbar:#6B54A8; --pink:#2A1F4D; --pmuted:#645A85">
+          <div class="phead">
+            <span class="plabel">AI 원고 요청서</span>
+            <span class="pfin" style="font-size:11.5px; color:#645A85; font-weight:600">이 글을 복사해 채팅창에 붙여넣으면 AI가 원고를 씁니다</span>
+            <span class="pmeta">
+              <button class="btn" id="briefCopy" style="padding:3px 10px; font-size:11.5px">복사</button>
+              <button class="btn" id="briefSave" style="padding:3px 10px; font-size:11.5px">파일로 저장</button>
+            </span>
+          </div>
+          <div style="padding:10px 12px">
+            <textarea id="briefText" readonly style="width:100%; min-height:230px; border:1px solid #D8CFEF; border-radius:8px; padding:10px 12px; font-size:12px; line-height:1.75; color:#2A1F4D; background:#fff; resize:vertical; font-family:inherit"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div id="draftOut"></div>
+    </div>
+  </div>
+
+  <!-- ── 전체 원고 · 저장 ───────────────────────────────── -->
+  <div class="tool" id="fullWrap" style="display:none">
+    <div class="head">
+      <h3>전체 원고 확인 · 고치기 · 저장 <span class="tipq" data-tip="t2" tabindex="0">설명</span></h3>
+    </div>
+    <div class="body">
+      <textarea id="fullDraft" style="min-height:320px; font-size:14px; line-height:1.85"></textarea>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px">
+        <button class="btn" id="fdCopy">전체 복사</button>
+        <button class="btn" id="fdCheck">이 원고 검사</button>
+        <button class="btn" id="fdTxt">txt로 저장</button>
+        <button class="btn primary" id="fdHwpx" data-manual="1">원고 hwpx · 10-1 양식</button>
+        <button class="btn" data-manual="1">원고 docx</button>
+        <button class="btn" data-manual="1">큐카드 hwpx · 10-2</button>
+        <span style="color:var(--muted); font-size:12px">※ 큐카드는 <b>최종본 단계에서만</b> 나타난다 — 말씀자료에만 쓰고, 인터뷰·원고가 빈 경우에는 나오지 않는다(기준본 10-2)</span>
+        <span id="fdStat" style="align-self:center; margin-left:auto; color:var(--muted); font-size:12.5px"></span>
+      </div>
+      <p class="tiprow"><span class="tipq" data-tip="t9" tabindex="0">설명</span></p>
+    </div>
+  </div>
+
+  <!-- ── 최신 동향 반영 ─────────────────────────────────── -->
+  <div class="tool">
+    <div class="head">
+      <h3>최신 동향 · 이슈 반영 <span class="tipq" data-tip="t3" tabindex="0">설명</span></h3>
+    </div>
+    <div class="body">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px">
+        <button class="btn primary" id="trendBtn">검색어 만들기</button>
+        <span style="align-self:center; color:var(--muted); font-size:12.5px">행사명·정책·분야에서 검색어를 뽑아 새 창으로 연다</span>
+      </div>
+      <div id="trendOut"></div>
+      <div style="margin-top:16px">
+        <label for="trendPaste" style="font-weight:700; font-size:13.5px">확인한 문장 붙여넣기</label>
+        <p class="tiprow"><span class="tipq" data-tip="t27" tabindex="0">설명</span></p>
+        <textarea id="trendPaste" style="min-height:110px" placeholder="예) 2026년 11월 기준 국내 AI 인재 양성 프로그램 참여기업은 1,200개사다. (출처: ○○부 보도자료, 2026.11.○.)"></textarea>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px">
+          <button class="btn" id="trendAdd">원고 끝에 「동향」 문단으로 넣기</button>
+        </div>
+        <div id="trendMsg" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  </section>
+
+  <section class="panel" id="tab-4" role="tabpanel" aria-labelledby="tabbtn-4">
+  <h2 style="margin-bottom:18px"><span class="num">4</span>원고 검사 도구 <span class="tipq" data-tip="t23" tabindex="0">설명</span></h2>
+
+  <div class="tool">
+    <div class="head">
+      <div style="display:flex; align-items:flex-start; gap:12px">
+        <div style="flex:1">
+          <h3 style="margin:0 0 3px">원고 붙여넣기</h3>
+          <p style="margin:0">아래 칸의 글이 모든 검사에 함께 쓰인다.</p>
+        </div>
+        <button class="btn" id="pullDraft" title="초안 화면에서 만든 글을 이 칸으로 가져온다" style="flex-shrink:0">초안 가져오기</button>
+      </div>
+    </div>
+    <div class="body">
+      <textarea id="src" placeholder="검사할 원고를 붙여넣으세요.&#10;&#10;예) 존경하는 내외 귀빈 여러분, 바쁘신 가운데 이 자리에 함께해 주신 모든 분께 감사드립니다. …"></textarea>
+
+      <div class="opts">
+        <span class="lab">목표 발표시간</span>
+        <div class="radios" id="targetRadios">
+          <label><input type="radio" name="tg" value="0" checked><span>미지정</span></label>
+          <label><input type="radio" name="tg" value="3"><span>3분</span></label>
+          <label><input type="radio" name="tg" value="5"><span>5분</span></label>
+          <label><input type="radio" name="tg" value="7"><span>7분</span></label>
+          <label><input type="radio" name="tg" value="custom"><span>직접</span></label>
+          <input type="number" id="customMin" min="0.5" step="0.5" placeholder="분" disabled>
+        </div>
+      </div>
+
+      <div class="opts">
+        <span class="lab">글의 종류</span>
+        <div class="radios">
+          <label><input type="radio" name="kd" checked><span>말씀자료</span></label>
+          <label><input type="radio" name="kd"><span>인터뷰 답변</span></label>
+        </div>
+      </div>
+
+      <div class="opts" id="cantCutRow" style="display:none">
+        <label style="display:flex; align-items:center; gap:8px; font-size:13.5px; cursor:pointer">
+          <input type="checkbox" id="cantCut">
+          <span>호명·예우·프로그램 안내 때문에 더 줄일 수 없다</span>
+        </label>
+        <input type="text" id="cantCutWhy" placeholder="무엇이 몇 줄을 차지하는지 (예: 내빈 호명 8명, 프로그램 안내 3줄)" style="flex:1; min-width:240px; padding:7px 11px; border:1px solid var(--line); border-radius:7px; font-family:inherit; font-size:13px; display:none">
+      </div>
+
+      <div class="results">
+        <div class="res"><div class="k">공백 제외 글자 수 <span style="color:var(--accent)">(판정 기준)</span></div><div class="v" id="nNoSpace">0</div><div class="s" id="nSpace">공백 포함 0자</div></div>
+        <div class="res"><div class="k">예상 발화시간 (280자/분)</div><div class="v" id="t280">0분 0초</div><div class="s" id="tTarget">목표 미지정</div></div>
+        <div class="res"><div class="k">참고값 — 세 열</div><div class="v" style="font-size:15px; line-height:1.75" id="threeCols">300자/분 — · 280자/분 — · 260자/분 —</div><div class="s">판정은 280 한 값으로만 한다</div></div>
+      </div>
+
+      <div class="verdict v-gray" id="verdict">
+        <div class="tag">분량 충족 판정</div>
+        <div class="big" id="verdictBig">판정 생략</div>
+        <div class="why" id="verdictWhy">목표 발표시간이 지정되지 않았다. 기준본 1.4 ⑤ 갈래에 따라 판정하지 않고 세 열 참고값만 낸다.</div>
+      </div>
+
+      <div class="note" id="ratioLine"></div>
+    </div>
+  </div>
+
+  <div class="tool" style="margin-top:16px">
+    <div class="head">
+      <h3>금칙·상투 표현 검사 <span class="tipq" data-tip="t4" tabindex="0">설명</span></h3>
+    </div>
+    <div class="body">
+      <div id="bannedResult"><div class="empty">원고를 붙여넣으면 검사한다.</div></div>
+      <div id="bannedPreview"></div>
+
+      <div class="banned-group">
+        <h4><span class="aftag">A</span> 도입·예우 — 쓰지 않는다 <span style="font-weight:500; color:var(--muted); font-size:12px">G-01~G-04 · 판정 delivery-review</span></h4>
+        <div class="chips" id="g1"></div>
+      </div>
+      <div class="banned-group">
+        <h4><span class="aftag">C</span> 시의성 대체재 — 이 표현만으로 Why Now를 설명하지 않는다 <span style="font-weight:500; color:var(--muted); font-size:12px">G-11~G-14 · 판정 message-design</span></h4>
+        <div class="chips" id="g2"></div>
+      </div>
+      <div class="banned-group">
+        <h4><span class="aftag">D</span> 최상급 — 평가 주체·비교 범위·기준 시점이 모두 확인되어야 한다 <span style="font-weight:500; color:var(--muted); font-size:12px">G-15 · 판정 risk-review</span></h4>
+        <div class="chips" id="g3"></div>
+      </div>
+      <div class="banned-group">
+        <h4><span class="aftag">B</span> 권한 밖 약속 — 권한 4분류 1·2 + 공식 근거가 있을 때만 <span style="font-weight:500; color:var(--muted); font-size:12px">G-05~G-10 · 판정 risk-review</span></h4>
+        <div class="chips" id="g4"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tool" style="margin-top:16px">
+    <div class="head">
+      <h3>문장 길이 검사 <span class="tipq" data-tip="t5" tabindex="0">설명</span></h3>
+    </div>
+    <div class="body">
+      <div id="sentenceResult"><div class="empty">원고를 붙여넣으면 검사한다.</div></div>
+    </div>
+  </div>
+
+  </section>
+
+  
+
+  <div class="pager">
+    <button id="prevBtn" disabled><span class="dir">◀ 이전</span><span id="prevLabel">—</span></button>
+    <span class="mid" id="pagerMid">1 / 4</span>
+    <button id="nextBtn"><span id="nextLabel">—</span><span class="dir">다음 ▶</span></button>
+  </div>
+
+  <p class="fine">
+    이 문서는 매뉴얼판입니다 — 개요와 요청 유형을 포함합니다. 실제 업무용 화면은 <a href="index.html" style="color:var(--accent)">index.html</a>이며, 매뉴얼 항목은 그 화면에서 빠져 있습니다.<br>
+    근거 — 기관장 말씀자료 통합 작성 스킬 기준본 <b>v1.1s</b> (2026-12-01 개정) ·
+    1.4 분량 기준 / 2장 요청 유형 / 3장 운영모드 / 4장 5단계 / B3-1 첫 인사·화자 소개 / 7장 금칙표현 / 9.3-1 경량 검증 / 10장 작성양식 / 13장 변경 이력.
+    이 화면은 최소판이며, 계산·검사 로직은 기준본 조항을 그대로 옮긴 것이다.
+  </p>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // 기준본 7장 단일 목록 (G-01 ~ G-15) — 등급 A/B/C/D 와 판정 자리를 함께 적는다.
+  // 한 문단에 A등급이 3개 이상 모이면 표현을 바꾸는 것으로 끝내지 않고 그 문단을 다시 쓴다(7.3-3).
+  var BANNED = [
+    {g:1, grade:"A", name:"도입·예우 — 쓰지 않는다", place:"delivery-review", items:[
+      {id:"G-01", t:"바쁘신 가운데"}, {id:"G-02", t:"귀한 시간을 내어"},
+      {id:"G-03", t:"자리를 빛내주신"}, {id:"G-04", t:"내외 귀빈 여러분"}]},
+    {g:2, grade:"C", name:"시의성 대체재 — 이 표현만으로 Why Now를 설명하지 않는다", place:"message-design", items:[
+      {id:"G-11", t:"인류 역사상 가장 빠른"}, {id:"G-12", t:"기술의 변곡점"},
+      {id:"G-13", t:"AI 대전환"}, {id:"G-14", t:"패러다임 전환"}]},
+    {g:3, grade:"D", name:"최상급 — 평가 주체·비교 범위·기준 시점이 모두 확인되어야 한다", place:"risk-review", items:[
+      {id:"G-15", t:"세계 최초"}, {id:"G-15", t:"세계 최고"},
+      {id:"G-15", t:"유일"}, {id:"G-15", t:"가장 빠른"}]},
+    {g:4, grade:"B", name:"권한 밖 약속 — 권한 4분류 1·2 + 공식 근거가 있을 때만", place:"risk-review", items:[
+      {id:"G-05", t:"약속드립니다"}, {id:"G-06", t:"전폭적으로 지원하겠습니다"},
+      {id:"G-07", t:"반드시 추진하겠습니다"}, {id:"G-08", t:"차질 없이 시행하겠습니다"},
+      {id:"G-09", t:"확대하겠습니다"}, {id:"G-10", t:"보장하겠습니다"}]}
+  ];
+
+  var src = document.getElementById("src");
+  var customMin = document.getElementById("customMin");
+  var cantCutRow = document.getElementById("cantCutRow");
+  var cantCut = document.getElementById("cantCut");
+  var cantCutWhy = document.getElementById("cantCutWhy");
+
+  // 금칙 chips 미리 그리기
+  BANNED.forEach(function(g){
+    var box = document.getElementById("g"+g.g);
+    g.items.forEach(function(it){
+      var s = document.createElement("span");
+      s.className = "chip" + (g.grade === "A" ? " ga" : "");
+      s.setAttribute("data-item", it.t);
+      s.setAttribute("data-grade", g.grade);
+      s.title = it.id + " · " + g.grade + "등급 · 판정 " + g.place;
+      s.textContent = g.grade + " · " + it.t;
+      box.appendChild(s);
+    });
+  });
+
+  function nospace(t){ return t.replace(/\s/g,"").length; }
+
+  function fmt(sec){
+    sec = Math.round(sec);
+    var m = Math.floor(sec/60), s = sec%60;
+    return m + "분 " + s + "초";
+  }
+
+  function targetMinutes(){
+    var v = document.querySelector('input[name="tg"]:checked').value;
+    if(v === "custom"){
+      var n = parseFloat(customMin.value);
+      return (isFinite(n) && n > 0) ? n : null;
+    }
+    var f = parseFloat(v);
+    return (isFinite(f) && f > 0) ? f : null;
+  }
+
+  function verdictClass(kind){
+    var el = document.getElementById("verdict");
+    el.className = "verdict " + kind;
+  }
+
+
+
+
+  function render(){
+    var t = src.value || "";
+    var ns = nospace(t);
+
+    document.getElementById("nNoSpace").textContent = ns.toLocaleString();
+    document.getElementById("nSpace").textContent = "공백 포함 " + t.length.toLocaleString() + "자";
+
+    // 세 열
+    var c300 = ns/300*60, c280 = ns/280*60, c260 = ns/260*60;
+    document.getElementById("threeCols").textContent =
+      "300자/분 " + fmt(c300) + " · 280자/분 " + fmt(c280) + " · 260자/분 " + fmt(c260);
+    document.getElementById("t280").textContent = fmt(c280);
+
+    var tm = targetMinutes();
+    var big = document.getElementById("verdictBig");
+    var why = document.getElementById("verdictWhy");
+    var tgtEl = document.getElementById("tTarget");
+    var ratioEl = document.getElementById("ratioLine");
+
+    if(tm === null){
+      cantCutRow.style.display = "none";
+      tgtEl.textContent = "목표 미지정";
+      verdictClass("v-gray");
+      big.textContent = "⑤ 판정 생략";
+      why.textContent = "목표 발표시간이 지정되지 않았다. 기준본 1.4 ⑤ 갈래에 따라 판정하지 않고 세 열 참고값만 낸다. humanizer 권장 길이로 대신 판정하지 않는다.";
+      ratioEl.textContent = "";
+      return;
+    }
+
+    var targetChars = tm * 280;
+    var low = targetChars * 0.8;
+    var ratio = ns / targetChars * 100;
+    tgtEl.textContent = "목표 " + tm + "분 · 목표 " + Math.round(targetChars).toLocaleString() + "자";
+
+    cantCutRow.style.display = "flex";
+    cantCutWhy.style.display = cantCut.checked ? "block" : "none";
+
+    ratioEl.textContent = "목표 대비 " + ratio.toFixed(1) + "% · 하한 " + Math.round(low).toLocaleString()
+      + "자 / 상한 " + Math.round(targetChars).toLocaleString() + "자";
+
+    if(ns === 0){
+      verdictClass("v-gray");
+      big.textContent = "원고 없음";
+      why.textContent = "검사할 글이 없다.";
+      return;
+    }
+
+    if(ratio > 100){
+      var over = Math.round(ns - targetChars);
+      if(cantCut.checked){
+        var r = cantCutWhy.value.trim();
+        verdictClass("v-warn");
+        big.textContent = "③ 통과 + 확인 필요";
+        why.textContent = "상한을 " + over.toLocaleString() + "자 넘었다. 호명·예우·프로그램 안내 때문에 축약이 불가하다고 판정했다 — "
+          + (r ? "사유: " + r : "사유를 반드시 한 줄 적어야 한다(무엇이 몇 줄을 차지하는지).");
+      } else {
+        verdictClass("v-bad");
+        big.textContent = "② 보완 (되돌이)";
+        why.textContent = "상한을 " + over.toLocaleString() + "자 넘었다. 우선순위가 낮은 문장부터 줄이고 다시 재야 한다. 줄일 수 없다면 위의 체크를 켜고 사유를 적는다.";
+      }
+    } else if(ratio >= 80){
+      verdictClass("v-ok");
+      big.textContent = "① 충족 → 통과";
+      why.textContent = "목표의 " + ratio.toFixed(1) + "%로 80~100% 구간 안에 있다. 그대로 넘긴다.";
+    } else {
+      verdictClass("v-warn");
+      big.textContent = "④ 미달 → 확인 필요";
+      why.textContent = "하한에 " + Math.round(low - ns).toLocaleString() + "자 모자란다. 채울 사실이 있는지 확인한다. 지어내지 않는다.";
+    }
+
+    // ── 미달이면 보완 도구를 연다 ─────────────────────────
+    var gap = Math.round(low - ns);
+    var fix = document.getElementById("fixBox");
+    if(!fix) return;
+    if(ratio >= 80 || tm === null){
+      fix.style.display = "none";
+      return;
+    }
+    fix.style.display = "block";
+    var secShort = Math.round(gap / 280 * 60);
+    document.getElementById("fixNeed").textContent =
+      "부족 " + gap.toLocaleString() + "자 · 약 " + Math.floor(secShort/60) + "분 " + (secShort%60) + "초";
+    document.getElementById("fixWhy").innerHTML = ratio < 60
+      ? "<b>근사치에도 못 미친다.</b> 지금 원고는 목표의 " + ratio.toFixed(1) + "%다. 문단이 모자라거나 문장이 짧다 — 아래 「자리 지킴 문장 채우기」로 길이를 맞춘 뒤 <b>내용을 실제 사실로 바꿔야</b> 한다."
+      : "80% 아래다. 채울 사실이 있으면 넣고, 없으면 자리 지킴 문장으로 길이를 맞춘다.";
+    document.getElementById("fixSuggest").innerHTML = suggestHtml(gap);
+  }
+
+  // 부족분을 채울 문장 후보 — 사실을 만들지 않는 일반론만
+  var FIX_POOL = [
+    "이 자리에 오기까지 각자의 시간이 있었을 것입니다.",
+    "각자의 자리에서 쌓아 온 경험이 오늘의 바탕이 되었습니다.",
+    "말씀을 준비하면서 현장의 목소리를 다시 들었습니다.",
+    "한 사람의 판단보다 여러 사람의 확인이 정확합니다.",
+    "방향이 맞으면 속도는 뒤에서 따라옵니다.",
+    "작은 합의가 오래 남는 경우가 많습니다.",
+    "서로의 경험을 겹쳐 보면 빈틈이 보입니다.",
+    "지금 확인하지 않은 것은 다음 자리에서 확인하면 됩니다.",
+    "이야기를 나누는 것만으로도 절반은 풀립니다.",
+    "우리가 함께 세운 기준이 다음 사람의 출발점이 됩니다.",
+    "한 번의 논의로 끝내지 않겠습니다.",
+    "현장에서 통하지 않는 계획은 오래가지 못합니다.",
+    "서로 다른 속도를 존중하는 것이 협력의 시작입니다.",
+    "확인된 것부터 차례로 하겠습니다.",
+    "말보다 순서가 중요할 때가 있습니다.",
+    "오늘의 대화가 내일의 업무가 되도록 하겠습니다.",
+    "기대와 우려를 함께 말씀해 주시면 좋겠습니다.",
+    "하고 있는 일과 하지 못하는 일을 함께 말씀드리겠습니다.",
+    "서로의 자리가 다르기 때문에 확인할 것이 남습니다.",
+    "한 번 더 물어보는 것이 빠른 길일 때가 있습니다.",
+    "정해진 것과 정해야 할 것을 나눠 두겠습니다.",
+    "현장의 이야기를 정책의 문장으로 옮기는 일을 계속하겠습니다.",
+    "여기 계신 분들이 곧 다음 단계의 기준이 됩니다.",
+    "짧게 말하고 오래 듣겠습니다.",
+    "오늘 여기서 정한 것이 다음 회의의 안건이 되지 않도록 하겠습니다.",
+    "각 기관이 따로 하던 일을 한 번 맞춰 보는 것만으로도 값이 있습니다.",
+    "좋은 계획은 현장에서 한 번 부딪혀 봐야 완성됩니다.",
+    "우리 기관도 배우는 자리로 오늘을 쓰겠습니다.",
+    "서로의 어려움을 먼저 말할 수 있는 자리가 되면 좋겠습니다.",
+    "확인되지 않은 것을 확정된 것처럼 말하지 않겠습니다.",
+    "다음 자리에서 더 구체적인 숫자로 다시 뵙겠습니다.",
+    "말씀을 준비하면서 현장의 목소리를 다시 들었습니다.",
+    "한 사람의 판단보다 여러 사람의 확인이 정확합니다.",
+    "방향이 맞으면 속도는 뒤에서 따라옵니다.",
+    "작은 합의가 오래 남는 경우가 많습니다.",
+    "서로의 경험을 겹쳐 보면 빈틈이 보입니다.",
+    "지금 확인하지 않은 것은 다음 자리에서 확인하면 됩니다.",
+    "이야기를 나누는 것만으로도 절반은 풀립니다.",
+    "우리가 함께 세운 기준이 다음 사람의 출발점이 됩니다.",
+    "한 번의 논의로 끝내지 않겠습니다.",
+    "현장에서 통하지 않는 계획은 오래가지 못합니다.",
+    "서로 다른 속도를 존중하는 것이 협력의 시작입니다.",
+    "확인된 것부터 차례로 하겠습니다.",
+    "말보다 순서가 중요할 때가 있습니다.",
+    "오늘의 대화가 내일의 업무가 되도록 하겠습니다.",
+    "기대와 우려를 함께 말씀해 주시면 좋겠습니다."
+  ];
+  function suggestHtml(gap){
+    var need = Math.max(1, Math.ceil(gap / 55));
+    var picks = [];
+    for(var i = 0; i < Math.min(need, FIX_POOL.length); i++) picks.push(FIX_POOL[i]);
+    var out = '<p style="margin:8px 0 6px"><b>채울 후보 ' + picks.length + '문장</b> (약 '
+      + (picks.length * 55) + '자) — <b>사실이 없는 일반론</b>이다. 그대로 쓰면 길이만 맞고 내용은 비어 있으니, 가능하면 실제 사례·수치로 바꿔라.</p>'
+      + '<ul class="tight" style="margin:0 0 8px">';
+    picks.forEach(function(p){ out += '<li>' + p + '</li>'; });
+    out += '</ul>';
+    return out;
+  }
+
+  // 초안 가져오기 — 초안 화면의 글을 검사 칸으로 옮긴다
+  var pullBtn = document.getElementById("pullDraft");
+  if(pullBtn && !pullBtn.__bound){
+    pullBtn.__bound = true;
+    pullBtn.addEventListener("click", function(){
+      var fd = document.getElementById("fullDraft");
+      var t = (fd && fd.value.trim()) ? fd.value : (window.__lastPlain || "");
+      if(!t.trim()){
+        alert("가져올 초안이 없습니다. 위 「1. 초안 만들기」에서 먼저 초안을 만들어 주세요.");
+        return;
+      }
+      src.value = t;
+      src.dispatchEvent(new Event("input"));
+      src.focus();
+      var old = pullBtn.textContent;
+      pullBtn.textContent = "가져옴 ✓";
+      setTimeout(function(){ pullBtn.textContent = old; }, 1500);
+    });
+  }
+
+  // 보완 실행 — 부족분을 문단 끝에 나눠 붙이고 다시 검사
+  var fixBtn = document.getElementById("fixRun");
+  if(fixBtn && !fixBtn.__bound){
+    fixBtn.__bound = true;
+    fixBtn.addEventListener("click", function(){
+      var t = src.value || "";
+      var ns0 = nospace(t);
+      var tm0 = targetMinutes();
+      if(tm0 === null) return;
+      var gap = Math.round(tm0 * 280 * 0.8) - ns0;
+      if(gap <= 0) return;
+      var paras = t.split(/\n\s*\n/).map(function(p){ return p.trim(); }).filter(Boolean);
+      if(!paras.length) return;
+      var used = {}, added = 0, uniq = [];
+      // 뒤쪽 문단부터 한 문장씩 붙여 고르게 늘린다 — 같은 문장은 두 번 쓰지 않는다
+      var idx = paras.length - 1, k = 0;
+      while(nospace(paras.join("\n\n")) < tm0 * 280 * 0.92 && k < FIX_POOL.length){
+        var p = FIX_POOL[k];
+        if(!used[p] && paras[idx].indexOf(p) === -1){
+          paras[idx] = paras[idx] + " " + p;
+          used[p] = 1; added++; uniq.push(p);
+        }
+        idx = (idx - 1 + paras.length) % paras.length;
+        k++;
+      }
+      var still = Math.round(tm0 * 280 * 0.8) - nospace(paras.join("\n\n"));
+      src.value = paras.join("\n\n");
+      src.dispatchEvent(new Event("input"));
+      document.getElementById("fixResult").innerHTML =
+        '<div class="verdict v-ok" style="margin-top:12px"><div class="tag">보완 실행</div>'
+        + '<div class="big" style="font-size:16px">' + added + '문장을 붙였다 · ' + nospace(src.value).toLocaleString()
+        + '자 (이전 ' + ns0.toLocaleString() + '자)</div>'
+        + '<div class="why">'
+        + (still > 0
+            ? '아직 하한에 <b>' + still.toLocaleString() + '자</b> 모자란다 — 자리 지킴 문장으로 더 채우지 않았다(같은 말을 늘어놓으면 원고가 죽는다). <b>실제 사실·사례로 채워야 하는 자리</b>다.'
+            : '길이는 맞췄다. <b>붙인 ' + added + '문장은 일반론</b>이므로 실제 사례·수치로 바꿔야 원고가 산다.')
+        + ' 다 바꾼 뒤 금칙·문장 길이를 다시 본다(위 검사는 자동으로 다시 돌았다).</div></div>';
+    });
+  }
+
+  // 금칙 검사
+  function renderBanned(){
+    var t = src.value || "";
+    var hits = [];
+    BANNED.forEach(function(g){
+      g.items.forEach(function(it){
+        var from = 0, idx;
+        while((idx = t.indexOf(it.t, from)) !== -1){
+          hits.push({item:it.t, id:it.id, grade:g.grade, place:g.place,
+                     start:idx, end:idx + it.t.length, group:g.name});
+          from = idx + it.t.length;
+        }
+      });
+    });
+
+    // 칩 상태
+    var hitNames = {};
+    hits.forEach(function(h){ hitNames[h.item] = (hitNames[h.item]||0)+1; });
+    document.querySelectorAll(".chip").forEach(function(c){
+      var n = hitNames[c.getAttribute("data-item")] || 0;
+      c.classList.toggle("hit", n > 0);
+      var base = c.getAttribute("data-item");
+      var gr = c.getAttribute("data-grade") || "";
+      c.textContent = (gr ? gr + " · " : "") + base + (n > 0 ? " ×" + n : "");
+    });
+
+    var box = document.getElementById("bannedResult");
+    var prev = document.getElementById("bannedPreview");
+
+    if(!t.trim()){
+      box.innerHTML = '<div class="empty">원고를 붙여넣으면 검사한다.</div>';
+      prev.innerHTML = "";
+      return;
+    }
+
+    if(hits.length === 0){
+      box.innerHTML = '<div class="verdict v-ok" style="margin-top:0"><div class="tag">금칙 검사</div>'
+        + '<div class="big">해당 없음</div><div class="why">기준본 7장 기본 목록의 표현이 발견되지 않았다. '
+        + '다만 목록은 지식 관리로 갱신되므로, 최신 목록과 함께 보아야 한다.</div></div>';
+      prev.innerHTML = "";
+      return;
+    }
+
+    var uniq = Object.keys(hitNames).length;
+    box.innerHTML = '<div class="verdict v-bad" style="margin-top:0"><div class="tag">금칙 검사</div>'
+      + '<div class="big">' + hits.length + '건 · ' + uniq + '종 발견</div>'
+      + '<div class="why">금칙 표현은 검수표의 <b>삭제</b> 칸에만 적고 보존 칸에는 적지 않는다. '
+      + '보존으로 적히면 다음 회차 원고 담당이 허용으로 읽는다.</div></div>';
+
+    // 지적 목록 — G 번호·등급·판정 자리를 함께 적는다 (기준본 7.2)
+    var rowsHtml = '<table style="margin-top:12px"><thead><tr>'
+      + '<th style="width:74px" class="c">번호</th><th style="width:44px" class="c">등급</th>'
+      + '<th>표현</th><th style="width:60px" class="c">횟수</th><th style="width:150px">판정 자리</th></tr></thead><tbody>';
+    BANNED.forEach(function(g){
+      g.items.forEach(function(it){
+        var n = hitNames[it.t] || 0;
+        if(!n) return;
+        rowsHtml += '<tr><td class="c"><b>' + it.id + '</b></td><td class="c">' + g.grade
+          + '</td><td>' + esc(it.t) + '</td><td class="c">' + n
+          + '</td><td>' + g.place + '</td></tr>';
+      });
+    });
+    rowsHtml += '</tbody></table>';
+
+    // A등급이 한 문단에 3개 이상 — 표현 교체가 아니라 문단을 다시 쓴다 (7.3-3)
+    var overParas = [];
+    t.split(/\n\s*\n|\n/).forEach(function(par, i){
+      var cnt = 0;
+      BANNED.filter(function(g){ return g.grade === "A"; }).forEach(function(g){
+        g.items.forEach(function(it){ cnt += par.split(it.t).length - 1; });
+      });
+      if(cnt >= 3) overParas.push({i:i+1, n:cnt});
+    });
+    if(overParas.length){
+      rowsHtml += '<div class="afwarn" style="background:var(--bad-bg); color:var(--bad); margin-top:12px">'
+        + '<b>A등급이 한 문단에 3개 이상 겹쳤다</b> — 표현을 하나씩 바꾸는 것으로 끝내지 않고 <b>그 문단을 다시 쓴다</b>(7.3-3). '
+        + overParas.map(function(o){ return o.i + '번째 문단 ' + o.n + '개'; }).join(' · ') + '</div>';
+    }
+    box.innerHTML += rowsHtml;
+
+    // 하이라이트
+    hits.sort(function(a,b){ return a.start - b.start; });
+    var out = "", cursor = 0;
+    hits.forEach(function(h){
+      if(h.start < cursor) return;
+      out += esc(t.slice(cursor, h.start));
+      out += "<mark>" + esc(t.slice(h.start, h.end)) + "</mark>";
+      cursor = h.end;
+    });
+    out += esc(t.slice(cursor));
+    prev.innerHTML = '<div class="sample">' + out + '</div>';
+  }
+
+  function esc(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  // 문장 길이
+  function renderSentences(){
+    var t = src.value || "";
+    var box = document.getElementById("sentenceResult");
+    if(!t.trim()){
+      box.innerHTML = '<div class="empty">원고를 붙여넣으면 검사한다.</div>';
+      return;
+    }
+    var parts = t.split(/[.!?。？！\n]+/).map(function(s){ return s.trim(); }).filter(function(s){ return s.length > 0; });
+    var lens = parts.map(function(s){ return nospace(s); });
+    var over60 = [], over50 = [];
+    parts.forEach(function(s, i){
+      var n = lens[i];
+      if(n > 60) over60.push({s:s, n:n});
+      else if(n > 50) over50.push({s:s, n:n});
+    });
+    var total = lens.reduce(function(a,b){ return a+b; }, 0);
+    var avg = lens.length ? (total/lens.length) : 0;
+    var max = lens.length ? Math.max.apply(null, lens) : 0;
+
+    var kind = over60.length ? "v-bad" : (over50.length ? "v-warn" : "v-ok");
+    var bigTxt = over60.length
+      ? "60자 초과 " + over60.length + "문장"
+      : (over50.length ? "50자 초과 " + over50.length + "문장 (권장 범위 밖)" : "모두 50자 이내");
+
+    var html = '<div class="verdict ' + kind + '" style="margin-top:0">'
+      + '<div class="tag">문장 길이</div>'
+      + '<div class="big">' + bigTxt + '</div>'
+      + '<div class="why">문장 ' + parts.length + '개 · 평균 ' + avg.toFixed(1) + '자 · 최장 ' + max
+      + '자 (공백 제외). 30~50자 권장, 60자 초과는 분리 후보.</div></div>';
+
+    if(over60.length){
+      html += '<ul class="tight">' + over60.map(function(o){
+        return '<li><b>' + o.n + '자</b> — ' + esc(o.s.length > 90 ? o.s.slice(0,90)+"…" : o.s) + '</li>';
+      }).join("") + '</ul>';
+    }
+    box.innerHTML = html;
+  }
+
+  function renderAll(){ render(); renderBanned(); renderSentences(); }
+
+  src.addEventListener("input", renderAll);
+
+  document.querySelectorAll('input[name="tg"]').forEach(function(r){
+    r.addEventListener("change", function(){
+      customMin.disabled = (r.value !== "custom") || !r.checked;
+      if(r.value === "custom") customMin.focus();
+      render();
+    });
+  });
+  customMin.addEventListener("input", render);
+  cantCut.addEventListener("change", render);
+  cantCutWhy.addEventListener("input", render);
+
+  renderAll();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var val = function(id){ var e=$(id); return e ? e.value.trim() : ""; };
+  var PH = function(s){ return "[확인 필요: " + s + "]"; };
+
+  function jong(w){
+    var s = String(w).replace(/[)\]\s]+$/, "");
+    if(!s.length) return null;
+    var ch = s.charCodeAt(s.length-1);
+    if(ch < 0xAC00 || ch > 0xD7A3) return null;
+    return (ch - 0xAC00) % 28 !== 0;
+  }
+  function J(w, pair){
+    var j = jong(w);
+    return w + (j === null ? pair[1] : (j ? pair[0] : pair[1]));
+  }
+
+  // B3-1 — 인사 직후 화자 소개 한 문장. 성명이 비면 ○○○(확인 필요)로 남긴다.
+  function introOf(){
+    var org = val("f_org") || "○○○(기관) ○○○(직함)";
+    var nm  = val("f_name") || "○○○(확인 필요)";
+    return org + " " + nm + "입니다.";
+  }
+
+  function ctx(){
+    return {
+      event: val("f_event") || PH("행사명"),
+      host: val("f_host") || PH("주최·주관"),
+      date: val("f_date") || PH("일시"),
+      place: val("f_place") || PH("장소"),
+      aud: val("f_audience") || PH("핵심 청중"),
+      vips: val("f_vips"),
+      org: val("f_org"),
+      name: val("f_name"),
+      msg: val("f_msg") || PH("핵심 메시지"),
+      prog: val("f_prog") || PH("정책·사업명"),
+      fig: val("f_fig") || PH("대표 수치"),
+      purpose: val("f_purpose"),
+      role: val("f_role"),
+      format: ($("f_format") ? $("f_format").value : "hwpx"),
+      filename: val("f_filename"),
+      intro: introOf(),
+      min: parseFloat($("f_min").value) || 0,
+      type: $("f_type").value,
+      empty: {
+        event: !val("f_event"), host: !val("f_host"), date: !val("f_date"),
+        place: !val("f_place"), aud: !val("f_audience"), msg: !val("f_msg"),
+        prog: !val("f_prog"), fig: !val("f_fig")
+      }
+    };
+  }
+
+  // ── 문단 블록 ────────────────────────────────────────────
+  // fn = 문장기능 8종, tier = 1(3분부터) 2(5분부터) 3(7분만), w = 비중
+
+  var B = {
+    honor: function(c){
+      var s = [];
+      // ① 첫 인사 — B3-1: 청중·행사 성격에 맞춰 고른다. 고정 문구를 쓰지 않는다.
+      if(c.vips) s.push("존경하는 " + c.vips + " 여러분, 그리고 " + c.aud + " 여러분, 반갑습니다.");
+      else s.push("존경하는 " + c.aud + " 여러분, 반갑습니다.");
+      // ② 화자 소개 — B3-1: 인사 직후 별도 문장. 미정이면 ○○○(확인 필요).
+      s.push(c.intro);
+      // ③ 감사·예우
+      s.push(c.event + " 개최를 맞아 이 자리에 함께해 주신 여러분께 감사드립니다.");
+      s.push("먼 곳에서 오신 분들까지 함께해 주셔서 이 자리가 더욱 뜻깊습니다.");
+      return s;
+    },
+    whynow: function(c){
+      return [
+        J(c.prog,"을를") + " 둘러싼 환경이 빠르게 바뀌고 있습니다.",
+        "기술과 정책이 함께 움직이면서 현장에서 체감하는 속도도 달라졌습니다.",
+        "그래서 지금 이 자리에서 방향을 함께 확인할 필요가 있습니다."
+      ];
+    },
+    onemsg: function(c){
+      return [
+        "오늘 여러분께 드리고 싶은 말씀은 한 가지입니다.",
+        c.msg,
+        "이 한 가지가 오늘 이 자리의 중심입니다."
+      ];
+    },
+    eventmeaning: function(c){
+      return [
+        "오늘 " + J(c.event,"은는") + " 그 변화를 함께 확인하는 자리입니다.",
+        "발표와 논의를 통해 " + J(c.aud,"이가") + " 서로의 경험을 나누게 됩니다.",
+        "이 자리가 다음 단계를 준비하는 출발점이 되기를 바랍니다."
+      ];
+    },
+    role: function(c){
+      return [
+        J(c.host,"은는") + " 앞으로도 현장의 목소리를 가까이에서 듣겠습니다.",
+        "기획하고 연결하며 뒷받침하겠습니다.",
+        "필요한 곳에 필요한 역할을 하겠습니다."
+      ];
+    },
+    encourage: function(c){
+      return [
+        c.aud + " 여러분의 역할이 중요합니다.",
+        "각자의 자리에서 쌓아 온 경험이 이 변화의 바탕입니다.",
+        "다음 단계에서도 함께해 주시길 부탁드립니다."
+      ];
+    },
+    thanks: function(c){
+      return [
+        c.aud + " 여러분의 노고에 감사드립니다.",
+        "보이지 않는 자리에서 쌓아 온 시간이 오늘의 결과를 만들었습니다.",
+        "그 시간을 잊지 않겠습니다."
+      ];
+    },
+    close: function(c){
+      return [
+        "다시 한 번 " + c.event + "의 성공을 기원합니다.",
+        c.aud + " 여러분의 건승을 빕니다.",
+        "감사합니다."
+      ];
+    },
+    congrats: function(c){
+      return [
+        "먼저 " + c.event + " 개최를 진심으로 축하드립니다.",
+        "이 자리를 준비해 주신 " + c.host + " 관계자 여러분께도 감사드립니다.",
+        "오늘의 성과는 한 사람의 몫이 아니라 함께해 온 사람들의 몫입니다."
+      ];
+    },
+    achievement: function(c){
+      return [
+        "그동안 쌓아 온 성과는 숫자로도 확인됩니다.",
+        c.fig,
+        "중요한 것은 그 숫자가 현장에서 어떤 변화를 만들었는가입니다."
+      ];
+    },
+    recall: function(c){
+      return [
+        "돌아보면 이 일은 작은 자리에서 시작됐습니다.",
+        PH("출발 연도와 최초 사업명") + " 당시에는 지금의 규모를 그리지 못했습니다.",
+        "그 사이 " + J(c.prog,"이가") + " 자리를 잡았습니다."
+      ];
+    },
+    turning: function(c){
+      return [
+        "지금은 그 흐름이 다음 단계로 넘어가는 전환점입니다.",
+        "앞선 성과 위에서 새 기준을 세워야 하는 시점입니다.",
+        "그래서 오늘 이 자리가 의미가 있습니다."
+      ];
+    },
+    future: function(c){
+      return [
+        "앞으로의 과제는 분명합니다.",
+        J(c.aud,"이가") + " 더 크게 움직일 수 있도록 환경을 만들겠습니다.",
+        "그 변화의 중심에 이 자리에 계신 분들이 있기를 바랍니다."
+      ];
+    },
+    exchange: function(c){
+      return [
+        "오늘 이 자리는 서로를 아는 데서 시작합니다.",
+        "기관과 현장이 만나 경험을 나누는 기회가 되기를 바랍니다.",
+        "이 자리에서 이어진 대화가 실제 협력으로 이어지길 기대합니다."
+      ];
+    },
+    process: function(c){
+      return [
+        "지금의 결과까지 과정은 쉽지 않았을 것입니다.",
+        "예산도 시간도 넉넉하지 않았을 텐데, 묵묵히 자리를 지켜 주셨습니다.",
+        "그 과정을 지켜본 사람으로서 존경심을 표합니다."
+      ];
+    },
+    issue: function(c){
+      return [
+        "오늘 이야기하고 싶은 것은 현장의 쟁점입니다.",
+        J(c.prog,"이가") + " 본격화되면서 풀어야 할 과제도 함께 커졌습니다.",
+        "어디서 막히고 무엇이 필요한지 먼저 듣고 싶습니다."
+      ];
+    },
+    orgview: function(c){
+      return [
+        c.host + "의 관점은 분명합니다.",
+        "현장이 움직일 수 있게 조건을 만드는 것이 기관의 일이라고 봅니다.",
+        "그 조건을 함께 설계하고 싶습니다."
+      ];
+    },
+    ask: function(c){
+      return [
+        "오늘은 제가 말하는 시간보다 듣는 시간이 더 길어야 한다고 생각합니다.",
+        "불편한 이야기도 그대로 해 주시기 바랍니다.",
+        "현장에서 나온 한마디가 정책의 출발점이 됩니다."
+      ];
+    },
+    duty: function(c){
+      return [
+        "처음 이 자리를 맡았을 때 먼저 생각한 것은 책임의 무게였습니다.",
+        "기관이 하는 일이 현장의 사람들에게 어떤 결과로 닿는지 늘 확인하겠습니다.",
+        "그 책임을 가볍게 여기지 않겠습니다."
+      ];
+    },
+    direction: function(c){
+      return [
+        "앞으로의 운영은 세 가지에 두겠습니다.",
+        "현장의 목소리를 먼저 듣는 일, " + J(c.prog,"을를") + " 흔들림 없이 이어 가는 일, 사람을 키우는 일입니다.",
+        "세 가지가 함께 갈 때 성과가 남는다고 생각합니다."
+      ];
+    },
+    commit: function(c){
+      return [
+        "말로만 하지 않겠습니다.",
+        "무엇을 언제까지 하겠다는 약속은 확인 가능한 형태로 남기겠습니다.",
+        "그 과정을 " + c.aud + " 여러분이 지켜봐 주시길 바랍니다."
+      ];
+    },
+    coop: function(c){
+      return [
+        "혼자서는 이 일을 할 수 없습니다.",
+        J(c.aud,"이가") + " 가진 경험과 판단이 필요합니다.",
+        "언제든 의견을 주시길 부탁드립니다."
+      ];
+    },
+    qintent: function(c){
+      return [
+        "이 질문은 " + PH("질문의 배경 — 무엇이 궁금해서 나온 질문인가") + "에서 나온 것으로 봅니다.",
+        "그 지점부터 답하겠습니다."
+      ];
+    },
+    answer: function(c){
+      return [
+        c.msg,
+        "한 문장으로 줄이면 그렇습니다."
+      ];
+    },
+    basis: function(c){
+      return [
+        PH("근거 — 공식자료로 확인된 수치·기간·대상"),
+        "이 값은 " + PH("출처와 기준 시점") + "까지 확인한 것입니다."
+      ];
+    },
+    stance: function(c){
+      return [
+        "기관의 입장은 분명합니다.",
+        "지금 할 수 있는 것과 할 수 없는 것을 나눠 말씀드리겠습니다."
+      ];
+    },
+    shortconcl: function(c){
+      return [
+        "정리하면, " + PH("한 문장 결론") + "입니다.",
+        "더 자세한 것은 서면으로 드리겠습니다."
+      ];
+    },
+    // ── 7분 이상(tier 3)에서만 쓰는 깊은 문단 ──
+    deepen: function(c){
+      return [
+        "오늘 논의에서 나올 이야기들이 현장의 다음 선택에 닿기를 바랍니다.",
+        "발표 하나하나가 곧 우리가 함께 볼 지도가 됩니다.",
+        "서로 다른 자리에서 일하는 사람들이 같은 자리에서 같은 언어를 쓰게 되는 것이 이 행사의 값입니다."
+      ];
+    },
+    hope: function(c){
+      return [
+        "이 자리에서 나온 이야기가 내년의 계획으로 이어지도록 " + J(c.host,"이") + " 뒷받침하겠습니다.",
+        "확인된 내용은 다음 자리에서 다시 말씀드리겠습니다.",
+        "오늘의 논의가 실제 현장의 변화로 이어지기를 기대합니다."
+      ];
+    }
+  };
+
+  // ── 분량 채우기용 「자리 지킴 문장」────────────────────────────
+  //  · 사실을 만들지 않는다 — 수치·인명·기관명·최상급을 넣지 않고, 일반론만 돌려 쓴다.
+  //  · 그래서 목표 글자수를 채운 원고는 「완성본」이 아니라 「길이를 맞춘 초안」이다.
+  //  · 채운 문단은 결과 화면에 표시하고, 실제 내용으로 바꾸라고 알린다.
+  // 도입 문단용 — 인사·자리 의미·오늘의 목적
+  var FILLER_INTRO = [
+    "바쁜 일정 가운데 시간을 내어 주신 데 감사드립니다.",
+    "먼 곳에서 오신 분들도 계신 것으로 압니다.",
+    "여러 기관과 현장에서 오신 분들이 한자리에 모였습니다.",
+    "준비한 사람들의 수고가 오늘 빛을 봅니다.",
+    "이 자리가 오늘 하루의 값진 시간이 되기를 바랍니다.",
+    "좋은 말씀을 나누기 좋은 자리가 마련되었습니다.",
+    "먼저 이 자리를 마련한 이유를 말씀드리겠습니다.",
+    "오늘 우리가 확인하려는 것은 하나입니다.",
+    "격식보다 내용을 앞세우겠습니다.",
+    "긴 말씀은 줄이고 필요한 말만 하겠습니다.",
+    "이 자리에 모인 이유가 분명하다고 생각합니다.",
+    "서로 얼굴을 아는 사이가 늘었으면 합니다.",
+    "처음 뵙는 분들도 편하게 말씀해 주시기 바랍니다.",
+    "오늘의 대화가 다음 대화를 부를 것입니다.",
+    "한 자리에서 다 풀 수 없는 문제도 있습니다.",
+    "그래도 오늘 확인할 것은 확인하고 돌아가겠습니다.",
+    "여기 계신 분들의 경험이 오늘의 재료가 됩니다.",
+    "말씀을 준비하면서 현장의 목소리를 다시 들었습니다.",
+    "이 자리에 오기까지 각자의 시간이 있었을 것입니다.",
+    "오늘은 듣는 시간을 조금 더 길게 두었습니다."
+  ];
+  // 본론 문단용 — 현장·기준·협력에 대한 일반론
+  var FILLER_BODY = [
+    "현장의 이야기와 정책의 언어 사이에는 늘 간격이 있습니다.",
+    "그 간격을 좁히는 일이 우리가 해 온 일입니다.",
+    "좋은 사례는 따라 하기보다 이해해야 오래갑니다.",
+    "한 곳에서 통한 방식이 다른 곳에서도 통한다고 단정할 수 없습니다.",
+    "그래서 확인을 먼저 하자는 말씀을 자주 드립니다.",
+    "속도를 내야 할 때와 멈춰 봐야 할 때가 다릅니다.",
+    "지금은 무엇을 더할지보다 무엇을 정리할 때입니다.",
+    "일을 벌이는 것보다 끝내는 일이 어렵습니다.",
+    "맡은 자리마다 기준이 다르면 협력이 어려워집니다.",
+    "기준을 맞추는 데 시간을 쓰는 것이 아깝지 않습니다.",
+    "작은 실험이 큰 판단의 근거가 됩니다.",
+    "실패한 시도도 기록해 두면 다음 사람이 덜 헤맵니다.",
+    "자료가 있어도 해석이 없으면 결정이 서지 않습니다.",
+    "해석하는 사람의 경험이 결국 차이를 만듭니다.",
+    "제도는 사람을 돕는 도구여야 합니다.",
+    "사람을 도우려면 먼저 그 사람의 하루를 알아야 합니다.",
+    "모르는 것을 모른다고 말하는 조직이 더 강합니다.",
+    "확인 절차는 느려 보이지만 결국 시간을 아낍니다.",
+    "서로의 역할을 침범하지 않는 것이 오래 가는 협력입니다.",
+    "연결되지 않은 노력은 자주 낭비됩니다."
+  ];
+  // 마무리 문단용 — 약속·기대·인사
+  var FILLER_CLOSE = [
+    "말씀해 주신 내용은 하나도 흘리지 않고 챙기겠습니다.",
+    "오늘 나온 제안은 담당 부서와 함께 검토하겠습니다.",
+    "다음 자리에서 진행 상황을 말씀드리겠습니다.",
+    "확인되는 대로 정리해 공유하겠습니다.",
+    "바로 할 수 있는 것부터 시작하겠습니다.",
+    "시간이 걸리는 일은 일정을 밝히고 시작하겠습니다.",
+    "여러분의 자리에서도 오늘의 이야기가 이어지기를 바랍니다.",
+    "이 자리가 끝이 아니라 시작이 되도록 하겠습니다.",
+    "좋은 말씀 다시 한 번 감사드립니다.",
+    "오늘의 논의가 현장에서 확인되기를 기대합니다.",
+    "끝까지 함께해 주셔서 감사합니다.",
+    "돌아가시는 길 편안하시기 바랍니다.",
+    "미처 하지 못한 말씀이 있으시면 언제든 연락 주십시오.",
+    "남은 일정도 알차게 준비하겠습니다.",
+    "서로에게 도움이 되는 자리가 되었기를 바랍니다.",
+    "이만 말씀을 마치겠습니다.",
+    "다시 뵙겠습니다.",
+    "오늘의 대화를 오래 기억하겠습니다.",
+    "작은 것부터 함께 바꿔 가겠습니다.",
+    "여기까지 들어 주셔서 감사합니다."
+  ];
+  // 문단 성격 판정 — 자리 지킴 문장을 어느 풀에서 꺼낼지 정한다
+  function fillerKind(b, i){
+    if(i === 0) return "intro";                                   // 첫 문단은 늘 인사·도입
+    if(/마무리|마침|맺음|기대|약속|당부|격려/.test(b.label)) return "close";
+    return "body";
+  }
+  var FILLER_POOL = {intro: FILLER_INTRO, body: FILLER_BODY, close: FILLER_CLOSE};
+  // 풀이 마르면 옆 풀에서 꺼낸다 — 그래도 없으면 반복하지 않고 멈춘다
+  var FILLER_SPILL = {intro: ["intro","body","close"], body: ["body","intro","close"], close: ["close","body","intro"]};
+
+  // ── 유형별 문단 구성 ──────────────────────────────────────
+  var TYPES = {
+    opening: {name:"개회사", emphasis:"Why Now → 핵심 의제 → 행사 역할 → 참여 기대", blocks:[
+      {label:"도입·예우", fn:"예우·환영", tier:1, w:12, lines:B.honor},
+      {label:"왜 지금", fn:"왜 지금", tier:2, w:18, lines:B.whynow},
+      {label:"핵심 메시지", fn:"중심 문단", tier:1, w:20, lines:B.onemsg},
+      {label:"행사 의미", fn:"행사 의미", tier:1, w:20, lines:B.eventmeaning},
+      {label:"기관 역할", fn:"기관 역할", tier:1, w:18, lines:B.role},
+      {label:"참여 기대", fn:"격려·행동 기대", tier:2, w:14, lines:B.encourage},
+      {label:"마무리", fn:"마무리", tier:1, w:10, lines:B.close},
+      {label:"현장·사례", fn:"의미 심화", tier:3, w:12, lines:B.deepen},
+      {label:"기대·약속", fn:"격려·행동 기대", tier:3, w:10, lines:B.hope}
+    ]},
+    congrats: {name:"축사", emphasis:"축하 대상·성과 → 의미 → Why Now → 다음 도전·동행", blocks:[
+      {label:"축하·예우", fn:"예우·환영", tier:1, w:14, lines:B.congrats},
+      {label:"성과의 의미", fn:"행사 의미", tier:1, w:20, lines:B.achievement},
+      {label:"왜 지금", fn:"왜 지금", tier:2, w:16, lines:B.whynow},
+      {label:"핵심 메시지", fn:"중심 문단", tier:1, w:18, lines:B.onemsg},
+      {label:"기관 동행", fn:"기관 역할", tier:2, w:14, lines:B.role},
+      {label:"격려·응원", fn:"격려·행동 기대", tier:1, w:14, lines:B.encourage},
+      {label:"마무리", fn:"마무리", tier:1, w:10, lines:B.close},
+      {label:"현장·사례", fn:"의미 심화", tier:3, w:12, lines:B.deepen},
+      {label:"기대·약속", fn:"격려·행동 기대", tier:3, w:10, lines:B.hope}
+    ]},
+    welcome: {name:"환영사", emphasis:"참석자·관계 → 행사 의미 → 교류·협력 기대", blocks:[
+      {label:"환영·예우", fn:"예우·환영", tier:1, w:20, lines:B.honor},
+      {label:"행사 의미", fn:"행사 의미", tier:1, w:20, lines:B.eventmeaning},
+      {label:"왜 지금", fn:"왜 지금", tier:2, w:16, lines:B.whynow},
+      {label:"핵심 메시지", fn:"중심 문단", tier:1, w:18, lines:B.onemsg},
+      {label:"교류·협력 기대", fn:"격려·행동 기대", tier:2, w:16, lines:B.exchange},
+      {label:"마무리", fn:"마무리", tier:1, w:10, lines:B.close},
+      {label:"현장·사례", fn:"의미 심화", tier:3, w:12, lines:B.deepen},
+      {label:"기대·약속", fn:"격려·행동 기대", tier:3, w:10, lines:B.hope}
+    ]},
+    memorial: {name:"기념사", emphasis:"과거 성과 → 현재 전환점 → 미래 가치", blocks:[
+      {label:"도입·예우", fn:"예우·환영", tier:1, w:12, lines:B.honor},
+      {label:"지난 성과", fn:"문제제기", tier:1, w:20, lines:B.recall},
+      {label:"현재 전환점", fn:"왜 지금", tier:2, w:18, lines:B.turning},
+      {label:"핵심 메시지", fn:"중심 문단", tier:1, w:18, lines:B.onemsg},
+      {label:"기관 역할", fn:"기관 역할", tier:2, w:14, lines:B.role},
+      {label:"미래 가치", fn:"격려·행동 기대", tier:1, w:12, lines:B.future},
+      {label:"마무리", fn:"마무리", tier:1, w:8, lines:B.close},
+      {label:"현장·사례", fn:"의미 심화", tier:3, w:12, lines:B.deepen},
+      {label:"기대·약속", fn:"격려·행동 기대", tier:3, w:10, lines:B.hope}
+    ]},
+    encourage: {name:"격려사", emphasis:"노고·과정 → 성과 의미 → 다음 도전·응원", blocks:[
+      {label:"도입·예우", fn:"예우·환영", tier:1, w:12, lines:B.honor},
+      {label:"노고와 과정", fn:"문제제기", tier:1, w:24, lines:B.process},
+      {label:"성과의 의미", fn:"행사 의미", tier:1, w:18, lines:B.achievement},
+      {label:"격려·응원", fn:"격려·행동 기대", tier:1, w:24, lines:B.encourage},
+      {label:"감사", fn:"마무리", tier:2, w:10, lines:B.thanks},
+      {label:"마무리", fn:"마무리", tier:1, w:12, lines:B.close},
+      {label:"현장·사례", fn:"의미 심화", tier:3, w:12, lines:B.deepen},
+      {label:"기대·약속", fn:"격려·행동 기대", tier:3, w:10, lines:B.hope}
+    ]},
+    inaugural: {name:"취임사", emphasis:"감사 → 책임 → 운영방향 → 실천의지 → 협력 요청", blocks:[
+      {label:"도입·예우", fn:"예우·환영", tier:1, w:10, lines:B.honor},
+      {label:"감사", fn:"마무리", tier:1, w:12, lines:B.thanks},
+      {label:"책임", fn:"중심 문단", tier:1, w:16, lines:B.duty},
+      {label:"운영방향", fn:"기관 역할", tier:1, w:22, lines:B.direction},
+      {label:"실천의지", fn:"격려·행동 기대", tier:2, w:16, lines:B.commit},
+      {label:"협력 요청", fn:"격려·행동 기대", tier:1, w:14, lines:B.coop},
+      {label:"마무리", fn:"마무리", tier:1, w:10, lines:B.close},
+      {label:"현장·사례", fn:"의미 심화", tier:3, w:12, lines:B.deepen},
+      {label:"기대·약속", fn:"격려·행동 기대", tier:3, w:10, lines:B.hope}
+    ]},
+    interview: {name:"인터뷰", noLength:true, emphasis:"질문 의도 → 핵심 답변 → 근거 → 기관 입장 → 짧은 결론 · 5.3 적용 예외", blocks:[
+      {label:"답변 1 — 질문 의도", fn:"문제제기", tier:1, w:0, lines:B.qintent},
+      {label:"답변 1 — 핵심 답변", fn:"중심 문단", tier:1, w:0, lines:B.answer},
+      {label:"답변 1 — 근거", fn:"행사 의미", tier:2, w:0, lines:B.basis},
+      {label:"답변 1 — 기관 입장", fn:"기관 역할", tier:1, w:0, lines:B.stance},
+      {label:"답변 1 — 짧은 결론", fn:"마무리", tier:1, w:0, lines:B.shortconcl}
+    ]},
+    greeting: {name:"인사말씀·간담회", emphasis:"현황·쟁점 → 기관 관점 → 질문·의견청취", blocks:[
+      {label:"도입·예우", fn:"예우·환영", tier:1, w:14, lines:B.honor},
+      {label:"현황과 쟁점", fn:"문제제기", tier:1, w:26, lines:B.issue},
+      {label:"기관 관점", fn:"기관 역할", tier:1, w:24, lines:B.orgview},
+      {label:"의견 청취", fn:"격려·행동 기대", tier:2, w:18, lines:B.ask},
+      {label:"마무리", fn:"마무리", tier:1, w:10, lines:B.close},
+      {label:"현장·사례", fn:"의미 심화", tier:3, w:12, lines:B.deepen},
+      {label:"기대·약속", fn:"격려·행동 기대", tier:3, w:10, lines:B.hope}
+    ]}
+  };
+
+  var lastPlain = "";
+
+  function tierOf(min){ return min <= 3 ? 1 : (min <= 5 ? 2 : 3); }
+
+  function build(){
+    var c = ctx();
+    var T = TYPES[c.type];
+    var tier = tierOf(c.min || 5);   // 목표 미지정이면 문단 구성은 5분 기준으로 잡고 글자만 배분하지 않는다
+    var fallback = false;
+    if(!T){   // 목록에 없는 값이 들어오면 빈 화면 대신 개회사로 되돌린다
+      T = TYPES.opening;
+      fallback = true;
+    }
+    var blocks = T.blocks.filter(function(b){ return b.tier <= tier; });
+    var sumW = blocks.reduce(function(a,b){ return a + b.w; }, 0);
+    // 분량 목표가 없으면(목표 미지정 또는 인터뷰 5.3 적용 예외) 글자 배분을 하지 않는다 — 1.4 ⑤
+    var noLen = T.noLength || !c.min;
+    var totalChars = noLen ? 0 : c.min * 280;
+
+    var display = [], plain = [], rows = [], missing = {};
+
+    function ns(t){ return String(t).replace(/\s/g,"").length; }
+    var fillOn = !!($("f_fill") && $("f_fill").checked) && !noLen;
+    var fillUsed = [], fillTotal = 0, fillShort = [];
+    // 자리 지킴 문장 꺼내기 — 한 원고 안에서 같은 문장을 두 번 쓰지 않는다
+    var fillCursor = {intro: 0, body: 0, close: 0}, fillSeen = {};
+    function nextFiller(kind){
+      var order = FILLER_SPILL[kind] || FILLER_SPILL.body;
+      for(var k = 0; k < order.length; k++){
+        var key = order[k], pool = FILLER_POOL[key];
+        while(fillCursor[key] < pool.length){
+          var line = pool[fillCursor[key]++];
+          if(!fillSeen[line]){ fillSeen[line] = 1; return line; }
+        }
+      }
+      return null;
+    }
+
+    blocks.forEach(function(b, i){
+      var share = noLen ? null : Math.round(totalChars * b.w / sumW);
+      var lines = b.lines(c).slice();
+      var filled = 0;
+      // ★ 목표 글자수까지 실제로 채운다 — 전에는 배분표만 찍고 문장은 고정 3개였다.
+      //   채우는 문장은 자리 지킴 문장(사실을 만들지 않는 일반론)뿐이다.
+      if(fillOn && share){
+        var floor = Math.floor(share * 0.92);
+        var kind = fillerKind(b, i);
+        var guard = 0;
+        while(ns(lines.join("")) < floor && guard < 40){
+          var f = nextFiller(kind);
+          if(!f) break;                       // 60문장을 다 썼다 — 같은 말을 반복하지 않는다
+          lines.push(f); filled++; guard++;
+        }
+        if(ns(lines.join("")) < floor) fillShort.push((i+1) + "번 " + b.label);
+      }
+      if(filled){ fillUsed.push((i+1) + "번 " + b.label + " " + filled + "문장"); fillTotal += filled; }
+      display.push("【" + (i+1) + "】 " + b.label + "  ·  " + b.fn
+        + (noLen ? (T.noLength ? "  ·  분량 목표 없음(답변 1건당 2~4문장)" : "  ·  목표 미지정 — 글자 배분 없음(1.4 ⑤)")
+                 : "  ·  목표 " + share + "자 · 실제 " + ns(lines.join("")) + "자"));
+      display.push(lines.join("\n"));
+      display.push("");
+      lines.forEach(function(L){ plain.push(L); });
+      plain.push("");   // 문단 사이 빈 줄 — 전체 원고에서 문단이 붙어 보이지 않게
+      rows.push({label:b.label, fn:b.fn, share:share, lines:lines.length,
+                 wrote: lines.join("").replace(/\s/g,"").length, filled:filled,
+                 text: lines.join("\n")});
+    });
+
+    // 빠진 사실 모으기
+    var e = c.empty;
+    if(e.event) missing["행사명"] = "초안의 모든 문단에 쓰인다";
+    if(e.host) missing["주최·주관"] = "기관 역할 문단·감사 인사에 쓰인다";
+    if(e.date) missing["일시"] = "Fact Sheet에 필요하다";
+    if(e.place) missing["장소"] = "Fact Sheet에 필요하다";
+    if(e.aud) missing["핵심 청중"] = "호칭과 격려 문단에 쓰인다";
+    if(e.msg) missing["핵심 메시지"] = "One Message 문단이 비어 있다 — 2단계 메시지 설계가 먼저다";
+    if(e.prog) missing["정책·사업명"] = "왜 지금 문단에 쓰인다";
+    if(e.fig) missing["대표 수치"] = "성과 문단에 쓰인다 — 공식자료로 확인해야 한다";
+    if(!val("f_org")) missing["발화자 기관·직함"] = "B3-1 소개 문장이 ○○○로 남는다";
+    if(!val("f_name")) missing["발화자 성명"] = "B3-1 소개 문장이 ○○○(확인 필요)로 남는다 — 낭독본에서는 괄호를 걷어낸다";
+
+    return {c:c, T:T, fallback:fallback, blocks:blocks, rows:rows, display:display, plain:plain.join("\n"), totalChars:totalChars, missing:missing, noLen:noLen, fillOn:fillOn, fillUsed:fillUsed, fillTotal:fillTotal, fillShort:fillShort, fillLeft:(60 - Object.keys(fillSeen).length), wroteTotal:ns(plain.join(""))};
+  }
+
+  // 문단 카드 색 — 7색을 돌려 쓴다(8번째부터 다시 1번 색)
+  var PARA_COLORS = [
+    {bg:"#EEF3FB", bd:"#C6D8EE", bar:"#3B6FB6", ink:"#173252", muted:"#5B7797"}, // 1 파랑
+    {bg:"#EAF6F4", bd:"#BFE3DC", bar:"#2E8B7F", ink:"#14463F", muted:"#4E7E77"}, // 2 청록
+    {bg:"#EEF7EA", bd:"#CCE4C1", bar:"#4C8A3A", ink:"#1F4419", muted:"#547A48"}, // 3 초록
+    {bg:"#FBF6E8", bd:"#EBDCB4", bar:"#A8802A", ink:"#4A360B", muted:"#7C6A44"}, // 4 황토
+    {bg:"#FDF0EA", bd:"#F3D5C4", bar:"#C06A38", ink:"#52290F", muted:"#8A5F42"}, // 5 주황
+    {bg:"#FCEFF2", bd:"#F2CBD5", bar:"#B44B68", ink:"#511A29", muted:"#8A5566"}, // 6 자홍
+    {bg:"#F2EFFA", bd:"#D8CFEF", bar:"#6B54A8", ink:"#2A1F4D", muted:"#645A85"}  // 7 보라
+  ];
+
+  // ── AI에게 넘기기 — 입력값을 「원고 요청서」로 만들어 복사한다 ──
+  function buildBrief(){
+    var g = function(id){ var e = document.getElementById(id); return e ? String(e.value || "").trim() : ""; };
+    var typeName = ({opening:"개회사", welcome:"환영사", congrat:"축사", commemor:"기념사",
+                     encouragement:"격려사", inaugural:"취임사", greeting:"인사말씀", interview:"인터뷰"})[g("f_type")] || g("f_type");
+    var min = g("f_min") || "5";
+    var target = Math.round(Number(min) * 280);
+    var obj = TYPES[g("f_type")] || TYPES.opening;
+    var lines = [];
+    lines.push("[말씀자료 원고 요청서]");
+    lines.push("");
+    lines.push("아래 조건으로 " + typeName + " 원고를 써 주세요.");
+    lines.push("");
+    lines.push("■ 자리");
+    lines.push("- 행사명: " + (g("f_event") || "[미입력]"));
+    lines.push("- 청중: " + (g("f_audience") || "[미입력]"));
+    lines.push("- 발화자: " + (g("f_org") || "[미입력]"));
+    lines.push("- 발언 유형: " + typeName + (g("f_aux") ? " (보조 기능: " + g("f_aux") + ")" : ""));
+    lines.push("- 목표 시간: " + min + "분 → 공백 제외 " + target.toLocaleString() + "자 (분당 280자, 80~100% 구간이면 " + Math.round(target*0.8).toLocaleString() + "~" + target.toLocaleString() + "자)");
+    lines.push("");
+    lines.push("■ 반드시 들어갈 것");
+    if(g("f_msg")) lines.push("- 핵심 메시지(One Message): 「" + g("f_msg") + "」 — 원고 전체가 이 한 문장으로 모여야 한다");
+    if(g("f_prog")) lines.push("- 정책·사업명: " + g("f_prog"));
+    if(g("f_fig")) lines.push("- 대표 수치: " + g("f_fig") + " — 이 값만 쓰고, 확인되지 않은 수치는 새로 만들지 말 것");
+    lines.push("- 문단 구성(이 순서대로): " + obj.blocks.map(function(b,i){ return (i+1) + ". " + b.label + (b.fn ? " [" + b.fn + "]" : ""); }).join(" / "));
+    if(g("f_fig") === "") lines.push("- 숫자·통계는 쓰지 말 것. 꼭 필요하면 「[확인 필요: ○○]」로 비워 둘 것");
+    lines.push("");
+    lines.push("■ 지켜야 할 규칙");
+    lines.push("1. 한 문장은 60자를 넘기지 않는다. 길면 둘로 나눈다.");
+    lines.push("2. 최상급(최초·최고·최대·유일·세계 1위)은 쓰지 않는다.");
+    lines.push("3. 인명·직함은 위에 적힌 것만 쓴다. 모르면 「○○○ 장관」처럼 비워 둔다.");
+    lines.push("4. 확인되지 않은 사실은 쓰지 않고 「[확인 필요: …]」로 표시한다.");
+    lines.push("5. 개회사라면 개회 선언 문장을 반드시 넣는다.");
+    lines.push("6. 읽어서 자연스러워야 한다. 눈으로 보는 문서가 아니라 소리 내어 읽는 글이다.");
+    lines.push("7. 문단마다 소제목 없이 본문만 쓴다. 문단 사이는 빈 줄로 띄운다.");
+    lines.push("");
+    lines.push("■ 결과 형식");
+    lines.push("- 원고 본문만 주세요. 설명이나 인사말은 붙이지 마세요.");
+    lines.push("- 맨 끝에 「확인 필요」 목록을 따로 적어 주세요.");
+    return lines.join("\n");
+  }
+
+  var aiBtn = document.getElementById("aiBtn");
+  if(aiBtn && !aiBtn.__bound){
+    aiBtn.__bound = true;
+    aiBtn.addEventListener("click", function(){
+      var brief = buildBrief();
+      var done = function(){
+        var old = aiBtn.textContent;
+        aiBtn.textContent = "복사됨 ✓";
+        setTimeout(function(){ aiBtn.textContent = old; }, 1600);
+        var box = document.getElementById("briefBox");
+        if(box){
+          box.style.display = "block";
+          document.getElementById("briefText").value = brief;
+          box.scrollIntoView({behavior:"smooth", block:"nearest"});
+        }
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(brief).then(done, function(){ showBrief(brief); });
+      } else { showBrief(brief); }
+      function showBrief(t){
+        var box = document.getElementById("briefBox");
+        if(box){ box.style.display = "block"; document.getElementById("briefText").value = t; }
+      }
+    });
+  }
+
+  // 요청서 복사·파일 저장
+  (function(){
+    var cp = document.getElementById("briefCopy"), sv = document.getElementById("briefSave");
+    if(cp && !cp.__bound){
+      cp.__bound = true;
+      cp.addEventListener("click", function(){
+        var t = document.getElementById("briefText").value;
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(t).then(function(){ cp.textContent = "복사됨 ✓"; setTimeout(function(){ cp.textContent = "복사"; }, 1500); });
+        } else {
+          document.getElementById("briefText").select();
+          document.execCommand && document.execCommand("copy");
+          cp.textContent = "복사됨 ✓"; setTimeout(function(){ cp.textContent = "복사"; }, 1500);
+        }
+      });
+    }
+    if(sv && !sv.__bound){
+      sv.__bound = true;
+      sv.addEventListener("click", function(){
+        var t = document.getElementById("briefText").value;
+        var blob = new Blob([t], {type:"text/plain;charset=utf-8"});
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "원고_요청서_" + new Date().toISOString().slice(0,10) + ".txt";
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(a.href);
+      });
+    }
+  })();
+
+  function render(){
+    var r = build();
+    var out = $("draftOut");
+    lastPlain = r.plain;
+
+    var html = "";
+
+    if(r.fallback){
+      html += '<p class="tiprow"><span class="tipq" data-tip="t17" tabindex="0">설명</span></p>';
+    }
+
+    // 요약
+    html += '<div class="results">'
+      + '<div class="res"><div class="k">말씀 유형</div><div class="v" style="font-size:18px">' + r.T.name + '</div><div class="s">' + r.T.emphasis + '</div></div>'
+      + '<div class="res"><div class="k">목표 시간 · 글자 수</div><div class="v" style="font-size:18px">'
+      + (r.noLen ? "분량 목표 없음" : r.c.min + '분 · ' + r.totalChars.toLocaleString() + '자')
+      + '</div><div class="s">' + (r.T.noLength ? "인터뷰 — 1.4 분량을 적용하지 않는다(5.3)"
+        : (r.noLen ? "목표 미지정 — 판정 생략, 참고값만(1.4 ⑤)" : "280자/분 · 공백 제외 기준")) + '</div></div>'
+      + '<div class="res"><div class="k">문단 구성</div><div class="v" style="font-size:18px">' + r.blocks.length + '문단</div><div class="s">' + r.plain.replace(/\s/g,"").length.toLocaleString() + '자 작성됨 (골격)</div></div>'
+      + '</div>';
+
+    // Fact Sheet 필수 6항목 — 무엇이 채워졌고 무엇이 비었는지 한눈에
+    html += '<h4 style="margin:22px 0 8px; font-size:14.5px">Fact Sheet — 필수 6항목(1.1)</h4>';
+    html += '<div class="card" style="padding:0; overflow:hidden; margin-bottom:0"><table><thead><tr>'
+      + '<th style="width:130px">항목</th><th>값</th></tr></thead><tbody>';
+    var fsRows = [
+      ["행사 개요", [r.c.event, r.c.host, r.c.date, r.c.place].join(" · ")],
+      ["발언 목적", r.c.purpose || "—"],
+      ["기관장 역할", r.c.role || "—"],
+      ["핵심 청중", r.c.aud],
+      ["발언시간", r.T.noLength ? "인터뷰 — 분량 목표 없음(5.3)" : (r.noLen ? "[미지정] — 분량 판정 생략" : r.c.min + "분 / " + r.totalChars.toLocaleString() + "자")],
+      ["산출 형식", r.c.format + (r.c.filename ? " · " + r.c.filename : "")]
+    ];
+    fsRows.forEach(function(p){
+      var ph = /확인 필요/.test(String(p[1]));
+      html += '<tr><td>' + p[0] + '</td><td' + (ph ? ' style="color:var(--warn)"' : '') + '>' + esc(String(p[1])) + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+
+    // 문단 배분표
+    html += '<h4 style="margin:22px 0 8px; font-size:14.5px">문단 배분</h4>';
+    html += '<div class="card" style="padding:0; overflow:hidden; margin-bottom:0"><table><thead><tr>'
+      + '<th style="width:46px" class="c">#</th><th style="width:150px">문단</th><th style="width:150px">문장기능</th>'
+      + '<th class="c" style="width:96px">목표 글자</th><th class="c" style="width:96px">작성 글자</th><th class="c" style="width:80px">충족률</th><th class="c" style="width:70px">문장</th><th class="c" style="width:76px">자리 지킴</th></tr></thead><tbody>';
+    r.rows.forEach(function(row, i){
+      var rt = (row.share === null || !row.share) ? null : row.wrote / row.share * 100;
+      var col = rt === null ? "" : (rt >= 92 ? "var(--ok)" : (rt >= 60 ? "var(--warn)" : "var(--bad)"));
+      html += '<tr><td class="c">' + (i+1) + '</td><td>' + row.label + '</td><td>' + row.fn
+        + '</td><td class="c">' + (row.share === null ? "—" : row.share.toFixed(0) + "자")
+        + '</td><td class="c">' + row.wrote + '자</td>'
+        + '<td class="c" style="color:' + (col || "var(--muted)") + '; font-weight:700">' + (rt === null ? "—" : rt.toFixed(0) + "%") + '</td>'
+        + '<td class="c">' + row.lines + '</td>'
+        + '<td class="c">' + (row.filled ? '<b style="color:var(--warn)">+' + row.filled + '</b>' : "—") + '</td></tr>';
+    });
+    html += '</tbody></table></div>'
+      + '<p class="tiprow"><span class="tipq" data-tip="t18" tabindex="0">설명</span></p>';
+
+    // 전체 요약 — 목표 대비 실제
+    if(!r.noLen && r.totalChars){
+      var pct = r.wroteTotal / r.totalChars * 100;
+      var secs = Math.round(r.wroteTotal / 280 * 60);
+      html += '<div class="verdict ' + (pct >= 80 ? "v-ok" : (pct >= 60 ? "v-warn" : "v-bad")) + '" style="margin-top:14px">'
+        + '<div class="tag">' + (r.fillOn ? "채운 뒤" : "골격만") + '</div>'
+        + '<div class="big" style="font-size:17px">실제 ' + r.wroteTotal.toLocaleString() + '자 · 예상 '
+        + Math.floor(secs/60) + '분 ' + (secs%60) + '초 · 목표 대비 ' + pct.toFixed(0) + '%</div>'
+        + '<div class="why">목표는 ' + r.totalChars.toLocaleString() + '자(' + r.c.min + '분)다. '
+        + (r.fillOn
+            ? '문단 성격(도입·본론·마무리)에 맞는 자리 지킴 문장을 붙여 ' + pct.toFixed(0) + '%까지 채웠다 — 붙인 <b>'
+              + r.fillTotal + '문장</b>은 <b>실제 내용으로 바꿔야 한다</b>. 같은 문장은 두 번 쓰지 않았다(남은 풀 <b>'
+              + r.fillLeft + '문장</b>).'
+              + (r.fillShort.length ? ' <b style="color:var(--warn)">풀이 마른 문단: ' + r.fillShort.join(" · ") + '</b> — 60문장을 다 써서 더 붙이지 않았다(반복하지 않는다).' : '')
+            : '<b>골격 문장만으로는 목표에 닿지 않는다</b> — 위 칸의 「목표 글자수까지 채우기」를 켜거나, 검사 탭에서 부족분을 채운 뒤 다시 검사하라.')
+        + '</div></div>';
+    }
+
+    // 초안 — 문단마다 카드. 머리(설명)와 몸통(실제 글)을 나누고 색으로 구분한다
+    html += '<h4 style="margin:22px 0 4px; font-size:14.5px">초안</h4>'
+      + '<p class="pnote" style="margin:0 0 2px"><b>머리(색 칸)</b>는 이 문단이 무엇을 하는 자리인지 — 번호·문단 이름·문장기능·분량이다. '
+      + '<b>몸통(흰 칸)</b>이 실제로 읽힐 초안이다. 문단마다 색이 달라 경계가 한눈에 보인다.</p>';
+    html += '<div class="pwrap" id="draftBody">';
+    r.rows.forEach(function(row, i){
+      var pal = PARA_COLORS[i % PARA_COLORS.length];
+      var meta = (row.share === null)
+        ? "분량 목표 없음"
+        : "목표 <b>" + row.share.toFixed(0) + "자</b> · 실제 <b>" + row.wrote + "자</b>";
+      html += '<div class="pcard" style="--pbg:' + pal.bg + '; --pbd:' + pal.bd
+        + '; --pbar:' + pal.bar + '; --pink:' + pal.ink + '; --pmuted:' + pal.muted + '">'
+        + '<div class="phead">'
+        +   '<span class="pnum">' + (i+1) + '</span>'
+        +   '<span class="plabel">' + esc(row.label) + '</span>'
+        +   '<span class="pfn">' + esc(row.fn) + '</span>'
+        +   (row.filled ? '<span class="pfill">자리 지킴 +' + row.filled + '</span>' : '')
+        +   '<span class="pmeta">' + meta + '</span>'
+        + '</div>'
+        + '<div class="pbody">' + esc(row.text) + '</div>'
+        + '</div>';
+    });
+    html += '</div>';
+
+    // 확인 필요
+    var keys = Object.keys(r.missing);
+    if(keys.length){
+      html += '<div class="verdict v-warn" style="margin-top:14px"><div class="tag">확인 필요 ' + keys.length + '건</div>'
+        + '<div class="big" style="font-size:17px">칸이 비어 있어 [확인 필요]로 남긴 자리</div><div class="why"><ul class="tight" style="margin-top:8px">';
+      keys.forEach(function(k){ html += '<li><b>' + k + '</b> — ' + r.missing[k] + '</li>'; });
+      html += '</ul>이 칸들을 채우지 않으면 4단계 위험검수에서 <b>Critical Fact 미확정</b>으로 보류된다.</div></div>';
+    } else {
+      html += '<div class="verdict v-ok" style="margin-top:14px"><div class="tag">확인 필요</div>'
+        + '<div class="big" style="font-size:17px">빈 칸 없음</div>'
+        + '<div class="why">다만 입력한 값이 공식자료와 맞는지는 별도로 대조해야 한다 — 기관장 말씀자료는 입력값을 사실로 간주하지 않는다.</div></div>';
+    }
+
+    out.innerHTML = html;
+    window.__lastPlain = r.plain;
+    if(window.__setFullDraft) window.__setFullDraft(r.plain);
+  }
+
+  function esc(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  $("genBtn").addEventListener("click", render);
+
+  $("sendBtn").addEventListener("click", function(){
+    if(!lastPlain){ render(); }
+    var t = $("src");
+    var fd = $("fullDraft");
+    if(fd && fd.value.trim()){ lastPlain = fd.value; }   // 전체 원고에서 고친 것이 있으면 그것을 보낸다
+    if(t && lastPlain){
+      t.value = lastPlain;
+      t.dispatchEvent(new Event("input"));
+      if(window.__gotoTab) window.__gotoTab(2);
+      setTimeout(function(){ t.scrollIntoView({behavior:"smooth", block:"center"}); }, 220);
+    }
+  });
+
+  $("clearBtn").addEventListener("click", function(){
+    ["f_event","f_host","f_date","f_place","f_audience","f_vips","f_msg","f_prog","f_fig",
+     "f_org","f_name","f_purpose","f_filename"].forEach(function(id){
+      $(id).value = "";
+    });
+    $("draftOut").innerHTML = "";
+    lastPlain = "";
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  "use strict";
+  var tabs = [].slice.call(document.querySelectorAll(".tab"));
+  var panels = [].slice.call(document.querySelectorAll(".panel"));
+  var TOTAL = tabs.length;
+  var prevBtn = document.getElementById("prevBtn"),
+      nextBtn = document.getElementById("nextBtn"),
+      prevLabel = document.getElementById("prevLabel"),
+      nextLabel = document.getElementById("nextLabel"),
+      pagerMid = document.getElementById("pagerMid");
+
+  function labelOf(n){
+    var b = document.getElementById("tabbtn-" + n);
+    return b ? b.querySelector(".tlabel").textContent : "";
+  }
+
+  function show(n, push){
+    n = Math.max(1, Math.min(TOTAL, n | 0));
+    tabs.forEach(function(t){
+      var on = (+t.dataset.tab) === n;
+      t.classList.toggle("on", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.setAttribute("tabindex", on ? "0" : "-1");
+      if(on){
+        var r = t.getBoundingClientRect(), pr = t.parentNode.getBoundingClientRect();
+        if(r.left < pr.left || r.right > pr.right){
+          t.parentNode.scrollLeft += (r.left - pr.left) - 16;
+        }
+      }
+    });
+    panels.forEach(function(p){
+      p.classList.toggle("on", p.id === "tab-" + n);
+    });
+
+    prevBtn.disabled = (n === 1);
+    nextBtn.disabled = (n === TOTAL);
+    prevLabel.textContent = n > 1 ? labelOf(n - 1) : "—";
+    nextLabel.textContent = n < TOTAL ? labelOf(n + 1) : "—";
+    pagerMid.textContent = n + " / " + TOTAL;
+
+    if(push !== false){
+      if(history.replaceState) history.replaceState(null, "", "#tab-" + n);
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  window.__gotoTab = function(n){ show(n); };
+
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ show(+t.dataset.tab); });
+    t.addEventListener("keydown", function(e){
+      if(e.key === "ArrowRight"){ e.preventDefault(); show(+t.dataset.tab + 1); tabs.find(function(x){return x.classList.contains("on")}).focus(); }
+      if(e.key === "ArrowLeft"){ e.preventDefault(); show(+t.dataset.tab - 1); tabs.find(function(x){return x.classList.contains("on")}).focus(); }
+    });
+  });
+  prevBtn.addEventListener("click", function(){ show(current() - 1); });
+  nextBtn.addEventListener("click", function(){ show(current() + 1); });
+
+  function current(){
+    var on = tabs.find(function(t){ return t.classList.contains("on"); });
+    return on ? +on.dataset.tab : 1;
+  }
+
+  window.addEventListener("hashchange", function(){
+    var m = /^#tab-(\d+)$/.exec(location.hash);
+    if(m) show(+m[1], false);
+  });
+
+  var m = /^#tab-(\d+)$/.exec(location.hash);
+  show(m ? +m[1] : 1, false);
+})();
+</script>
+
+<script>
+/* ── 행사 계획안 첨부 → 기본 정보 자동 채움 ────────────────────────────
+   · 브라우저 안에서만 돈다. 파일을 어디로 보내지 않는다.
+   · hwpx·docx 는 zip 이므로 DecompressionStream 으로 풀어 본문 XML 에서 글자를 뽑는다.
+   · 찾은 값은 빈 칸에만 넣고, 넣은 칸에 [자동] 표시를 남긴다. 못 찾은 칸은 비워 둔다.
+   · 넣은 값의 출처 등급은 [사용자 제공·미검증] 이다(기준본 4-①). 확정이 아니다. */
+(function(){
+  "use strict";
+  var fileEl = document.getElementById("planFile");
+  var overEl = document.getElementById("afOverwrite");
+  var resEl  = document.getElementById("afResult");
+  if(!fileEl || !resEl) return;
+
+  var LABEL = {
+    f_event:"행사명", f_host:"주최·주관", f_date:"일시", f_place:"장소",
+    f_audience:"핵심 청중", f_vips:"주요 참석자", f_org:"발화자 기관·직함",
+    f_name:"발화자 성명", f_msg:"핵심 메시지", f_prog:"정책·사업명", f_fig:"대표 수치"
+  };
+
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  /* == AF-CORE-BEGIN == */
+  function readZip(buf){
+    var dv = new DataView(buf), u8 = new Uint8Array(buf), eocd = -1;
+    var lo = Math.max(0, buf.byteLength - 66000);
+    for(var i = buf.byteLength - 22; i >= lo; i--){
+      if(dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+    }
+    if(eocd < 0) return [];
+    var n = dv.getUint16(eocd + 10, true), off = dv.getUint32(eocd + 16, true), out = [], p = off;
+    for(var k = 0; k < n; k++){
+      if(dv.getUint32(p, true) !== 0x02014b50) break;
+      var method = dv.getUint16(p + 10, true);
+      var csize  = dv.getUint32(p + 20, true);
+      var nlen   = dv.getUint16(p + 28, true);
+      var elen   = dv.getUint16(p + 30, true);
+      var clen   = dv.getUint16(p + 32, true);
+      var lho    = dv.getUint32(p + 42, true);
+      var name   = new TextDecoder("utf-8").decode(u8.subarray(p + 46, p + 46 + nlen));
+      out.push({name:name, method:method, csize:csize, lho:lho});
+      p += 46 + nlen + elen + clen;
+    }
+    return out;
+  }
+
+  async function unzip(buf, entry){
+    var dv = new DataView(buf), u8 = new Uint8Array(buf), p = entry.lho;
+    var nlen = dv.getUint16(p + 26, true), elen = dv.getUint16(p + 28, true);
+    var start = p + 30 + nlen + elen;
+    var data = u8.subarray(start, start + entry.csize);
+    if(entry.method === 0) return new TextDecoder("utf-8").decode(data);
+    if(entry.method !== 8) throw new Error("지원하지 않는 압축 방식이다");
+    if(typeof DecompressionStream === "undefined")
+      throw new Error("이 브라우저는 압축 해제를 지원하지 않는다 — 최신 크롬에서 열어 달라");
+    var ds = new DecompressionStream("deflate-raw");
+    var ab = await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer();
+    return new TextDecoder("utf-8").decode(new Uint8Array(ab));
+  }
+
+  function xmlToText(xml){
+    var s = xml
+      .replace(/<\/?(?:hp|w|a):tc[^>]*>/g, "\t")
+      .replace(/<(?:\/?)(?:hp|w):p[^>]*>/g, "\n")
+      .replace(/<(?:\/?)(?:hp|w):tr[^>]*>/g, "\n")
+      .replace(/<hp:br\s*\/?>/g, "\n")
+      .replace(/<w:br\s*\/?>/g, "\n")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,"&")
+      .replace(/&#x([0-9a-f]+);/gi, function(_,h){ return String.fromCharCode(parseInt(h,16)); })
+      .replace(/&#(\d+);/g, function(_,d){ return String.fromCharCode(parseInt(d,10)); });
+    return s.split("\n").map(function(l){
+      return l.replace(/[ \u00a0]+/g," ").replace(/\t+/g,"\t").trim();
+    }).filter(function(l){ return l.length > 0; }).join("\n");
+  }
+
+  async function docText(buf, ext){
+    var entries = readZip(buf);
+    if(!entries.length) throw new Error("zip 구조를 찾지 못했다");
+    var targets = entries.filter(function(e){
+      if(ext === "docx") return e.name.toLowerCase() === "word/document.xml";
+      return /^Contents\/.*\.xml$/i.test(e.name) && !/header|footer|setting|meta-inf/i.test(e.name);
+    });
+    if(!targets.length) throw new Error("본문 XML 을 찾지 못했다");
+    var out = [];
+    for(var i = 0; i < targets.length; i++){
+      out.push(xmlToText(await unzip(buf, targets[i])));
+    }
+    return out.join("\n");
+  }
+
+  function tidy(v){
+    if(!v) return "";
+    v = String(v).replace(/^[\s:：\-–—•●○◦□■◆◇*·|]+/, "").replace(/[ \u00a0]+/g, " ").trim();
+    v = v.replace(/[,;·|]+$/, "").trim();
+    if(v.length > 140) v = v.slice(0, 140);
+    if(!/[가-힣A-Za-z0-9]/.test(v)) return "";
+    return v;
+  }
+
+  function labelled(lines, keys){
+    var alt = keys.join("|");
+    var bul = "\\s\\-–—•●○◦□■◆◇*·|\\[\\]()<>ㅇㅁㅅㄴㅂ";
+    var reVal  = new RegExp("^[" + bul + "]*(" + alt + ")\\s*(?:[:：]|\\t|\\s{2,})\\s*(.+)$");
+    var reBare = new RegExp("^[" + bul + "]*(" + alt + ")\\s*$");
+    for(var i = 0; i < lines.length; i++){
+      var m = lines[i].match(reVal);
+      if(m){ var v = tidy(m[2]); if(v) return v; }
+      if(reBare.test(lines[i]) && i + 1 < lines.length){
+        var v2 = tidy(lines[i + 1]); if(v2) return v2;
+      }
+    }
+    return "";
+  }
+
+  function findDate(text, lines){
+    var lab = labelled(lines, ["일시","개최\\s*일시","행사\\s*일시","날짜","기간"]);
+    var src = lab || text;
+    var m = src.match(/(20\d{2})\s*[년.\/\-]\s*(\d{1,2})\s*[월.\/\-]\s*(\d{1,2})\s*일?/);
+    if(!m) return "";
+    var out = m[1] + "년 " + parseInt(m[2],10) + "월 " + parseInt(m[3],10) + "일";
+    var t = src.match(/(오전|오후)?\s*(\d{1,2})\s*시(?:\s*(\d{1,2})\s*분)?/)
+         || src.match(/(오전|오후)?\s*(\d{1,2}):(\d{2})/);
+    if(t && +t[2] < 24){
+      var hh = +t[2], ap = t[1] || (hh < 12 ? "오전" : "오후");
+      var h12 = (hh % 12 === 0) ? 12 : hh % 12;
+      if(hh <= 12 && !t[1]) ap = hh < 12 ? "오전" : "오후";
+      out += " " + ap + " " + h12 + "시";
+      if(t[3] && parseInt(t[3],10) > 0) out += " " + parseInt(t[3],10) + "분";
+    }
+    return out;
+  }
+
+  function findType(text){
+    var defs = [
+      ["interview", ["인터뷰","일문일답","문답"]],
+      ["inaugural", ["취임사","취임"]],
+      ["opening",   ["개회사","개회"]],
+      ["congrats",  ["축사","축하사"]],
+      ["welcome",   ["환영사","환영"]],
+      ["memorial",  ["기념사","기념"]],
+      ["encourage", ["격려사","격려"]],
+      ["greeting",  ["인사말씀","간담회","인사말"]]
+    ];
+    var best = "", bestN = 0, tie = false;
+    defs.forEach(function(d){
+      var n = 0;
+      d[1].forEach(function(w){ n += text.split(w).length - 1; });
+      if(n > bestN){ best = d[0]; bestN = n; tie = false; }
+      else if(n === bestN && n > 0){ tie = true; }
+    });
+    return tie ? "" : (bestN > 0 ? best : "");
+  }
+
+  function findMinutes(text, lines){
+    var v = labelled(lines, ["발표\\s*시간","발언\\s*시간","발언시간","소요\\s*시간","강연\\s*시간","말씀\\s*시간"]);
+    var n = 0;
+    if(v){ var m = v.match(/(\d{1,3})\s*분/); if(m) n = parseInt(m[1],10); }
+    if(!n){
+      var g = text.match(/(\d{1,3})\s*분\s*(?:발언|말씀|인사|개회사|축사|기조)/)
+           || text.match(/(?:개회사|축사|환영사|기념사|격려사|취임사|발언|말씀|연설)[^\n]{0,25}?(\d{1,3})\s*분/);
+      if(g) n = parseInt(g[1],10);
+    }
+    if(!n) return "";
+    if(n >= 2 && n <= 3) return "3";
+    if(n >= 4 && n <= 6) return "5";
+    if(n >= 7 && n <= 9) return "7";
+    return "";
+  }
+
+  function findFigures(text){
+    var re = /(\d[\d,\.]*\s*(?:조\s*원|억\s*원|만\s*원|억|만|개사|개소|명|건|%|퍼센트))/g;
+    var seen = {}, out = [], m;
+    while((m = re.exec(text)) !== null){
+      var v = m[1].replace(/\s+/g,"");
+      if(!seen[v]){ seen[v] = 1; out.push(m[1].replace(/\s+/g," ").trim()); }
+      if(out.length >= 2) break;
+    }
+    return out.join(", ");
+  }
+
+  function analyze(text){
+    var lines = text.split("\n").map(function(l){ return l.trim(); }).filter(function(l){ return l.length > 0; });
+    var v = {};
+
+    v.f_event = labelled(lines, ["행사\\s*명","행사명","행사\\s*제목","명칭","제목","행사"]);
+    if(!v.f_event){
+      var ev = text.match(/([가-힣A-Za-z0-9·\s()]{4,40}?(?:컨퍼런스|콘퍼런스|포럼|워크숍|세미나|심포지엄|페스트|박람회|전시회|대회|축제|발대식|협약식|개회식|시상식|간담회|설명회|포럼))/);
+      if(ev) v.f_event = tidy(ev[1]);
+    }
+
+    var host = labelled(lines, ["주최","주관","공동\\s*주최","공동\\s*주관","후원"]);
+    var orgs = [];
+    ["주최","주관"].forEach(function(k){
+      var x = labelled(lines, [k]);
+      if(x && orgs.indexOf(x) === -1) orgs.push(x);
+    });
+    v.f_host = orgs.length ? orgs.slice(0,2).join(" · ") : (host || "");
+
+    v.f_date  = findDate(text, lines);
+    v.f_place = labelled(lines, ["장소","개최지","행사장","회의장","개최\\s*장소"]);
+    if(!v.f_place){
+      var pl = text.match(/([가-힣A-Za-z0-9·\s()]{2,30}?(?:홀|룸|센터|컨벤션|호텔|대강당|오디토리엄|연회장|컨퍼런스룸))/);
+      if(pl) v.f_place = tidy(pl[1]);
+    }
+
+    v.f_audience = labelled(lines, ["참석\\s*대상","참석대상","청중","대상","참가\\s*대상","참석자\\s*구성"]);
+    v.f_vips     = labelled(lines, ["주요\\s*참석자","주요참석자","내빈","참석\\s*인사","축사자"]);
+    v.f_org      = labelled(lines, ["발화자\\s*기관","발화자","연사","개회사","축사","인사말","말씀\\s*대상"]);
+    if(!v.f_org){
+      var titleRe = /([가-힣]{2,20})\s*(원장|장관|청장|사장|총장|이사장|위원장|대표이사)/;
+      // 발화자·개회사·축사가 적힌 줄을 먼저 본다 — 참석자 명단의 직함을 발화자로 오인하지 않게
+      var saidRe = /발화자|개회사|축사|환영사|기념사|격려사|취임사|인사말|연사|말씀/;
+      for(var li = 0; li < lines.length; li++){
+        if(!saidRe.test(lines[li])) continue;
+        var mSaid = lines[li].match(titleRe);
+        if(mSaid){ v.f_org = tidy(mSaid[1] + mSaid[2]); break; }
+      }
+      if(!v.f_org){
+        var og = text.match(titleRe);
+        if(og) v.f_org = tidy(og[1] + og[2]);
+      }
+      if(!v.f_org){
+        var og2 = text.match(/([가-힣]{2,20}(?:평가원|연구원|진흥원|공단|협회|학회|재단|공사|청))/);
+        if(og2) v.f_org = tidy(og2[1]);
+      }
+    }
+    v.f_name = labelled(lines, ["성명","이름","발화자\\s*성명"]);
+    if(/○○○|OOO|000/.test(v.f_name)) v.f_name = "";
+
+    v.f_msg  = labelled(lines, ["핵심\\s*메시지","한\\s*문장\\s*메시지","슬로건","행사\\s*주제","주제"]);
+    v.f_prog = labelled(lines, ["사업\\s*명","사업명","정책\\s*명","과제명","정책·사업명"]);
+    v.f_fig  = findFigures(text);
+
+    Object.keys(v).forEach(function(k){ if(!v[k]) delete v[k]; });
+    return {values:v, type:findType(text), minutes:findMinutes(text, lines), lines:lines};
+  }
+  /* == AF-CORE-END == */
+
+  function fill(a){
+    var filled = [], kept = [];
+    Object.keys(LABEL).forEach(function(id){
+      if(!a.values[id]) return;
+      var el = document.getElementById(id);
+      if(!el) return;
+      if(el.value && el.value.trim() && !(overEl && overEl.checked)){ kept.push(LABEL[id]); return; }
+      el.value = a.values[id];
+      el.classList.add("autofilled");
+      filled.push([LABEL[id], a.values[id]]);
+    });
+    if(a.type){
+      var te = document.getElementById("f_type");
+      if(te && (!te.value || (overEl && overEl.checked))){
+        te.value = a.type; te.classList.add("autofilled");
+        filled.push(["말씀 유형", te.options[te.selectedIndex].text]);
+      } else if(te && a.type !== te.value && te.value){
+        kept.push("말씀 유형");
+      }
+    }
+    if(a.minutes){
+      var me = document.getElementById("f_min");
+      if(me && ((!me.value && !me.dataset.autoset) || (overEl && overEl.checked))){
+        me.value = a.minutes; me.classList.add("autofilled");
+        me.dataset.autoset = "1";
+        filled.push(["목표 발표시간", me.options[me.selectedIndex].text]);
+      }
+    }
+    return {filled:filled, kept:kept};
+  }
+
+  function report(o){
+    if(o.error){
+      resEl.innerHTML = '<div class="afwarn">' + o.error + '</div>';
+      return;
+    }
+    var h = '<div class="afdone"><b>' + esc(o.file) + '</b> 에서 <b>' + o.filled.length + '개</b> 칸을 채웠다';
+    if(o.kept.length) h += ' · 값이 이미 있어 그대로 둔 칸 ' + o.kept.length + '개(' + o.kept.join(', ') + ')';
+    h += '.</div>';
+
+    if(o.filled.length){
+      h += '<table><thead><tr><th style="width:170px">칸</th><th>넣은 값</th></tr></thead><tbody>';
+      o.filled.forEach(function(p){
+        h += '<tr><td>' + p[0] + ' <span class="aftag">자동</span></td><td>' + esc(p[1]) + '</td></tr>';
+      });
+      h += '</tbody></table>';
+    }
+    if(o.miss.length){
+      h += '<div class="afmiss">찾지 못한 칸 — ' + o.miss.join(' · ') + '. <b>비워 둔다(지어내지 않는다).</b></div>';
+    }
+    h += '<div class="afwarn"><b>넣은 값의 출처 등급은 [사용자 제공·미검증]이다.</b> 계획안에 적힌 값도 공식 확정본과 대조하기 전에는 확정이 아니다(기준본 4-①). '
+       + '행사명 공식 표기·일시·순서(갑-2)는 확인 전 단정하지 않고, 성과·정책 수치(을)·인명·직함(병)·최상급(정)은 원고에 넣지 않는다.</div>';
+    if(o.preview){
+      h += '<details style="margin-top:10px"><summary style="cursor:pointer; font-size:12.5px; color:var(--muted)">계획안에서 뽑은 글 보기</summary>'
+         + '<div class="sample" style="margin-top:8px; max-height:230px; overflow:auto; white-space:pre-wrap">' + esc(o.preview) + '</div></details>';
+    }
+    resEl.innerHTML = h;
+  }
+
+  function run(){
+    var f = fileEl.files && fileEl.files[0];
+    if(!f) return;
+    var ext = (f.name.split(".").pop() || "").toLowerCase();
+    resEl.innerHTML = '<div class="afmiss">' + esc(f.name) + ' 읽는 중…</div>';
+
+    if(ext === "txt" || ext === "md" || ext === "markdown" || ext === "csv"){
+      f.text().then(function(t){ done(f.name, t); })
+        .catch(function(e){ report({error:"파일을 읽지 못했다 — " + e.message}); });
+      return;
+    }
+    if(ext !== "hwpx" && ext !== "docx"){
+      report({error:"<b>." + esc(ext) + "</b> 는 여기서 읽지 못한다. <b>hwpx·docx·txt·md</b> 로 저장해 다시 넣어 달라. 한글(.hwp)은 <i>다른 이름으로 저장 → hwpx</i>."});
+      return;
+    }
+    f.arrayBuffer().then(function(buf){
+      return docText(buf, ext);
+    }).then(function(t){
+      if(!t || t.replace(/\s/g,"").length < 20)
+        throw new Error("본문 글자가 거의 없다 — 스캔 이미지 문서이거나 암호가 걸렸을 수 있다");
+      done(f.name, t);
+    }).catch(function(e){
+      report({error:"문서를 풀지 못했다 — " + esc(e.message)});
+    });
+  }
+
+  function done(name, text){
+    var a = analyze(text);
+    var r = fill(a);
+    var miss = Object.keys(LABEL).filter(function(id){ return !a.values[id]; }).map(function(id){ return LABEL[id]; });
+    report({file:name, filled:r.filled, kept:r.kept, miss:miss,
+            preview:a.lines.slice(0, 60).join("\n").slice(0, 1600)});
+  }
+
+  fileEl.addEventListener("change", run);
+  Object.keys(LABEL).forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener("input", function(){ el.classList.remove("autofilled"); });
+  });
+  ["f_type","f_min"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener("change", function(){ el.classList.remove("autofilled"); });
+  });
+})();
+</script>
+
+
+
+
+
+<script>
+/* 설명서용 — 전체 원고 칸만 채운다(생성기·저장은 실제 도구 화면에만 있다) */
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  if(!$("fullDraft")) return;
+  function stat(){
+    var t=$("fullDraft").value, n=t.replace(/\s/g,"").length, s=Math.round(n/280*60);
+    $("fdStat").textContent = n.toLocaleString()+"자(공백 제외) · "+Math.floor(s/60)+"분 "+(s%60)+"초";
+  }
+  window.__setFullDraft = function(t){ $("fullDraft").value = t||""; $("fullWrap").style.display = t?"block":"none"; stat(); };
+  $("fullDraft").addEventListener("input", stat);
+  ["fdCopy","fdCheck","fdTxt","fdHwpx","trendBtn","trendAdd"].forEach(function(id){
+    var b=$(id); if(b) b.addEventListener("click", function(){
+      var m=$("trendMsg");
+      if(m) m.innerHTML = '<p class="tiprow"><span class="tipq" data-tip="t19" tabindex="0">설명</span></p>';
+    });
+  });
+})();
+</script>
+
+<script>
+/* 부연 설명 — 「설명」 배지에 마우스를 올리면 글상자 팝업 */
+(function(){
+  "use strict";
+  var TIPS = {"t1": "기준본 1.1의 <b>필수 6항목</b> — 행사 개요 · 발언 목적 · 기관장 역할 · 핵심 청중 · 발언시간(선택) · 산출 형식. 비어 있는 칸은 초안에 [확인 필요]로 찍힌다.", "t2": "위 초안을 한 덩어리 글로 펼친 것이다. <b>여기서 직접 고치면</b> 검사·hwpx 저장에 그대로 반영된다. 문단 사이는 빈 줄 하나로 둔다.", "t3": "말씀을 살찌우려면 <b>확인된 최신 사실</b>이 필요하다. 이 화면은 <b>검색어를 만들어 주고, 확인한 문장을 원고에 넣는 자리</b>다 — <b>자동으로 웹을 긁어오지는 않는다</b>(브라우저에서 바깥 사이트를 직접 읽을 수 없다).", "t4": "기준본 7장의 기본 목록. 찾은 표현은 원고에서 노랗게 표시된다.", "t5": "한 문장 30~50자 권장, 60자 초과는 분리 후보. 공백 제외 기준이다.", "t6": "<b>자료를 보는 순서(4-①)</b> — <b>소관 원칙</b>(그 사실을 만든 곳이 1순위) → <b>문서 급 6단계</b>(1급 확정본 · 2급 공식 발표 · 3급 업무자료 · 4급 공공·학회·협회 · 5급 언론 · <b>6급 그 밖</b>은 최종 근거로 쓰지 않는다) → <b>충돌 규칙</b>.", "t7": "발언시간만으로 모드를 정하지 않는다 — 발언시간 · 행사 중요도 · 사실·의전·정책 위험도를 함께 본다. 위험도가 높으면 시간과 무관하게 상위 모드를 적용한다.", "t8": "초안은 <b>문단 구조와 문장기능을 배치한 골격</b>이다. 문장을 다듬고 사실을 채우는 일은 사람이 한다 — 4단계 위험검수와 5단계 낭독성 검수를 거쳐야 최종본이 된다.", "t9": "<b>hwpx 저장은 실제 도구 화면에서 된다</b> — 이 설명서에는 생성기가 없어 버튼이 동작하지 않는다. 실제 도구의 <b>원고 hwpx</b>는 <b>10-1 표준 보고양식</b>을 복제해 글자만 채운다(제목 HY헤드라인M 20pt · 본문 휴먼명조 15pt · 줄간격 160% · 여백 좌우20·위10·아래15). <b>큐카드</b>는 10-2 양식이고, <b>docx</b>는 같은 서식을 옮긴 변환본이다.", "t17": "' + '말씀 유형을 알아보지 못해 <b>개회사</b> 기준으로 만들었습니다. 유형을 다시 골라 주세요.", "t18": "<b>목표 글자</b>는 비중 배분값, <b>작성 글자</b>는 실제로 쓴 글자 수다. <b>충족률</b>이 92% 아래면 그 문단이 목표에 못 미친 자리다. <b>자리 지킴</b>은 「목표 글자수까지 채우기」로 붙인 일반론 문장 수(성격별 60문장 풀, 중복 없음) — <b>실제 내용으로 바꿔야 하는 자리</b>다. <b>중심 문단</b>은 문장기능 8종 밖의 자리로, 2단계 메시지 설계에서 확정한 One Message를 그대로 놓는다.", "t19": "이 버튼은 <b>실제 도구 화면</b>에서 동작한다. 설명서에는 생성기·저장 기능을 넣지 않았다.", "t20": "모든 요청이 ①을 먼저 지난다. 검수만 요청해도 근거 대조를 먼저 하기 때문이다.", "t21": "요청이 어느 유형인지에 따라 실행 범위가 달라진다. 유형이 모호하면 한 번 확인하고 ⑥으로 단정하지 않는다.", "t22": "행사 계획안을 <b>파일로 첨부</b>하면 기본 정보가 빈 칸에 자동으로 들어간다. 확인하고 고친 뒤 초안을 만들면, 고른 말씀 유형의 문단 구조와 문장기능에 맞춰 골격을 만든다. <b>사실·수치는 넣은 것만 쓰고, 빈 칸은 [확인 필요]로 남긴다.</b>", "t23": "원고를 한 번만 붙여넣으면 분량 · 금칙 · 문장 길이를 한꺼번에 본다. 세 검사 모두 기준본 v1.1s의 조항을 그대로 옮긴 것이다.", "t26": "끄면 문단 구조와 골격 문장만 나온다(기본). 켜면 목표 글자수에 가까워지지만, <b>붙는 문장은 사실이 없는 일반론</b>이므로 <b>실제 내용으로 바꿔야 하는 자리</b>다. 문장은 <b>성격별 세 풀 60개</b>에서 꺼내며, <b>한 원고 안에서 같은 문장을 두 번 쓰지 않는다</b>. 붙은 자리는 결과에 문단별로 표시한다.", "t27": "기사·보고서에서 <b>출처와 날짜를 확인한 문장만</b> 넣는다. 붙여넣은 문장은 원고 끝의 「동향」 문단에 들어가고, <b>출처를 함께 적어야</b> 4단계 위험검수에서 사실 확인을 통과한다.", "t28": "계획안에서 <b>행사명 · 일시 · 장소 · 주최·주관 · 핵심 청중 · 발화자 · 유형 · 목표 시간</b>을 찾아 빈 칸에 넣는다. 채운 칸에는 <span class=\"aftag\">자동</span> 표시가 붙고, <b>찾지 못한 칸은 건드리지 않는다</b>. 넣은 값의 출처 등급은 <b>[사용자 제공·미검증]</b>이다 — 계획안에 있던 값도 공식 확정본과 대조하기 전에는 확정이 아니다(기준본 4-①)."};
+  var pop = document.createElement("div");
+  pop.id = "tipPop"; document.body.appendChild(pop);
+  function show(el){
+    var k = el.getAttribute("data-tip"), html = TIPS[k];
+    if(!html) return;
+    pop.innerHTML = html;
+    pop.style.display = "block";
+    pop.style.left = "0px"; pop.style.top = "0px";
+    var r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var left = Math.max(10, Math.min(r.left + r.width/2 - w/2, vw - w - 10));
+    var below = (r.top - h - 12 < 8);
+    var top = below ? Math.min(r.bottom + 10, vh - h - 10) : Math.max(10, r.top - h - 10);
+    pop.style.left = left + "px";
+    pop.style.top = top + "px";
+    pop.className = below ? "below" : "above";
+    pop.style.setProperty("--ax", Math.max(12, Math.min(w - 22, r.left + r.width/2 - left - 5)) + "px");
+  }
+  function hide(){ pop.style.display = "none"; }
+  function pick(t){
+    while(t && t !== document && !(t.getAttribute && t.getAttribute("data-tip"))) t = t.parentNode;
+    return (t && t.getAttribute && t.getAttribute("data-tip")) ? t : null;
+  }
+  document.addEventListener("mouseover", function(e){ var el = pick(e.target); if(el) show(el); });
+  document.addEventListener("mouseout", function(e){
+    var el = pick(e.target);
+    if(el && (!e.relatedTarget || !el.contains(e.relatedTarget))) hide();
+  });
+  document.addEventListener("focusin", function(e){ var el = pick(e.target); if(el) show(el); });
+  document.addEventListener("focusout", hide);
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") hide(); });
+  window.addEventListener("scroll", hide, true);
+  window.addEventListener("resize", hide);
+})();
+</script>
+
+</body>
+</html>

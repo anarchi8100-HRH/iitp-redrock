@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기준과 개정 기록 — 기관장 말씀자료 스킬</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --line:#e2e5ea; --ink:#1c2024; --muted:#68707b;
+    --accent:#1a4d8f; --accent-soft:#eaf1fa;
+    --ok:#1a7f4b; --ok-bg:#e9f6ef;
+    --warn:#a86400; --warn-bg:#fdf3e2;
+    --bad:#b3261e; --bad-bg:#fdeceb;
+    --gray:#5b6470; --gray-bg:#eef0f3;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.65; font-size:15px;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px 80px}
+  header{
+    background:linear-gradient(160deg,#143d73,#1a4d8f 55%,#2a6bb8);
+    color:#fff; padding:44px 20px 38px; margin-bottom:32px;
+  }
+  header .inner{max-width:1080px; margin:0 auto}
+  header h1{margin:0 0 10px; font-size:27px; letter-spacing:-.5px}
+  header p{margin:0; opacity:.86; font-size:14px}
+  .badges{margin-top:16px; display:flex; gap:8px; flex-wrap:wrap}
+  .badge{
+    background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.3);
+    padding:4px 11px; border-radius:999px; font-size:12.5px;
+  }
+  h2{
+    font-size:20px; margin:44px 0 6px; letter-spacing:-.4px;
+    padding-bottom:10px; border-bottom:2px solid var(--line);
+  }
+  h2 .num{
+    display:inline-block; background:var(--accent); color:#fff; font-size:13px;
+    width:24px; height:24px; line-height:24px; text-align:center; border-radius:6px;
+    margin-right:9px; vertical-align:2px;
+  }
+  .lead{color:var(--muted); font-size:14px; margin:0 0 20px}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:20px 22px; margin-bottom:14px;
+  }
+  /* 5단계 */
+  .steps{display:grid; gap:12px}
+  .step{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:16px 18px; display:grid; grid-template-columns:44px 1fr; gap:16px;
+  }
+  .step .no{
+    width:38px; height:38px; border-radius:10px; background:var(--accent-soft);
+    color:var(--accent); font-weight:700; font-size:17px; display:flex;
+    align-items:center; justify-content:center;
+  }
+  .step h3{margin:0 0 3px; font-size:16px}
+  .step h3 .owner{font-weight:400; color:var(--muted); font-size:12.5px; margin-left:7px}
+  .step .flow{font-size:13.5px; color:#3d444c; margin:0 0 6px}
+  .step .flow b{color:var(--accent); font-weight:600}
+  .step .out{font-size:13px; color:var(--muted); margin:0}
+  /* 표 */
+  table{width:100%; border-collapse:collapse; font-size:13.5px; background:var(--card)}
+  th,td{border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top}
+  th{background:#f0f3f7; font-weight:600; font-size:13px}
+  td.c{text-align:center; white-space:nowrap}
+  /* 도구 */
+  .tool{background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden}
+  .tool .head{padding:16px 22px; background:#fafbfc; border-bottom:1px solid var(--line)}
+  .tool .head h3{margin:0 0 3px; font-size:16px}
+  .tool .head p{margin:0; font-size:13px; color:var(--muted)}
+  .tool .body{padding:20px 22px}
+  textarea{
+    width:100%; min-height:170px; padding:14px; border:1px solid var(--line);
+    border-radius:9px; font-family:inherit; font-size:14.5px; line-height:1.75;
+    resize:vertical; background:#fcfcfd; color:var(--ink);
+  }
+  textarea:focus{outline:2px solid var(--accent-soft); border-color:var(--accent)}
+  .opts{display:flex; gap:18px; flex-wrap:wrap; align-items:center; margin:16px 0 4px}
+  .opts .lab{font-size:13px; font-weight:600; color:#3d444c}
+  .radios{display:flex; gap:6px; flex-wrap:wrap}
+  .radios label{
+    border:1px solid var(--line); border-radius:8px; padding:6px 12px;
+    font-size:13.5px; cursor:pointer; background:#fff; user-select:none;
+  }
+  .radios input{display:none}
+  .radios input:checked + span{color:var(--accent); font-weight:700}
+  .radios label:has(input:checked){border-color:var(--accent); background:var(--accent-soft)}
+  input[type=number]{
+    width:74px; padding:6px 9px; border:1px solid var(--line); border-radius:7px;
+    font-family:inherit; font-size:13.5px;
+  }
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;
+    font-size:12.5px; background:#eef1f5; color:#2b3542;
+    padding:1px 5px; border-radius:4px; word-break:break-all;
+  }
+  .note{font-size:12.5px; color:var(--muted); margin-top:6px}
+  /* 결과 */
+  .results{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:18px}
+  .res{background:#fafbfc; border:1px solid var(--line); border-radius:10px; padding:14px 16px}
+  .res .k{font-size:12.5px; color:var(--muted); margin-bottom:5px}
+  .res .v{font-size:23px; font-weight:700; letter-spacing:-.6px}
+  .res .s{font-size:12.5px; color:var(--muted); margin-top:3px}
+  .verdict{
+    border-radius:12px; padding:20px 22px; margin-top:16px; border:1px solid;
+  }
+  .verdict .tag{font-size:12.5px; font-weight:700; letter-spacing:.4px; opacity:.85}
+  .verdict .big{font-size:24px; font-weight:800; margin:5px 0 6px; letter-spacing:-.7px}
+  .verdict .why{font-size:13.5px; line-height:1.6}
+  .v-ok{background:var(--ok-bg); border-color:#bfe3cf; color:#125c37}
+  .v-warn{background:var(--warn-bg); border-color:#f0d9b0; color:#7d4a00}
+  .v-bad{background:var(--bad-bg); border-color:#f3c9c6; color:#8c1d17}
+  .v-gray{background:var(--gray-bg); border-color:#d8dde3; color:#454d57}
+  /* 금칙 */
+  .banned-group{margin-top:14px}
+  .banned-group h4{margin:0 0 7px; font-size:13.5px; color:#3d444c}
+  .chips{display:flex; gap:6px; flex-wrap:wrap}
+  .chip{
+    font-size:12.5px; padding:3px 9px; border-radius:6px; background:#fff;
+    border:1px solid var(--line); color:#5b6470;
+  }
+  .chip.hit{background:var(--bad-bg); border-color:#eeb5b1; color:#8c1d17; font-weight:700}
+  mark{background:#ffe08a; color:#5a3c00; padding:0 2px; border-radius:3px}
+  .sample{background:#fff; border:1px solid var(--line); border-radius:9px; padding:14px 16px; font-size:14px; line-height:1.9; margin-top:12px; white-space:pre-wrap; word-break:break-word}
+  .empty{color:var(--muted); font-size:13.5px; padding:10px 0}
+  ul.tight{margin:8px 0 0; padding-left:20px; font-size:13.5px}
+  ul.tight li{margin-bottom:5px}
+  .fine{font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); margin-top:34px; padding-top:18px}
+  /* 초안 작성 폼 */
+  .formgrid{display:grid; grid-template-columns:1fr 1fr; gap:13px 16px}
+  .field{display:flex; flex-direction:column; gap:5px}
+  .field.wide{grid-column:1 / -1}
+  .field label{font-size:12.5px; font-weight:600; color:#3d444c}
+  .field label b{color:var(--bad)}
+  .field input[type=text], .field select{
+    padding:9px 12px; border:1px solid var(--line); border-radius:8px;
+    font-family:inherit; font-size:14px; background:#fcfcfd; color:var(--ink); width:100%;
+  }
+  .field input[type=text]:focus, .field select:focus{outline:2px solid var(--accent-soft); border-color:var(--accent)}
+  .btn{
+    padding:10px 20px; border-radius:9px; border:1px solid var(--line); background:#fff;
+    font-family:inherit; font-size:14px; font-weight:600; color:#3d444c; cursor:pointer;
+  }
+  .btn:hover{border-color:var(--accent); color:var(--accent)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn.primary:hover{background:#153f75; color:#fff}
+  .btn.ghost{color:var(--muted); font-weight:400}
+  /* ── 탭 내비게이션 ───────────────────────── */
+  .hbar{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap}
+  .tabs{
+    position:sticky; top:0; z-index:60;
+    display:flex; gap:4px; overflow-x:auto; scrollbar-width:none;
+    background:var(--bg); margin:0 -20px 26px; padding:10px 20px 0;
+    border-bottom:2px solid var(--line);
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto; display:flex; align-items:center; gap:9px;
+    background:none; border:none; border-bottom:3px solid transparent;
+    padding:11px 15px 12px; margin-bottom:-2px; cursor:pointer;
+    font-family:inherit; font-size:14px; font-weight:600; color:var(--muted);
+    white-space:nowrap; transition:color .12s, border-color .12s;
+  }
+  .tab:hover{color:var(--accent)}
+  .tab .tno{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:23px; height:23px; border-radius:6px; font-size:11.5px; font-weight:700;
+    background:var(--gray-bg); color:var(--gray);
+  }
+  .tab .tsub{font-weight:400; font-size:12.5px; color:var(--muted); opacity:.85}
+  .tab.on{color:var(--accent); border-bottom-color:var(--accent)}
+  .tab.on .tno{background:var(--accent); color:#fff}
+  .tab.on .tsub{color:var(--accent); opacity:.75}
+  .panel{display:none}
+  .panel.on{display:block; animation:fade .18s ease-out}
+  @keyframes fade{from{opacity:0; transform:translateY(5px)} to{opacity:1; transform:none}}
+  .panel > h2{margin-top:0}
+  .pager{
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+    margin:44px 0 0; padding-top:22px; border-top:1px solid var(--line);
+  }
+  .pager button{
+    display:flex; align-items:center; gap:9px; background:var(--card);
+    border:1px solid var(--line); border-radius:10px; padding:11px 17px;
+    font-family:inherit; font-size:13.5px; font-weight:600; color:#3d444c; cursor:pointer;
+    transition:border-color .12s, color .12s;
+  }
+  .pager button:hover:not(:disabled){border-color:var(--accent); color:var(--accent)}
+  .pager button:disabled{opacity:.35; cursor:default}
+  .pager .dir{font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.5px}
+  .pager .mid{font-size:12.5px; color:var(--muted); font-variant-numeric:tabular-nums}
+  @media (max-width:760px){
+    .tab .tsub{display:none}
+    .tab{padding:11px 11px 12px; font-size:13px}
+  }
+  @media (max-width:480px){
+    .tab .tlabel{display:none}
+    .tab .tno{width:26px; height:26px}
+    .hbar h1{font-size:21px}
+  }
+  @media print{
+    .tabs, .pager{display:none}
+    .panel{display:block !important; page-break-after:always}
+    .panel > h2{margin-top:26px}
+  }
+  @media (max-width:600px){ .formgrid{grid-template-columns:1fr} }
+
+  @media (max-width:600px){
+    .step{grid-template-columns:1fr; gap:10px}
+    .res .v{font-size:20px}
+  }
+  @media print{
+    body{background:#fff}
+    header{background:#fff; color:#000; border-bottom:2px solid #000}
+    .tool,.card{break-inside:avoid}
+  }
+
+  /* ── 계획안 자동 채움 ── */
+  .autofill{border:1px dashed #b9c6d8; border-radius:11px; padding:15px 17px; margin:0 0 20px; background:#fbfcfe}
+  .afrow{display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+  .afbtn{display:inline-flex; flex-direction:column; gap:1px; padding:9px 17px; border-radius:8px;
+    background:var(--accent); color:#fff; cursor:pointer; font-size:13.5px; font-weight:700; line-height:1.4}
+  .afbtn span{font-weight:500; font-size:11.5px; opacity:.85}
+  .afbtn:hover{background:#143d73}
+  .afchk{display:inline-flex; align-items:center; gap:7px; font-size:13px; cursor:pointer; color:var(--muted)}
+  .afhelp{margin:11px 0 0; font-size:12.5px; color:var(--muted); line-height:1.75}
+  .afhelp b{color:var(--ink)}
+  .aftag{display:inline-block; padding:1px 6px; border-radius:4px; background:var(--accent-soft);
+    color:var(--accent); font-size:11px; font-weight:700; vertical-align:1px}
+  input.autofilled, select.autofilled{border-color:var(--accent); background:#f4f8ff}
+  .afdone{margin-top:12px; font-size:13px; line-height:1.8}
+  .afdone table{margin-top:8px}
+  .afmiss{margin-top:10px; font-size:12.5px; color:var(--muted); line-height:1.7}
+  .afwarn{margin-top:10px; padding:9px 12px; border-radius:8px; background:var(--warn-bg);
+    color:var(--warn); font-size:12.5px; line-height:1.7}
+  .chip.ga{border-color:#e0b4b0}
+  .chip sup{font-weight:700; font-size:9.5px; margin-right:4px; color:var(--muted)}
+  /* ── 문단 카드 — 설명 칸(머리)과 실제 초안(몸통)을 나눈다 ── */
+  .pwrap{margin-top:12px; display:flex; flex-direction:column; gap:10px}
+  .pcard{border:1px solid var(--pbd); border-radius:10px; overflow:hidden; background:#fff;
+    box-shadow:0 1px 2px rgba(20,30,50,.04)}
+  .phead{display:flex; align-items:center; gap:9px; flex-wrap:wrap;
+    background:var(--pbg); border-bottom:1px solid var(--pbd); padding:8px 12px}
+  .pnum{display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:22px;
+    border-radius:6px; background:var(--pbar); color:#fff; font-size:11.5px; font-weight:800}
+  .plabel{font-weight:800; font-size:13px; color:var(--pink)}
+  .pfn{font-size:11.5px; font-weight:700; color:var(--pbar); background:#fff;
+    border:1px solid var(--pbd); border-radius:999px; padding:1px 8px}
+  .pmeta{margin-left:auto; font-size:11.5px; color:var(--pmuted); font-weight:600}
+  .pmeta b{color:var(--pink)}
+  .pfill{background:#fff; color:var(--warn); border:1px solid #f0d9b5; border-radius:999px;
+    padding:1px 7px; font-size:11px; font-weight:700}
+  .pbody{padding:11px 15px 13px; font-size:14px; line-height:1.92; color:var(--ink);
+    white-space:pre-wrap; word-break:break-word}
+  .pnote{margin:8px 0 0; font-size:12px; color:var(--muted); line-height:1.7}
+  /* ── 부연 설명 — 호버 팝업 ────────────────────────────── */
+  .tipq{display:inline-block; padding:0 8px; height:18px; line-height:17px; border-radius:999px;
+    border:1px dashed #b9c2cf; color:#7b8492; font-size:11px; font-weight:700; cursor:help;
+    vertical-align:2px; background:#fff; user-select:none; white-space:nowrap}
+  .tipq:hover,.tipq:focus{color:var(--accent); border-color:var(--accent); background:var(--accent-soft); outline:none}
+  #tipPop{position:fixed; z-index:9999; max-width:430px; padding:12px 15px; border-radius:10px;
+    background:#1f2a3a; color:#f2f4f8; font-size:12.5px; line-height:1.8; box-shadow:0 12px 34px rgba(10,20,40,.3);
+    display:none; word-break:keep-all; pointer-events:none}
+  #tipPop b{color:#ffd98a; font-weight:700}
+  #tipPop::after{content:""; position:absolute; width:10px; height:10px; background:#1f2a3a; transform:rotate(45deg)}
+  #tipPop.below::after{top:-5px; left:var(--ax,20px)}
+  #tipPop.above::after{bottom:-5px; left:var(--ax,20px)}
+  .tiprow{margin:9px 0 0; line-height:1.7}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <div class="hbar">
+      <div>
+        <h1>기관장 말씀자료 스킬</h1>
+        <p>기준과 개정 기록 — 작성 화면과 따로 두었습니다</p>
+      </div>
+      <div class="badges">
+        <span class="badge">v1.1s</span>
+        <span class="badge">280자/분 · 공백 제외</span>
+        <span class="badge">충족 80~100%</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="max-width:980px">
+  <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:0 0 4px">
+    <a href="index.html" style="color:var(--accent); font-weight:700; font-size:13.5px; text-decoration:none">← 작성 화면으로</a>
+    <a href="manual.html" style="color:var(--muted); font-weight:600; font-size:13.5px; text-decoration:none">사용 매뉴얼</a>
+  </div>
+  <h1 style="font-size:23px; margin:8px 0 6px">기준과 개정 기록</h1>
+  <p style="margin:0 0 22px; color:var(--muted); font-size:13.5px">원고를 쓰고 검사할 때 쓰는 자(尺)와, 이번 판에서 달라진 것. 작성에는 필요 없고, 판정 근거가 궁금할 때 봅니다.</p>
+
+  <div class="card" style="margin-bottom:22px; border-left:4px solid #3B6FB6">
+    <h3 style="margin:0 0 8px; font-size:16px">이 화면은 링크로 나눠 씁니다</h3>
+    <p style="margin:0 0 6px; font-size:13px; line-height:1.8; color:#3d444c">
+      파일을 복사해 나눠 주지 마십시오. <b>사람마다 판이 갈라지면 같은 원고가 다른 판정을 받습니다.</b>
+      링크 하나를 공유하면 모두가 같은 판을 씁니다.</p>
+    <p style="margin:0; font-size:12.5px; color:var(--muted); line-height:1.8">
+      지금 판 — <b>기준본 v1.1s</b> (2026-12-01 개정). 화면 위 배지에서 늘 확인할 수 있습니다.<br>
+      판을 올릴 때 어디를 고쳐야 하는지는 <b>기준본-개정-체크리스트.md</b> 에 적어 두었습니다.</p>
+  </div>
+
+  <h2 style="margin:0 0 12px; font-size:18px">분량 판정 — 다섯 갈래</h2>
+<div class="card" style="padding:0; overflow:hidden">
+    <table>
+      <thead><tr><th style="width:52px" class="c">갈래</th><th style="width:180px">조건</th><th style="width:190px">판정</th><th>할 일</th></tr></thead>
+      <tbody>
+        <tr><td class="c"><b>①</b></td><td>하한 이상 · 상한 이하</td><td><b style="color:var(--ok)">통과</b></td><td>그대로 넘긴다.</td></tr>
+        <tr><td class="c"><b>②</b></td><td>상한 초과 · 축약 가능</td><td><b style="color:var(--bad)">보완</b> (되돌이)</td><td>우선순위 낮은 문장부터 줄이고 다시 잰다.</td></tr>
+        <tr><td class="c"><b>③</b></td><td>상한 초과 · 호명·예우·프로그램 때문에 축약 불가</td><td><b style="color:var(--warn)">통과 + 확인 필요</b></td><td>무엇이 몇 줄을 차지하는지 <b>사유 한 줄 필수</b>.</td></tr>
+        <tr><td class="c"><b>④</b></td><td>하한 미만</td><td><b style="color:var(--warn)">확인 필요</b></td><td>채울 사실이 있는지 본다. 지어내지 않는다.</td></tr>
+        <tr><td class="c"><b>⑤</b></td><td>목표 시간이 오지 않음</td><td><b style="color:var(--gray)">판정 생략</b></td><td>세 열 참고값만 낸다. humanizer 권장 길이로 대신 판정하지 않는다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="padding:0; overflow:hidden; margin-top:14px">
+    <table>
+      <thead><tr><th class="c" style="width:100px">목표</th><th class="c">목표 글자 수</th><th class="c">하한 (80%)</th><th class="c">상한 (100%)</th></tr></thead>
+      <tbody>
+        <tr><td class="c"><b>3분</b></td><td class="c">840자</td><td class="c">672자</td><td class="c">840자</td></tr>
+        <tr><td class="c"><b>5분</b></td><td class="c">1,400자</td><td class="c">1,120자</td><td class="c">1,400자</td></tr>
+        <tr><td class="c"><b>7분</b></td><td class="c">1,960자</td><td class="c">1,568자</td><td class="c">1,960자</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin:0 0 8px; font-size:15px">지켜야 할 것</h3>
+    <ul class="tight">
+      <li><b>판정은 280자/분 한 값으로만 한다.</b> 세 열을 함께 내는 것은 참고이며, 통과 여부를 세 열로 가르지 않는다 — 기준이 여럿이면 같은 원고가 통과도 초과도 된다.</li>
+      <li><b>공백 제외가 분모다.</b> 같은 원고가 공백 포함으로는 6분 8초, 공백 제외로는 4분 51초가 될 수 있다.</li>
+      <li><b>초과를 이유로 핵심 메시지를 지워 분량만 줄이지 않는다.</b></li>
+      <li><b>목표 미지정일 때 humanizer 권장 길이(개회사 3~5분)를 목표로 세우지 않는다.</b></li>
+      <li><b>30분처럼 개회식 전체 시간이 오면</b> 개회사 목표로 바꾸지 말고 확인 필요로 남긴다.</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin:0 0 8px; font-size:15px">인터뷰만 자가 다르다 — 5.3 적용 예외</h3>
+    <p style="margin:0 0 8px">인터뷰는 <b>낭독 원고가 아니다.</b> 문답이므로 「말한 글」을 미리 정해 두는 것이고, 발화시간·낭독성이라는 자가 그대로 맞지 않는다. 인터뷰로 판정되면 <b>세 가지를 바꾼다.</b></p>
+    <table>
+      <thead><tr><th style="width:32%">규칙</th><th style="width:30%">다른 유형</th><th>인터뷰</th></tr></thead>
+      <tbody>
+        <tr><td><b>1.4 분량 (280자/분)</b></td><td>그대로 적용</td><td><b>적용하지 않는다.</b> 답변 1건당 2~4문장으로 끊고 전체 분량 목표를 두지 않는다</td></tr>
+        <tr><td><b>4장 ⑤ 낭독성</b></td><td>그대로 적용</td><td><b>축약해 적용.</b> 호흡 대신 <b>한 번에 말할 수 있는 길이</b>로 본다(한 문장 40자 권장)</td></tr>
+        <tr><td><b>문단 구조</b></td><td>문단 흐름</td><td><b>질문 단위 블록.</b> 각 블록이 독립해도 성립해야 한다 — 발췌 인용되기 때문이다</td></tr>
+      </tbody>
+    </table>
+    <p class="tiprow"><span class="tipq" data-tip="t10" tabindex="0">설명</span></p>
+  </div>
+
+  <h2 style="margin:34px 0 12px; font-size:18px">이번 개정으로 달라진 것</h2>
+<div class="card">
+    <h3 style="margin:0 0 6px; font-size:16px">B3-1 &nbsp;첫 인사는 유연하게, 화자 소개는 반드시 <span style="color:var(--ok); font-size:12.5px; font-weight:600">v1.1r 신설</span></h3>
+    <p style="margin:0 0 10px">인사 직후 <b>다른 문장</b>으로 화자를 소개한다. 인사 문장은 청중과 행사 성격에 맞춰 매번 고르고, <b>고정 문구를 쓰지 않는다.</b></p>
+    <table>
+      <thead><tr><th style="width:34%">자리</th><th>①② 첫 두 문장</th></tr></thead>
+      <tbody>
+        <tr><td>산·학·연·관 컨퍼런스</td><td>존경하는 산·학·연·관 여러분, 반갑습니다. / <b>정보통신기획평가원장 ○○○입니다.</b></td></tr>
+        <tr><td>개소식 축사</td><td>축하드립니다. / <b>정보통신기획평가원장 ○○○입니다.</b></td></tr>
+        <tr><td>외국 대표단 환영사</td><td>○○에서 오신 여러분, 반갑습니다. / <b>정보통신기획평가원장 ○○○입니다.</b></td></tr>
+      </tbody>
+    </table>
+    <p class="tiprow"><span class="tipq" data-tip="t11" tabindex="0">설명</span></p>
+    <ul class="tight" style="margin:10px 0 0">
+      <li><b>발화자 미정</b>이면 자리를 비우지 않는다 — <code>정보통신기획평가원장 ○○○(확인 필요)입니다.</code></li>
+      <li><b>낭독본·큐카드에서는 <code>(확인 필요)</code>를 걷어낸다.</b> 넣으면 기관장이 그 말을 소리 내어 읽는다. 확인 사항은 문서 끝 확인표로 보낸다.</li>
+      <li><b>직함을 추정하지 않는다.</b> 기관명만 알고 직함을 모르면 직함 자리도 <code>○○○</code>다.</li>
+      <li><b>인사·소개가 3문장을 넘지 않게</b> 한다. 소개는 한 문장이다.</li>
+      <li><code>존경하는 ○○ 여러분</code>은 쓸 수 있지만 <code>내외 귀빈 여러분</code>은 <b>G-04(A등급)</b>다.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 6px; font-size:16px">10-1 · 10-2 &nbsp;한글문서 출력 양식 <span style="color:var(--ok); font-size:12.5px; font-weight:600">v1.1q 신설</span></h3>
+    <p style="margin:0 0 10px"><b>별도 요청이 없으면 모든 한글문서는 표준 보고양식</b>으로 낸다. 양식이 있는 자리에서는 <b>서식이 내용보다 앞선다.</b></p>
+    <table>
+      <thead><tr><th style="width:22%">양식</th><th style="width:26%">언제</th><th>원본 · 핵심 서식</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>10-1 표준 보고양식</b><br><span class="note">기본값</span></td>
+          <td>별도 요청이 없는 한글문서 전부 (원고·Fact Sheet·검수 결과·보고)</td>
+          <td><code>uploads/3.작성양식/정보통신기획평가원 표준 보고양식(표지 제외)_251105.hwpx</code><br>제목 HY헤드라인M 20pt · □ㅇ- 휴먼명조 15pt · 참고 * 맑은고딕 13pt · 표 맑은고딕 12pt · 편집용지 좌우20·위10·아래15 · 줄간격 160%<br><b>표지 제외 양식이므로 표지를 만들지 않는다.</b></td>
+        </tr>
+        <tr>
+          <td><b>10-2 큐카드</b></td>
+          <td><b>조건 셋을 모두</b> 만족할 때만 — ① 말씀자료 ② <b>최종본</b> ③ 사용자가 <b>큐카드 작성을 요청</b></td>
+          <td><code>uploads/3.작성양식/(양식)말씀자료 큐카드.hwpx</code><br>말씀유형 궁서체 48pt · 본문 HY궁서 22pt · □ 일시 · □ 장소 · (끝)</td>
+        </tr>
+      </tbody>
+    </table>
+    <ul class="tight" style="margin:10px 0 0">
+      <li><b>원본을 복제해 채운다.</b> 빈 문서에 서식을 흉내 내지 않는다 — 글꼴·여백·줄간격이 하나만 어긋나도 반려된다.</li>
+      <li><b>서식을 바꾸지 않고 글자만 채운다.</b> 항목이 모자라면 원본의 같은 급(□·ㅇ·-)을 복제해 늘린다.</li>
+      <li><b>부속 검수표를 양식 문서에 넣지 않는다.</b> 보고 문서와 검수 기록은 받는 사람이 다르다.</li>
+      <li><b>큐카드 본문은 ⑤의 낭독본을 그대로 옮긴다.</b> 문장을 줄이거나 새로 쓰지 않는다 — 큐카드와 낭독본이 다르면 검수한 것과 읽는 것이 달라진다.</li>
+      <li>큐카드의 <b>시간 표기는 목표가 아니라 ⑤가 잰 실제 발화시간</b>이다(예: 목표 7분 → 1,837자 → 6분 34초).</li>
+      <li><b>빨간 글자는 양식 표시다.</b> 실제 작성 시에는 검정으로 쓴다.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 6px; font-size:16px">8.1-1 &nbsp;사실 후보를 '질문'으로 바꾸는 절차 <span style="color:var(--ok); font-size:12.5px; font-weight:600">v1.1p 신설</span></h3>
+    <p style="margin:0 0 10px">과거 원고에서 뽑은 값을 <b>그대로 쓰지 않고</b> 확인 질문으로 바꾼다. 씨앗은 <code>57_코퍼스_사실후보대장.md</code>의 <b>여섯 범주</b>다.</p>
+    <table>
+      <thead><tr><th style="width:38%">범주</th><th>①이 하는 일</th></tr></thead>
+      <tbody>
+        <tr><td>1. 기관 연혁·실적 (출범 연차·누적 인원)</td><td><b>올해 기준으로 다시 받는다</b></td></tr>
+        <tr><td>2. 예산·사업 규모</td><td><b>확정치인지 묻는다</b></td></tr>
+        <tr><td>3. 시장·전망 수치</td><td>인용 허용 · 출처 · 연도 · 원문 일치 넷을 함께</td></tr>
+        <tr><td>4. 행사 연혁·규모</td><td>공식 표기를 묻는다</td></tr>
+        <tr><td>5. 인명·직함</td><td><b>후보 명단으로만</b> 쓴다</td></tr>
+        <tr><td>6. 최상급·세계 최초</td><td><b>확인해도 못 쓰는 자리</b></td></tr>
+      </tbody>
+    </table>
+    <p class="tiprow"><span class="tipq" data-tip="t12" tabindex="0">설명</span></p>
+    <ul class="tight" style="margin:10px 0 0">
+      <li><b>연차·누적 인원은 매년 바뀐다.</b> 과거값을 쓰면 1년치가 틀린다.</li>
+      <li><b><code>~(안)</code>·<code>계획</code>·<code>예정</code>은 확정이 아니다.</b> 확정되지 않은 예산이 기관장 입에서 확정처럼 나가면 안 된다.</li>
+      <li><b>①은 대장을 자료로 받지 않는다. 질문 씨앗으로만 쓴다.</b> 대장의 값이 Fact Sheet에 <b>확정</b>으로 들어가면 8.1의 2층을 어긴 것이다.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 6px; font-size:16px">B12 12-7 &nbsp;축사는 하나의 틀이 아니다 <span style="color:var(--ok); font-size:12.5px; font-weight:600">v1.1p 신설</span></h3>
+    <p style="margin:0 0 10px">축사 37건. <b>소분류에 따라 분량이 2.2배 차이 난다</b> — ②는 축사일 때 소분류를 먼저 정한다.</p>
+    <table>
+      <thead><tr><th style="width:38%">소분류</th><th>건수</th><th>평균 분량</th><th>발화시간</th></tr></thead>
+      <tbody>
+        <tr><td><b>개소·창립·출범</b></td><td>6</td><td><b>888자</b></td><td><b>3분 10초</b></td></tr>
+        <tr><td>시상식</td><td>1</td><td>1,292자</td><td>4분 37초</td></tr>
+        <tr><td><b>학술·포럼·워크숍</b></td><td>19</td><td>1,504자</td><td>5분 22초</td></tr>
+        <tr><td><b>기타 행사</b></td><td>11</td><td>1,961자</td><td>7분 0초</td></tr>
+      </tbody>
+    </table>
+    <ul class="tight" style="margin:10px 0 0">
+      <li><b>"축사에는 축하가 들어간다"가 100%가 아니다</b> — 기타 행사 <b>54%</b>, 개소식 100%다.</li>
+      <li><b>IITP 역할은 학술 42%, 개소식 16%.</b> 남의 기관 개소식에서 우리 지원 이야기를 길게 하지 않는다.</li>
+      <li><b>당부·제안은 축사 고유 기능</b>(31%)이다. 개회사에는 없다. 축사는 "축하하고 끝"이 아니라 "부탁하고 끝"이다.</li>
+      <li><b>권한이 좁다</b> — <code>약속드립니다</code> 5%, <b>아무 지원 언급 없음 71%</b>. 4-0-3의 근거다.</li>
+      <li><b>문장이 코퍼스 최장</b>(평균 86.8자 · 60자 초과 57.6%)이지만 <b>기준은 늘리지 않는다</b> — 4-0-4대로 판정하고 관행과의 차이를 진단표에 적는다.</li>
+      <li><b>위험 둘</b> — 주최·주관 명시는 18%뿐(모호하게 두는 것이 안전) · 축하 대상을 잘못 짚는 것.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 6px; font-size:16px">④ 검수 기록 &nbsp;<code>issue_type</code> 세 값과 9.3 일곱 항목 <span style="color:var(--ok); font-size:12.5px; font-weight:600">v1.1l·m</span></h3>
+    <p style="margin:0 0 10px">판정서의 <code>issue_type</code>은 <b>셋 중 하나로만</b> 적는다. 계열·표현 이름은 <code>issue_type</code>이 아니라 <code>detail</code>·계열 칸에 적는다.</p>
+    <table>
+      <thead><tr><th style="width:30%">값</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td><b>사실</b></td><td>근거·수치·성과가 확인되지 않았다 (계열 갑·을·병·정을 <code>detail</code>에 함께 적는다)</td></tr>
+        <tr><td><b>권한</b></td><td>화자 권한 밖의 확정 약속·단정 (B등급 위험표현 포함)</td></tr>
+        <tr><td><b>미이행</b></td><td>설계 요소가 원고에서 빠졌다 — <b>계열이 붙지 않는다</b></td></tr>
+      </tbody>
+    </table>
+    <p class="tiprow"><span class="tipq" data-tip="t13" tabindex="0">설명</span></p>
+    <p style="margin:12px 0 6px"><b>9.3 공통 원고 품질 7항목</b> — ④가 여섯을 재서 <code>위험검수</code> 이름의 파일에 표로 남기고, ⑤가 그 표를 찾아 일곱째(실제 낭독 가능성)를 채워 <b>일곱 행을 완성</b>한다. 못 찾으면 지어내지 말고 <b><code>④ 미제공</code></b>으로 적는다.</p>
+    <ul class="tight" style="margin:6px 0 0">
+      <li><b>RD-40 반영 완료(v1.1s).</b> ④가 판정서에 <code>## 지적 목록</code> 표를 남긴다 — <code>issue_type</code>이 <b>첫 열</b>이고, <b>지적 0건이어도 표를 빼지 않고</b> <i>지적 0건</i>이라고 적는다. 자세한 것은 아래 <b>RD-40</b> 항목에 있다.</li>
+      <li><b>검증기</b>는 <code>files/작업본/검증/check_issue_type.py</code>에 있다. 트랩 원고 <code>trap_원고.md</code>로 세 값이 실제로 나오는지도 함께 본다.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 6px; font-size:16px">4-0 &nbsp;유형별 기준의 적용 순서 <span style="color:var(--ok); font-size:12.5px; font-weight:600">v1.1o</span></h3>
+    <p style="margin:0 0 10px">두 유형의 기준이 <b>부딪혀 보일 때</b> 어느 것을 먼저 보는지 정한 순서다. 충돌로 단정하기 전에 이 다섯을 차례로 본다.</p>
+    <table>
+      <thead><tr><th style="width:20%">순서</th><th>묻는 것</th></tr></thead>
+      <tbody>
+        <tr><td><b>4-0-1</b> 화자 지위</td><td>같은 자리인데 화자가 다른가 — <b>충돌이 아니라 입력이 다르다</b></td></tr>
+        <tr><td><b>4-0-2</b> 시점</td><td>행사 전·중·후 어느 시점의 말인가</td></tr>
+        <tr><td><b>4-0-3</b> 기능</td><td>그 문장이 하는 일이 무엇인가 — 유형은 권한을 <b>좁히는 방향으로만</b> 작동한다</td></tr>
+        <tr><td><b>4-0-4</b> 계열</td><td>그 값이 갑·을·병·정 어느 계열인가</td></tr>
+        <tr><td><b>4-0-5</b> 관행</td><td>코퍼스 관행과 다른가 — <b>기준을 풀지 않고 차이를 진단표에 적는다</b></td></tr>
+      </tbody>
+    </table>
+    <p class="tiprow"><span class="tipq" data-tip="t14" tabindex="0">설명</span></p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 6px; font-size:16px">RD-40 &nbsp;④ 판정서에 <code>지적 목록</code> 표를 남긴다 <span style="color:var(--ok); font-size:12.5px; font-weight:600">v1.1s 반영·검증 완료</span></h3>
+    <p style="margin:0 0 10px"><b>규칙이 있어도 값이 없으면 지켜졌는지 알 수 없다.</b> RD-33이 <code>issue_type</code>을 셋으로 못 박았는데, 값이 <b>선(실행 중에만 존재)</b>에도 <b><code>state.json</code>(노드 상태·회차만)</b>에도 남지 않았다. 기존 판정서 10건을 세니 <b>PASS 0 · FAIL 2 · NONE 8</b> — 여덟 건에 값이 아예 없었다.</p>
+    <table>
+      <thead><tr><th style="width:26%">자리</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td><b>어디에</b></td><td>④가 이미 쓰는 <b>위험검수 결과 파일</b>에 표 하나를 더 남긴다 (새 출력 필드를 만들지 않는다)</td></tr>
+        <tr><td><b>제목</b></td><td><code>## 지적 목록</code></td></tr>
+        <tr><td><b>열 다섯</b></td><td><code>issue_type</code> · <code>clause</code> · <code>detail</code> · <code>suggestion</code> · <code>severity</code> — <b><code>issue_type</code>이 첫 열</b></td></tr>
+        <tr><td><b>0건일 때</b></td><td><b>표를 빼지 않는다.</b> 표 아래에 <code>지적 0건</code>이라고 적는다</td></tr>
+      </tbody>
+    </table>
+    <p class="tiprow"><span class="tipq" data-tip="t15" tabindex="0">설명</span></p>
+    <p style="margin:12px 0 6px"><b>왜 새 출력 필드를 만들지 않았나</b> — 선을 건너는 값의 모양을 바꾸면 상·하류가 함께 깨진다. RD-32에서 같은 이유로 9.3 표를 <b>출력값이 아니라 파일에</b> 쓰기로 했다.</p>
+    <p style="margin:12px 0 6px"><b>검증 결과</b> — 트랩 원고 두 건으로 실제 파이프라인을 돌렸다. ① 사실·권한·미이행을 심은 원고 → ④가 <b>셋 다</b> 냄. ② 처리표에 <code>실행</code>인데 원고에 없는 요소를 심은 원고 → <b>미이행</b>으로 잡음. 검사기 <code>check_issue_type.py</code> <b>PASS</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 6px; font-size:16px">9.3-1 &nbsp;경량 검증 — 원고를 만들지 않는 변경 <span style="color:var(--ok); font-size:12.5px; font-weight:600">v1.1s 신설</span></h3>
+    <p style="margin:0 0 10px">9.3은 <b>"규칙 변경 전·후 원고를 비교"</b>하는 절이다. 그런데 <b>RD-40은 원고를 만들지 않는 변경</b>이라 그 자리에 규정이 없었다. <b>조건 셋을 모두</b> 만족할 때만 전면(TC-A 13 + TC-B 10) 대신 경량으로 완료할 수 있다.</p>
+    <table>
+      <thead><tr><th style="width:34%">조건 — 셋 다</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td><b>원고 문장을 만들지 않는다</b></td><td>판정·기록·출력 형식만 바꾸고 원고 문장·분량이 달라지지 않는다</td></tr>
+        <tr><td><b>선의 값 모양을 바꾸지 않는다</b></td><td>노드 사이에 실리는 값의 이름·칸을 그대로 둔다</td></tr>
+        <tr><td><b>기준본 조항을 바꾸지 않는다</b></td><td>기준본 본문은 손대지 않고 노드 정의·임무만 고친다</td></tr>
+      </tbody>
+    </table>
+    <ul class="tight" style="margin:10px 0 0">
+      <li><b>경량 검증이 하는 일</b> — ① <b>트랩 원고 1건</b>을 실제 파이프라인에 통과시켜 그 조항이 작동하는지 본다 ② 그 조항의 <b>검사 스크립트</b>를 돌린다.</li>
+      <li><b>셋 중 하나라도 어긋나면 전면 검증</b>이다.</li>
+      <li>경량으로 넘어간 변경은 13장 이력의 승인 칸에 <b><code>승인(경량 검증)</code></b>으로 적고 <b>생략한 범위를 그 줄에 밝힌다</b> — 나중에 그 변경이 원인이 된 결함이 나오면 <b>어디까지 안 봤는지</b> 바로 알아야 한다.</li>
+      <li><b>경량을 '검증 없음'으로 읽지 않는다.</b> 트랩 원고 1건은 그 조항이 실제로 도는지를 보는 최소한의 자다.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 6px; font-size:16px">검증에서 드러난 결함 둘 — 결함 A · B <span style="color:var(--ok); font-size:12.5px; font-weight:600">v1.1s 수정·확인</span></h3>
+    <p style="margin:0 0 10px"><b>트랩 원고를 돌려 보니, 원고 품질과 무관한 구조 결함 둘이 드러났다.</b> 둘 다 고쳐서 같은 트랩으로 다시 확인했다. 화면을 쓰는 사람이 알아야 할 것은 <b>"보완이 실제로 문장을 바꾸는가"</b>다.</p>
+
+    <p style="margin:10px 0 4px"><b>결함 B — 보완 지적이 원고 담당에 닿지 않았다</b> <span class="note">고침·확인 완료</span></p>
+    <ul class="tight" style="margin:0 0 10px">
+      <li><b>증상</b> — ④가 <code>보완</code>으로 되돌려도 ③이 <b>지적을 받지 못해</b> 같은 원고를 다시 냈다. 원고 파일 <b>md5 셋이 동일</b>했다. ④는 같은 지적을 세 번 반복하고 <b>상한 3회로 보류</b>했다.</li>
+      <li><b>원인</b> — 선이 실어 나를 값의 모양은 <b>뒤 노드의 「받는 값」 칸</b>으로 정해지고, 그 칸은 <b>그 노드를 저장할 때 굳는다</b>. ③의 칸이 <b>③ 자신의 출력 이름</b>으로 굳어 있어 <code>verdict</code>·<code>critical_errors</code> 이름이 없었다 — <b>싣고 싶어도 실을 곳이 없었다.</b></li>
+      <li><b>고침 뒤</b> — <code>critical_errors</code> 4건이 실리고, ③ 2회차 원고가 <b>실제로 달라졌다</b>(md5 <code>4d45b9fc…</code> → <code>a4768a79…</code>, 199자 → 185자). <b>보완 되돌림이 처음으로 문장을 바꿨다.</b></li>
+      <li><b>기법 메모</b> — 선 입력 칸은 <code>connect</code>·<code>update_edge</code>로 <b>안 바뀐다</b>. <b>뒤 노드를 저장해야</b> 다시 쓰인다. 첫 저장에 경고가 나고 다음 저장에서 복구되므로 <b>저장 두 번</b>이 필요할 수 있다.</li>
+      <li><b>남은 것</b> — <code>revision_round</code>는 자기 출력 이름이라 칸에 들어가지 않는다. ③은 <b>지난 원고 파일명</b>(r0·r1)으로 회차를 센다.</li>
+    </ul>
+
+    <p style="margin:10px 0 4px"><b>결함 A — 검수 요청에서 처리표가 한 행으로 뭉개졌다</b> <span class="note">고침·확인 완료</span></p>
+    <ul class="tight" style="margin:0 0 0">
+      <li><b>증상</b> — 검수 요청이면 ③의 설계 대비 처리표가 <b>행 하나</b>(<i>기존 원고(전체)·실행</i>)뿐이었다. <b>요소별 누락을 아무도 볼 수 없다.</b></li>
+      <li><b>원인</b> — ②의 임무가 <i>"검수·수정·최종본이면 <b>paragraph_guides 에 항목 하나만</b> 담아 넘긴다"</i>, ③의 임무가 <i>"처리표는 <b>한 행</b>으로 낸다"</i> — <b>두 조항이 맞물려</b> 구조적으로 한 행이 될 수밖에 없었다.</li>
+      <li><b>고침</b> — ②는 검수에서도 <b>받은 원고를 요소 단위로 분해</b>해 <code>design_elements</code>를 채운다(<code>P1 인사</code>·<code>P1 화자 소개</code>·<code>P2 개회 선언</code>…). ③은 <b>한 행 규정을 삭제</b>하고 요소마다 결론 + <b>원고 문장 인용 대조</b>. 표가 비면 <b>원고를 문단 단위로 직접 분해</b>한다.</li>
+      <li><b>고침 뒤</b> — ②가 <b>11개</b> 요소를 냈고 ③ 표가 <b>12행</b>(2회차 13행)이 됐다. ④의 <i>"처리표가 한 행"</i> 지적이 <b>사라졌다.</b></li>
+      <li><b>한계</b> — ②는 <b>원고에 없는 요소를 지어내지 않는다.</b> 그래서 <b>진짜 누락은 이 표로 안 잡힌다.</b> 누락 탐지는 <b>④가 ①의 Fact Sheet 표와 대조</b>하는 경로가 맡는다 — 실제로 그 경로가 P5 누락을 잡았다. <b>분업이 이렇게 맞다.</b></li>
+    </ul>
+  </div>
+
+
+  <div class="card">
+    <h3 style="margin:0 0 6px; font-size:16px">화면(도구)을 기준본 v1.1s에 맞춰 다시 맞췄다 <span style="color:var(--ok); font-size:12.5px; font-weight:600">2026-12-02</span></h3>
+    <p style="margin:0 0 10px">기준본은 그동안 여러 번 바뀌었는데 <b>이 화면의 도구는 옛 목록을 그대로 들고 있었다.</b> 판이 다르면 같은 원고가 화면에서는 통과, 사슬에서는 보완이 된다. 아래 여섯 자리를 기준본 문면과 대조해 고쳤다.</p>
+    <table>
+      <thead><tr><th style="width:26%">자리</th><th style="width:34%">고치기 전</th><th>기준본(v1.1s)</th></tr></thead>
+      <tbody>
+        <tr><td><b>말씀 유형</b></td><td>6종 — 취임사·인터뷰 없음, '말씀자료(간담회 등)'</td><td><b>8종</b> — 취임사·인터뷰 추가, <b>인사말씀·간담회</b>로 개칭(4장 ①)</td></tr>
+        <tr><td><b>인터뷰</b></td><td>없음</td><td><b>5.3 적용 예외</b> — 분량 목표를 세우지 않고, 문장 40자 권장, 질문 단위 블록</td></tr>
+        <tr><td><b>금칙 표현</b></td><td>표현 이름만 4묶음</td><td><b>G-01~G-15 · 등급 A/B/C/D · 판정 자리</b>(7.2), <b>A 3개 겹치면 문단 재작성</b>(7.3-3)</td></tr>
+        <tr><td><b>Fact Sheet</b></td><td>항목이 1.1과 어긋나고 발표시간이 필수(<b>*</b>)</td><td><b>필수 6항목</b> — 발언 목적·기관장 역할·산출 형식 추가, <b>발언시간은 선택</b>(1.1)</td></tr>
+        <tr><td><b>목표 미지정</b></td><td>고를 수 없어 늘 5분으로 계산</td><td><b>[미지정] 선택 가능</b> — 1.4 ⑤대로 판정을 생략하고 글자 배분도 하지 않는다</td></tr>
+        <tr><td><b>계획안 첨부</b></td><td>없음(손으로 입력)</td><td><b>hwpx·docx·txt·md 첨부 → 빈 칸 자동 채움</b> + 출처 등급 [사용자 제공·미검증] 표시</td></tr>
+      </tbody>
+    </table>
+    <p class="tiprow"><span class="tipq" data-tip="t16" tabindex="0">설명</span></p>
+  </div>
+  <div style="display:flex; gap:14px; flex-wrap:wrap; margin:38px 0 10px; padding-top:20px; border-top:1px solid var(--line)">
+    <a href="index.html" style="color:var(--accent); font-weight:700; font-size:13.5px; text-decoration:none">← 작성 화면으로</a>
+    <a href="manual.html" style="color:var(--muted); font-weight:600; font-size:13.5px; text-decoration:none">사용 매뉴얼</a>
+  </div>
+</main>
+
+<script>
+/* 부연 설명 — 「설명」 배지에 마우스를 올리면 글상자 팝업 */
+(function(){
+  "use strict";
+  var TIPS = {"t1": "기준본 1.1의 <b>필수 6항목</b> — 행사 개요 · 발언 목적 · 기관장 역할 · 핵심 청중 · 발언시간(선택) · 산출 형식. 비어 있는 칸은 초안에 [확인 필요]로 찍힌다.", "t2": "위 초안을 한 덩어리 글로 펼친 것이다. <b>여기서 직접 고치면</b> 검사·hwpx 저장에 그대로 반영된다. 문단 사이는 빈 줄 하나로 둔다.", "t3": "말씀을 살찌우려면 <b>확인된 최신 사실</b>이 필요하다. 이 화면은 <b>검색어를 만들어 주고, 확인한 문장을 원고에 넣는 자리</b>다 — <b>자동으로 웹을 긁어오지는 않는다</b>(브라우저에서 바깥 사이트를 직접 읽을 수 없다).", "t4": "목표에 못 미칠 때만 열린다. <b>지어내지 않는다</b>는 원칙은 그대로다 — 붙는 문장은 사실이 없는 <b>자리 지킴 문장</b>이고, 실제 내용으로 바꾸는 것은 사람의 몫이다.", "t5": "기준본 7장의 기본 목록. 찾은 표현은 원고에서 노랗게 표시된다.", "t6": "한 문장 30~50자 권장, 60자 초과는 분리 후보. 공백 제외 기준이다.", "t7": "초안은 <b>문단 구조와 문장기능을 배치한 골격</b>이다. 문장을 다듬고 사실을 채우는 일은 사람이 한다 — 4단계 위험검수와 5단계 낭독성 검수를 거쳐야 최종본이 된다.", "t8": "<b>hwpx 저장은 브라우저 안에서 파일을 만든다</b> — 서버로 보내지 않는다. 글꼴은 함초롬바탕·함초롬돋움, A4, 여백 좌우 20mm로 나온다. 표·각주·그림은 넣지 않고 <b>문단 글만</b> 담는다.", "t9": "<b>사실로 채우는 편이 낫다</b> — 위 「최신 동향 · 이슈 반영」에서 확인한 문장을 가져오면 4단계 위험검수를 통과할 수 있다. 자리 지킴 문장만 붙인 원고는 <b>길이만 맞은 초안</b>이다.", "t10": "<b>이 예외를 적는 이유</b> — 예외가 없으면 인터뷰 원고를 280자/분으로 재서 <i>\"5분 분량에 못 미친다\"</i>는 보완이 나온다. 그 보완은 틀렸는데 담당은 규칙을 지킨 것이므로 고칠 근거도 없다. <b>그래서 아래 분량 판정 다섯 갈래는 인터뷰에 쓰지 않는다.</b>", "t11": "<b>①은 셋 다 다르고 ②는 셋 다 같다</b> — 이것이 B3-1이 정한 것이다. 소개가 <b>인사보다 더 확실한 기능</b>이라는 근거는 12-1 실측(소속·직함 자기소개 <b>개회사 100%</b>, 인사말 93%)이다.", "t12": "절차 — <b>범주 고르기 → 확인 질문 한 줄로 → Fact Sheet 확인 필요 칸에 소관·기한 → 답이 없으면 4-①-1대로</b>(갑-1은 완화 표기, 을·병·정은 비우거나 기능 유지).", "t13": "<b>이렇게 나오면 실패다</b> — <code>인명직함</code>·<code>수치</code>·<code>최상급</code>·<code>행사명</code>·<code>의전</code>·<code>자료상충</code>·<code>미반영</code>·<code>근거없음</code>(계열·표현 이름이다) · 빈칸·<code>기타</code> · <code>issue_type</code> 자체가 없음.", "t14": "<b>예외는 문서에 적힌 것만 인정한다.</b> 적히지 않은 예외를 그때그때 만들면 다음 회차에 근거가 사라진다.", "t15": "<b>0건일 때가 더 위험하다</b> — 표를 빼면 검증기가 <b>둘을 구별하지 못한다</b>. 표 없음이 <i>지적이 없어서 통과</i>인지 <i>④가 기록을 안 해서</i>인지 알 수 없다. 그래서 <b>\"0건이면 표를 뺀다\"가 아니라 \"표는 두고 안에 0건이라고 적는다\"</b>다.", "t16": "<b>자동 채움은 사실을 확정하지 않는다.</b> 계획안에 적힌 값도 공식 확정본과 대조하기 전에는 확정이 아니다(4-①). 행사명 공식 표기·일시·순서(갑-2)는 확인 전 단정하지 않고, 성과·정책 수치(을)·인명·직함(병)·최상급(정)은 원고에 넣지 않는다. <b>못 찾은 칸은 비워 둔다 — 지어내지 않는다.</b>", "t17": "' + '말씀 유형을 알아보지 못해 <b>개회사</b> 기준으로 만들었습니다. 유형을 다시 골라 주세요.", "t18": "<b>목표 글자</b>는 비중 배분값, <b>작성 글자</b>는 실제로 쓴 글자 수다. <b>충족률</b>이 92% 아래면 그 문단이 목표에 못 미친 자리다. <b>자리 지킴</b>은 「목표 글자수까지 채우기」로 붙인 일반론 문장 수(성격별 60문장 풀, 중복 없음) — <b>실제 내용으로 바꿔야 하는 자리</b>다. <b>중심 문단</b>은 문장기능 8종 밖의 자리로, 2단계 메시지 설계에서 확정한 One Message를 그대로 놓는다.", "t19": "hwpx 파일을 만들었다 — 내려받은 뒤 한글에서 열어 확인하라. 표·그림은 담지 않았다.", "t20": "hwpx를 만들지 못했다 — ' + escX(err.message) + '", "t21": "<b>검색은 새 창에서 직접 하십시오.</b> 이 화면은 검색어만 만든다 — 브라우저가 바깥 사이트를 대신 읽어 오지는 않는다. 기사에서 가져온 문장은 <b>발행일과 출처를 함께</b> 아래 칸에 넣어야 원고에 쓸 수 있다.", "t22": "붙여넣은 문장이 없다.", "t23": "원고 끝에 「동향」 문단으로 넣었다 — <b>출처와 발행일이 함께 적혀 있는지 확인하라.</b> 없으면 4단계 위험검수에서 「확인 필요」로 돌아온다.", "t24": "행사 계획안을 <b>파일로 첨부</b>하면 기본 정보가 빈 칸에 자동으로 들어간다. 확인하고 고친 뒤 초안을 만들면, 고른 말씀 유형의 문단 구조와 문장기능에 맞춰 골격을 만든다. <b>사실·수치는 넣은 것만 쓰고, 빈 칸은 [확인 필요]로 남긴다.</b>", "t25": "원고를 한 번만 붙여넣으면 분량 · 금칙 · 문장 길이를 한꺼번에 본다. 세 검사 모두 기준본 v1.1s의 조항을 그대로 옮긴 것이다.", "t26": "기준본 1.4. 초과는 '줄일 수 있는가'로 둘로 갈린다.", "t27": "기준본 <b>v1.1e(2026-11-26) → v1.1s(2026-12-01)</b> 사이에 들어간 조항이다. 화면의 초안 골격과 검사 로직도 이 조항에 맞춰 바뀌었다.", "t28": "끄면 문단 구조와 골격 문장만 나온다(기본). 켜면 목표 글자수에 가까워지지만, <b>붙는 문장은 사실이 없는 일반론</b>이므로 <b>실제 내용으로 바꿔야 하는 자리</b>다. 문장은 <b>성격별 세 풀 60개</b>에서 꺼내며, <b>한 원고 안에서 같은 문장을 두 번 쓰지 않는다</b>. 붙은 자리는 결과에 문단별로 표시한다.", "t29": "기사·보고서에서 <b>출처와 날짜를 확인한 문장만</b> 넣는다. 붙여넣은 문장은 원고 끝의 「동향」 문단에 들어가고, <b>출처를 함께 적어야</b> 4단계 위험검수에서 사실 확인을 통과한다.", "t30": "계획안에서 <b>행사명 · 일시 · 장소 · 주최·주관 · 핵심 청중 · 발화자 · 유형 · 목표 시간</b>을 찾아 빈 칸에 넣는다. 채운 칸에는 <span class=\"aftag\">자동</span> 표시가 붙고, <b>찾지 못한 칸은 건드리지 않는다</b>. 넣은 값의 출처 등급은 <b>[사용자 제공·미검증]</b>이다 — 계획안에 있던 값도 공식 확정본과 대조하기 전에는 확정이 아니다(기준본 4-①)."};
+  var pop = document.createElement("div");
+  pop.id = "tipPop"; document.body.appendChild(pop);
+  function show(el){
+    var k = el.getAttribute("data-tip"), html = TIPS[k];
+    if(!html) return;
+    pop.innerHTML = html;
+    pop.style.display = "block";
+    pop.style.left = "0px"; pop.style.top = "0px";
+    var r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var left = Math.max(10, Math.min(r.left + r.width/2 - w/2, vw - w - 10));
+    var below = (r.top - h - 12 < 8);
+    var top = below ? Math.min(r.bottom + 10, vh - h - 10) : Math.max(10, r.top - h - 10);
+    pop.style.left = left + "px";
+    pop.style.top = top + "px";
+    pop.className = below ? "below" : "above";
+    pop.style.setProperty("--ax", Math.max(12, Math.min(w - 22, r.left + r.width/2 - left - 5)) + "px");
+  }
+  function hide(){ pop.style.display = "none"; }
+  function pick(t){
+    while(t && t !== document && !(t.getAttribute && t.getAttribute("data-tip"))) t = t.parentNode;
+    return (t && t.getAttribute && t.getAttribute("data-tip")) ? t : null;
+  }
+  document.addEventListener("mouseover", function(e){ var el = pick(e.target); if(el) show(el); });
+  document.addEventListener("mouseout", function(e){
+    var el = pick(e.target);
+    if(el && (!e.relatedTarget || !el.contains(e.relatedTarget))) hide();
+  });
+  document.addEventListener("focusin", function(e){ var el = pick(e.target); if(el) show(el); });
+  document.addEventListener("focusout", hide);
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") hide(); });
+  window.addEventListener("scroll", hide, true);
+  window.addEventListener("resize", hide);
+})();
+</script>
+</body>
+</html>
