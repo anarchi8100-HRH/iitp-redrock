@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>scenes</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:720px;overflow:hidden}
+body{font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","WenQuanYi Zen Hei",sans-serif;color:#fff;
+ background:radial-gradient(1200px 700px at 80% 0%,#2f6fbf 0%,rgba(47,111,191,0) 60%),linear-gradient(135deg,#0d2252 0%,#173a7a 55%,#1f56a3 100%);letter-spacing:-.4px}
+.scene{position:absolute;inset:0;display:none;padding:70px 90px}
+.on{display:block}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(circle at 70% 30%,#000,transparent 75%)}
+.up{opacity:0;transform:translateY(24px);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.pop{opacity:0;transform:scale(.85);animation:pop .6s cubic-bezier(.2,.9,.3,1.25) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.bar{height:5px;width:0;background:#ffb020;border-radius:3px;animation:bar 1s .5s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes bar{to{width:120px}}
+.tag{display:inline-block;padding:7px 16px;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;font-size:17px;font-weight:600;color:#dbe7ff}
+/* intro */
+#intro .k{font-size:22px;color:#ffd27a;font-weight:700;margin-top:150px}
+#intro h1{font-size:64px;font-weight:800;margin:18px 0 22px;line-height:1.2}
+#intro p{font-size:24px;color:#dbe7ff;margin-top:26px}
+#intro .meta{position:absolute;left:90px;bottom:70px;display:flex;gap:12px}
+/* overview */
+#overview h2,#rules h2{font-size:40px;font-weight:800;margin-top:20px}
+#overview .sub,#rules .sub{font-size:21px;color:#dbe7ff;margin-top:12px}
+.flow{display:flex;align-items:stretch;gap:14px;margin-top:70px}
+.card{flex:1;background:rgba(255,255,255,.97);color:#14306b;border-radius:18px;padding:24px 20px 26px;box-shadow:0 16px 36px rgba(0,0,0,.28);position:relative}
+.card .n{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#1d4d9a;color:#fff;font-weight:800;font-size:19px}
+.card h3{font-size:24px;margin:16px 0 8px;font-weight:800}
+.card p{font-size:16px;color:#4b5a78;line-height:1.5;word-break:keep-all}
+.arrow{align-self:center;color:#ffb020;font-size:30px;font-weight:800}
+.note{margin-top:46px;display:flex;gap:14px}
+/* rules */
+.rules{margin-top:50px;display:grid;gap:18px}
+.rule{display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.97);color:#14306b;border-radius:16px;padding:22px 28px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.rule b{display:inline-grid;place-items:center;flex:0 0 52px;height:52px;border-radius:14px;background:#ffb020;color:#14306b;font-size:24px;font-weight:800}
+.rule h3{font-size:25px;font-weight:800}
+.rule p{font-size:17px;color:#4b5a78;margin-top:4px}
+.font{margin-top:26px;font-size:18px;color:#dbe7ff}
+.font em{font-style:normal;color:#ffd27a;font-weight:700}
+/* outro */
+#outro{text-align:center}
+#outro h2{font-size:50px;font-weight:800;margin-top:210px}
+#outro p{font-size:23px;color:#dbe7ff;margin-top:22px}
+#outro .bar{margin:28px auto 0}
+</style></head><body>
+<div class="grid"></div>
+
+<section id="intro" class="scene">
+  <div class="k up" style="animation-delay:.2s">기관 내부 공유용 · 사용 안내 영상(요약판)</div>
+  <h1 class="up" style="animation-delay:.45s">기관장 말씀자료 작성 도구<br>5단계로 따라 하기</h1>
+  <div class="bar"></div>
+  <p class="up" style="animation-delay:1s">행사 정보 입력부터 검사, hwpx 저장까지 약 4분 안내</p>
+  <div class="meta"><span class="tag up" style="animation-delay:1.4s">기준본 v1.1s</span><span class="tag up" style="animation-delay:1.55s">01_도구 / index.html</span><span class="tag up" style="animation-delay:1.7s">2026. 12.</span></div>
+</section>
+
+<section id="overview" class="scene">
+  <h2 class="up" style="animation-delay:.1s">한눈에 보는 작업 순서</h2>
+  <div class="sub up" style="animation-delay:.3s">화면 위쪽 탭 5개가 그대로 작업 순서입니다</div>
+  <div class="flow">
+    <div class="card pop" style="animation-delay:.8s"><span class="n">01</span><h3>행사정보 입력</h3><p>행사·청중·발화자·목표 시간 입력 (Fact Sheet)</p></div>
+    <div class="arrow up" style="animation-delay:1.2s">›</div>
+    <div class="card pop" style="animation-delay:1.5s"><span class="n">02</span><h3>초안 작성</h3><p>문단 골격 초안 생성 또는 AI 요청서 작성</p></div>
+    <div class="arrow up" style="animation-delay:1.9s">›</div>
+    <div class="card pop" style="animation-delay:2.2s"><span class="n">03</span><h3>원고 확인·수정</h3><p>전체 원고를 읽고 직접 고침</p></div>
+    <div class="arrow up" style="animation-delay:2.6s">›</div>
+    <div class="card pop" style="animation-delay:2.9s"><span class="n">04</span><h3>검사 도구</h3><p>분량·금칙 표현·문장 길이 판정</p></div>
+    <div class="arrow up" style="animation-delay:3.3s">›</div>
+    <div class="card pop" style="animation-delay:3.6s"><span class="n">05</span><h3>최종 원고</h3><p>10-1 hwpx · docx · 큐카드 저장</p></div>
+  </div>
+  <div class="note"><span class="tag up" style="animation-delay:4.4s">설치 프로그램 없음</span><span class="tag up" style="animation-delay:4.6s">원고는 브라우저 안에서만 처리 · 외부 전송 없음</span><span class="tag up" style="animation-delay:4.8s">크롬 · 엣지 최신판</span></div>
+</section>
+
+<section id="rules" class="scene">
+  <h2 class="up" style="animation-delay:.1s">내보내기 전에 꼭 지킬 것</h2>
+  <div class="sub up" style="animation-delay:.3s">도구는 판정과 초안을 내고, 확정의 권한은 사람에게 있습니다</div>
+  <div class="rules">
+    <div class="rule up" style="animation-delay:.9s"><b>1</b><div><h3>문서를 내보내기 전에 눈으로 확인</h3><p>판정 결과가 ① 충족이어도 최종 확인은 담당자가 합니다</p></div></div>
+    <div class="rule up" style="animation-delay:1.8s"><b>2</b><div><h3>숫자·인명·직함은 원자료와 대조</h3><p>확인되지 않은 성과 수치·참석 규모는 원고에 넣지 않습니다</p></div></div>
+    <div class="rule up" style="animation-delay:2.7s"><b>3</b><div><h3>기준본을 임의로 고치지 않음</h3><p>판정 기준은 승인된 문서이며, 개정은 정해진 절차를 거칩니다</p></div></div>
+  </div>
+  <div class="font up" style="animation-delay:3.8s">글꼴 확인 — <em>HY헤드라인M · 휴먼명조 · 맑은 고딕</em>이 없으면 hwpx 여백·줄바꿈이 달라집니다</div>
+</section>
+
+<section id="outro" class="scene">
+  <h2 class="up" style="animation-delay:.2s">더 자세한 내용은</h2>
+  <div class="bar"></div>
+  <p class="up" style="animation-delay:.7s">01_도구 / manual.html — 사용 매뉴얼 &nbsp;·&nbsp; guide.html — 판정 기준과 개정 기록</p>
+  <p class="up" style="animation-delay:1.1s;font-size:19px;color:#a9bfe6">예시 결과물: 04_예시 폴더(hwpx · 큐카드 · docx)</p>
+</section>
+
+<script>
+const s = new URLSearchParams(location.search).get('s') || 'intro';
+document.getElementById(s).classList.add('on');
+</script>
+</body></html>
